@@ -2,6 +2,7 @@
 
 data/feed.json    headlines, links, dates, blurbs
 data/img/KEY.jpg  a small square of the article's lead picture
+data/full/KEY.jpg the whole picture, only for a source with "full": true, whose licence allows copies
 data/sheet/TOPIC-HASH.jpg  the pictures of a topic's likeliest articles in one file, so that the phone loads 1 and not 30
 data/text/KEY.txt the opening of the article, from which the widget's summary is written
 data/seen.json    when each article was last in the list, so that its files outlast the day
@@ -44,6 +45,7 @@ VERSION = 6              # raise it to have every article read anew
 SHEET = (6, 4)           # columns and rows of a topic's sheet of pictures. feed.json tells the widget the rows; the columns stand in its code
 CELL = 168               # side of a picture on it, in pixels
 VISUALS = 5              # places on a sheet kept for infographics and rare publications ("visual" or "place": true in sources.json), which others would push out
+FULL = (1350, 2700)      # most width and height of a whole infographic, in pixels: a phone shows it about 1000 wide, and larger when zoomed
 SHEET_QUALITY = 55       # a phone loads 5 sheets at once, so each kilobyte counts
 # Podcasts, roundups, events and calls for money: never a pick of the day. They still show under their topic.
 FILLER_TITLE = re.compile(
@@ -219,12 +221,31 @@ def thumbnail(url, path):
         return False
 
 
-def enrich(item):
+def whole_picture(url, path):
+    """Saves the whole picture. Returns its [width, height], or 0 if it is none, or too small to be worth it."""
+    try:
+        picture = Image.open(io.BytesIO(load(url, 15_000_000)))
+        if picture.width < 600 or picture.height < 300:
+            return 0
+        picture = ImageOps.exif_transpose(picture).convert("RGBA")
+        ground = Image.new("RGBA", picture.size, "white")
+        ground.alpha_composite(picture)
+        picture = ground.convert("RGB")
+        picture.thumbnail(FULL, Image.LANCZOS)
+        picture.save(path, "JPEG", quality=82, optimize=True, progressive=True)
+        return list(picture.size)
+    except Exception:  # any picture that cannot be read is no picture
+        return 0
+
+
+def enrich(item, full):
     """Adds blurb, pic and text to a new article. The page is opened only for what the feed lacks."""
     key, address = item["key"], item["url"]
     blurb, text, found = item["_blurb"], item["_text"], item["_pictures"]
     path = DATA / "img" / f"{key}.jpg"
     pic = any(thumbnail(urljoin(address, url), path) for url in found[:3])
+    if full:  # the feed's own pictures only: the page's lead picture can be a cut of the chart
+        item["full"] = next((size for url in found[:3] if (size := whole_picture(urljoin(address, url), DATA / "full" / f"{key}.jpg"))), 0)
     if not pic or len(text) < 700 or len(blurb) < 40:
         try:
             if allowed(address):
@@ -248,17 +269,20 @@ def enrich(item):
     item.update(blurb=shorten(blurb, BLURB), pic=int(pic), text=int(len(text) >= 200))
 
 
-def enrich_source(items, known):
+def enrich_source(items, known, full):
     """One article after the other, so that no site gets many requests at once."""
+    names = ("blurb", "pic", "text", "full")
     for item in items:
         old = known.get(item["key"])
-        whole = old and ((old["pic"] and old["text"]) or item["at"] < NOW - RETRY_DAYS * 86400)
+        whole = old and ((old["pic"] and old["text"] and (old.get("full") or not full)) or item["at"] < NOW - RETRY_DAYS * 86400)
+        if full and old and "full" not in old:  # its source has only now got "full"
+            whole = False
         if whole or (time.monotonic() - START > BUDGET):
-            item.update({name: old[name] for name in ("blurb", "pic", "text")} if old else {"blurb": shorten(item.get("_blurb", ""), BLURB), "pic": 0, "text": 0})
+            item.update({name: old[name] for name in names if name in old} if old else {"blurb": shorten(item.get("_blurb", ""), BLURB), "pic": 0, "text": 0})
         elif "_text" in item:
-            enrich(item)
+            enrich(item, full)
         elif old:
-            item.update({name: old[name] for name in ("blurb", "pic", "text")})
+            item.update({name: old[name] for name in names if name in old})
 
 
 def draw_sheets(items, topic_of, visual):
@@ -295,7 +319,7 @@ def draw_sheets(items, topic_of, visual):
 def main():
     config = json.loads((ROOT / "sources.json").read_text())
     sources = config["sources"]
-    for name in ("img", "text", "sheet"):
+    for name in ("img", "text", "sheet", "full"):
         (DATA / name).mkdir(parents=True, exist_ok=True)
     path = DATA / "feed.json"
     last = json.loads(path.read_text()) if path.exists() else {"items": []}
@@ -325,8 +349,9 @@ def main():
     for item in unique:
         item["key"] = hashlib.sha1(item["url"].encode()).hexdigest()[:12]
         groups.setdefault(item["source"], []).append(item)
+    full = {source["id"] for source in sources if source.get("full")}
     with ThreadPoolExecutor(10) as pool:
-        list(pool.map(lambda items: enrich_source(items, known), groups.values()))
+        list(pool.map(lambda pair: enrich_source(pair[1], known, pair[0] in full), groups.items()))
     unique = [{name: value for name, value in item.items() if not name.startswith("_")} for item in unique]
     for item in unique:
         item["filler"] = int(bool(FILLER_TITLE.search(item["title"])))
@@ -336,7 +361,7 @@ def main():
     seen_at.update({name: NOW for name in [item["key"] for item in unique] + list(sheets.values())})
     seen_at = {key: at for key, at in seen_at.items() if at > NOW - KEEP_DAYS * 86400}
     log.write_text(json.dumps(seen_at, separators=(",", ":")))
-    for folder in ("img", "text", "sheet"):
+    for folder in ("img", "text", "sheet", "full"):
         for file in (DATA / folder).iterdir():
             if file.stem not in seen_at:
                 file.unlink()
