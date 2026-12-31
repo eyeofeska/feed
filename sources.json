@@ -26,7 +26,6 @@
     {"id": "shadesgreen", "name": "Shades of Green Permaculture", "topic": "land", "place": true, "feeds": ["https://shadesofgreenpermaculture.com/feed/"]},
     {"id": "tenthacre", "name": "Tenth Acre Farm", "topic": "land", "feeds": ["https://www.tenthacrefarm.com/feed/"]},
     {"id": "milkwood", "name": "Milkwood", "topic": "land", "place": true, "feeds": ["https://www.milkwood.net/feed/"]},
-    {"id": "chelseagreen", "name": "Chelsea Green", "topic": "land", "only": "growing", "skip": "recipe|cookie|sauce|tonic|dessert", "feeds": ["https://www.chelseagreen.com/feed/"]},
     {"id": "bioneers", "name": "Bioneers", "topic": "land", "only": "growing", "skip": "conference", "feeds": ["https://bioneers.org/feed/"]},
 
     {"id": "lowtech", "name": "Low-tech Magazine", "topic": "tech", "feeds": ["https://solar.lowtechmagazine.com/posts/index.xml"]},
