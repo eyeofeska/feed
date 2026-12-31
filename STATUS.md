@@ -1,6 +1,6 @@
 # Status
 
-Last run: 2026-12-31 03:46 UTC, 276 headlines.
+Last run: 2026-12-31 03:47 UTC, 288 headlines.
 
 | Publication | Topic | State | Headlines | Newest | Feed | Problems |
 |---|---|---|---|---|---|---|
@@ -17,8 +17,8 @@ Last run: 2026-12-31 03:46 UTC, 276 headlines.
 | Yale E360 | land | ok | 10 | 2026-12-30 | https://e360.yale.edu/feed.xml |  |
 | bioGraphic | land | ok | 9 | 2026-12-22 | https://www.biographic.com/feed/ |  |
 | Mongabay Agroforestry | land | ok | 7 | 2026-12-29 | https://news.mongabay.com/feed/?post_type=post&topic=agroforestry |  |
-| Regeneration International | land | FAILED | 0 |  |  | https://regenerationinternational.org/feed/ has no usable items |
-| Our Permaculture Life | land | FAILED | 0 |  |  | https://ourpermaculturelife.com/feed/ answered 403 |
+| Regeneration International | land | ok | 10 | 2026-12-28 | https://regenerationinternational.org/feed/ |  |
+| Our Permaculture Life | land | ok | 2 | 2026-12-02 | https://ourpermaculturelife.com/feed/ |  |
 | Agenda Gotsch | land | ok | 2 | 2026-11-02 | https://agendagotsch.com/en/feed/ |  |
 | Nautilus | land | ok | 10 | 2026-12-30 | https://nautil.us/feed/ |  |
 | Low-tech Magazine | tech | ok | 2 | 2026-09-24 | https://solar.lowtechmagazine.com/posts/index.xml |  |
