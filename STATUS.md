@@ -1,6 +1,6 @@
 # Status
 
-Last run: 2026-12-31 04:35 UTC, 288 headlines.
+Last run: 2026-12-31 04:37 UTC, 288 headlines.
 
 | Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts |
 |---|---|---|---|---|---|---|---|---|
@@ -35,5 +35,5 @@ Last run: 2026-12-31 04:35 UTC, 288 headlines.
 | The Conversation | world | ok | 10 | 2026-12-28 | https://theconversation.com/global/articles.atom |  | 10 | 10 |
 | Al Jazeera | world | ok | 10 | 2026-12-31 | https://www.aljazeera.com/xml/rss/all.xml |  | 10 | 10 |
 | The Diplomat | world | ok | 10 | 2026-12-30 | https://thediplomat.com/feed/ |  | 10 | 10 |
-| Crisis Group | world | ok | 10 | 2026-12-26 | https://www.crisisgroup.org/rss.xml |  | 9 | 0 |
+| Crisis Group | world | ok | 10 | 2026-12-26 | https://www.crisisgroup.org/rss.xml |  | 9 | 10 |
 | Global Voices | world | ok | 10 | 2026-12-30 | https://globalvoices.org/feed/ |  | 10 | 10 |
