@@ -41,8 +41,9 @@ KEEP_DAYS = 3            # pictures and texts stay this long after an article le
 RETRY_DAYS = 2           # an article with no picture or text is tried again for this long
 BUDGET = 420             # seconds for all articles together. The rest wait for the next run
 VERSION = 5              # raise it to have every article read anew
-SHEET = (6, 5)           # columns and rows of a topic's sheet of pictures
+SHEET = (6, 4)           # columns and rows of a topic's sheet of pictures. feed.json tells the widget the rows; the columns stand in its code
 CELL = 168               # side of a picture on it, in pixels
+SHEET_QUALITY = 55       # a phone loads 5 sheets at once, so each kilobyte counts
 # Podcasts, roundups, events and calls for money: never a pick of the day. They still show under their topic.
 FILLER_TITLE = re.compile(
     r"\b(podcast|episode \d+|year in (review|pictures|photos)|annual report|membership|open calls?|call for (papers|entries)|register now|book now|for free|calendar)\b"
@@ -266,8 +267,8 @@ def draw_sheets(items, topic_of):
             with Image.open(DATA / "img" / f"{item['key']}.jpg") as picture:
                 sheet.paste(picture.convert("RGB").resize((CELL, CELL), Image.LANCZOS), (n % columns * CELL, n // columns * CELL))
             item["cell"] = n
-        name = f"{topic}-{hashlib.sha1(' '.join(item['key'] for item in chosen).encode()).hexdigest()[:8]}"
-        sheet.save(DATA / "sheet" / f"{name}.jpg", "JPEG", quality=70, optimize=True)
+        name = f"{topic}-{hashlib.sha1(' '.join([f'{SHEET}{CELL}{SHEET_QUALITY}'] + [item['key'] for item in chosen]).encode()).hexdigest()[:8]}"
+        sheet.save(DATA / "sheet" / f"{name}.jpg", "JPEG", quality=SHEET_QUALITY, optimize=True, progressive=True)
         sheets[topic] = name
     return sheets
 
@@ -322,7 +323,7 @@ def main():
                 file.unlink()
 
     lookup = {source["id"]: {"name": source["name"], "topic": source["topic"]} for source in sources}
-    path.write_text(json.dumps({"version": VERSION, "at": NOW, "topics": config["topics"], "sources": lookup, "sheets": sheets, "items": unique}, ensure_ascii=False, separators=(",", ":")))
+    path.write_text(json.dumps({"version": VERSION, "at": NOW, "topics": config["topics"], "sources": lookup, "sheets": sheets, "rows": SHEET[1], "items": unique}, ensure_ascii=False, separators=(",", ":")))
     for n, source in enumerate(sources):
         mine = [item for item in unique if item["source"] == source["id"]]
         rows[n] += f" {sum(item['pic'] for item in mine)} | {sum(item['text'] for item in mine)} |"
