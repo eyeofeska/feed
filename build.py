@@ -61,6 +61,13 @@ AFFAIRS = re.compile(
     r"|nato|united nations|u\.?n\.? (security|general|human|refugee|agency|envoy|chief)|european union|brussels|kremlin|white house|pentagon|brics|asean|african union|opec|cop3\d|climate (deal|talks|summit)|supreme leader|hezbollah|hamas|taliban|houthis?"
     r"|strikes on|(?<!cyber-)(?<!cyber )attack(s|ed|ing)? (on|in|against|by|cuba|iran|ukraine)|attacking|drones|jihad\w*|islamist\w*|extremis\w+|beheaded|massacre\w*|peacekeep\w*|guterres|secretary-general"
     r"|trump|putin|xi jinping|beijing|moscow|tehran|iran\w*|russia\w*|ukrain\w*|gaza|israel\w*|palestin\w*|taiwan\w*)\b", re.I)
+# What makes a building story one of natural materials, self-build, low cost, solarpunk or new ways to build ("only": "making")
+MAKING = re.compile(
+    r"\b(natural (building|materials?|plasters?|fib(re|er)s?)|earth(en|bags?|ships?)|earth[- ](sheltered|construction|blocks?|walls?|bricks?|building|craft)|(rammed|compressed|printed|raw)[- ]earth|adobe|cob|cobbauge|mud(bricks?)?|clay (plaster|walls?|houses?|blocks?)"
+    r"|bamboo|straw(bales?)?|thatch\w*|hemp\w*|mycelium|seaweed|limecrete|lime (plaster|render|mortar)|to lime|dry[- ]stone|bio-?(based|materials?|design|regional|climatic|plastics?)|biogenic|local materials?|traditional (materials|building|techniques)|vernacular|indigenous"
+    r"|self[- ]?(build\w*|built|sufficien\w*)|owner[- ]built|hand[- ]?built|low[- ](cost|tech|carbon|impact|budget)|affordable (hous\w+|homes?)|off[- ]?grid|community[- ](built|led|build\w*)|co-?housing|eco-?villages?|salvaged?|reclaimed|upcycl\w*|circular (economy|construction|design|architecture|building)|built from waste|reuse"
+    r"|passive cooling|zero[- ]carbon|carbon[- ]negative|regenerative|solarpunk|permaculture|food forests?|3d[- ]print\w*|flood[- ]resilient|climate[- ](responsive|resilient)|floating (schools?|homes?|houses?|neighbourhoods?|futures?))\b", re.I)
+ONLY = {"affairs": AFFAIRS, "making": MAKING}
 NOW = int(time.time())
 START = time.monotonic()
 FILLER = re.compile(r"\s*(The (?:post|article) .{0,200}? (appeared first|first appeared) on .*|Continue reading.*|Read more\b.*|\[(…|\.\.\.|&hellip;)\].*)$", re.I | re.S)
@@ -137,13 +144,13 @@ def parse(body, source):
         summary = entry.get("summary") or ""
         content = max([c.get("value") or "" for c in entry.get("content", [])] + [summary], key=len)
         items.append({"title": title, "url": url, "at": min(calendar.timegm(when), NOW),
-                      "_blurb": "" if source.get("blurb") == "page" else body_of(prose(summary), title), "_text": body_of(prose(content), title), "_pictures": pictures(entry, content + summary)})
+                      "_tags": " | ".join(tag.get("term") or "" for tag in entry.get("tags", [])), "_blurb": "" if source.get("blurb") == "page" else body_of(prose(summary), title), "_text": body_of(prose(content), title), "_pictures": pictures(entry, content + summary)})
     counts = Counter(part for item in items for part in set(sentences(item["_blurb"]) + sentences(item["_text"])))
     stock = {part for part, count in counts.items() if count >= 3 and part}
     for item in items:
         item.update(_blurb=without(item["_blurb"], stock), _text=without(item["_text"], stock), _stock=stock)
-    if source.get("only") == "affairs":
-        items = [item for item in items if AFFAIRS.search(item["title"] + ". " + item["_blurb"])]
+    if source.get("only"):
+        items = [item for item in items if ONLY[source["only"]].search(". ".join([item["title"], item["_blurb"]] + ([item["_tags"]] if source["only"] == "making" else [])))]
     if source.get("order") == "page":  # the feed of a front page: its own order says what matters
         items = [item for item in items if item["at"] > NOW - 2 * 86400][:PER_SOURCE]
     items.sort(key=lambda item: -item["at"])
@@ -155,13 +162,19 @@ def parse(body, source):
             if days[day] <= source["daily"]:
                 kept.append(item)
         items = kept
+    return newest(items)
+
+
+def newest(items):
+    """The newest articles, each once."""
+    items = sorted({item["url"]: item for item in items}.values(), key=lambda item: -item["at"])
     fresh = NOW - MAX_AGE_DAYS * 86400
     return [item for n, item in enumerate(items) if n < 2 or item["at"] > fresh][:PER_SOURCE]
 
 
 def read(source):
-    """Returns (items, feed that worked, problems)."""
-    problems = []
+    """Returns (items, feed that worked, problems). With "all": true every feed counts, else the first that works."""
+    problems, found, worked = [], [], []
     for feed in source["feeds"]:
         try:
             reply = requests.get(feed, headers={"User-Agent": AGENT}, timeout=30)
@@ -169,12 +182,16 @@ def read(source):
                 problems.append(f"{feed} answered {reply.status_code}")
                 continue
             items = parse(reply.content, source)
-            if items:
+            if items and not source.get("all"):
                 return items, feed, problems
+            if items:
+                found += items
+                worked.append(feed)
+                continue
             problems.append(f"{feed} has no usable items")
         except requests.RequestException as error:
             problems.append(f"{feed}: {type(error).__name__}")
-    return [], None, problems
+    return newest(found), " ".join(worked) or None, problems
 
 
 robots, session = {}, requests.Session()
