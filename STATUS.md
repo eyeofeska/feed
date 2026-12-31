@@ -1,6 +1,6 @@
 # Status
 
-Last run: 2026-12-31 04:37 UTC, 288 headlines.
+Last run: 2026-12-31 04:58 UTC, 288 headlines.
 
 | Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts |
 |---|---|---|---|---|---|---|---|---|
@@ -29,7 +29,7 @@ Last run: 2026-12-31 04:37 UTC, 288 headlines.
 | Anthropocene Magazine | tech | ok | 10 | 2026-12-24 | https://www.anthropocenemagazine.org/feed/ |  | 10 | 10 |
 | Reasons to be Cheerful | hopeful | ok | 10 | 2026-12-23 | https://reasonstobecheerful.world/feed/ |  | 10 | 10 |
 | Fix the News | hopeful | ok | 7 | 2026-12-30 | https://fixthenews.com/feed |  | 7 | 7 |
-| The Optimist Daily | hopeful | ok | 10 | 2026-12-31 | https://www.optimistdaily.com/feed/ |  | 10 | 10 |
+| The Optimist Daily | hopeful | ok | 10 | 2026-12-30 | https://www.optimistdaily.com/feed/ |  | 10 | 10 |
 | Good News Network | hopeful | ok | 10 | 2026-12-30 | https://www.goodnewsnetwork.org/feed/ |  | 10 | 10 |
 | Rest of World | world | ok | 10 | 2026-12-30 | https://restofworld.org/feed/latest/ |  | 10 | 10 |
 | The Conversation | world | ok | 10 | 2026-12-28 | https://theconversation.com/global/articles.atom |  | 10 | 10 |
