@@ -1,6 +1,6 @@
 # Status
 
-Last run: 2026-12-31 08:50 UTC, 374 headlines.
+Last run: 2026-12-31 09:20 UTC, 374 headlines.
 
 | Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts |
 |---|---|---|---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Last run: 2026-12-31 08:50 UTC, 374 headlines.
 | bioGraphic | land | ok | 9 | 2026-12-22 | https://www.biographic.com/feed/ |  | 9 | 9 |
 | Mongabay Agroforestry | land | ok | 7 | 2026-12-29 | https://news.mongabay.com/feed/?post_type=post&topic=agroforestry |  | 7 | 7 |
 | Regeneration International | land | ok | 10 | 2026-12-28 | https://regenerationinternational.org/feed/ |  | 10 | 10 |
-| Our Permaculture Life | land | old headlines | 2 | 2026-12-02 |  | https://ourpermaculturelife.com/feed/ answered 403 | 2 | 2 |
+| Our Permaculture Life | land | ok | 2 | 2026-12-02 | https://ourpermaculturelife.com/feed/ |  | 2 | 2 |
 | Agenda Gotsch | land | ok | 2 | 2026-11-02 | https://agendagotsch.com/en/feed/ |  | 2 | 2 |
 | Nautilus | land | ok | 10 | 2026-12-30 | https://nautil.us/feed/ |  | 10 | 10 |
 | Low-tech Magazine | tech | ok | 2 | 2026-09-24 | https://solar.lowtechmagazine.com/posts/index.xml |  | 2 | 2 |
