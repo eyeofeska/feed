@@ -31,8 +31,8 @@
     {"id": "fixthenews", "name": "Fix the News", "topic": "hopeful", "feeds": ["https://fixthenews.com/feed", "https://fixthenews.com/rss/"]},
     {"id": "optimist", "name": "The Optimist Daily", "topic": "hopeful", "feeds": ["https://www.optimistdaily.com/feed/"]},
     {"id": "gnn", "name": "Good News Network", "topic": "hopeful", "feeds": ["https://www.goodnewsnetwork.org/feed/"]},
-    {"id": "solarpunkmag", "name": "Solarpunk Magazine", "topic": "hopeful", "skip": "podcast|crowd funding|giving tuesday|workshop|submissions|cover reveal|out now", "feeds": ["https://solarpunkmagazine.com/feed"]},
-    {"id": "solarpunks", "name": "SOLARPUNKS", "topic": "hopeful", "feeds": ["https://solarpunks.net/rss"]},
+    {"id": "solarpunkmag", "name": "Solarpunk Magazine", "topic": "hopeful", "place": true, "skip": "podcast|crowd funding|giving tuesday|workshop|submissions|cover reveal|out now", "feeds": ["https://solarpunkmagazine.com/feed"]},
+    {"id": "solarpunks", "name": "SOLARPUNKS", "topic": "hopeful", "place": true, "feeds": ["https://solarpunks.net/rss"]},
 
     {"id": "restofworld", "name": "Rest of World", "topic": "world", "blurb": "page", "feeds": ["https://restofworld.org/feed/latest/", "https://restofworld.org/feed/"]},
     {"id": "conversation", "name": "The Conversation", "topic": "world", "feeds": ["https://theconversation.com/global/articles.atom", "https://theconversation.com/articles.atom"]},

@@ -43,7 +43,7 @@ BUDGET = 420             # seconds for all articles together. The rest wait for 
 VERSION = 6              # raise it to have every article read anew
 SHEET = (6, 4)           # columns and rows of a topic's sheet of pictures. feed.json tells the widget the rows; the columns stand in its code
 CELL = 168               # side of a picture on it, in pixels
-VISUALS = 5              # places on a sheet kept for infographics ("visual": true in sources.json), which news would push out
+VISUALS = 5              # places on a sheet kept for infographics and rare publications ("visual" or "place": true in sources.json), which others would push out
 SHEET_QUALITY = 55       # a phone loads 5 sheets at once, so each kilobyte counts
 # Podcasts, roundups, events and calls for money: never a pick of the day. They still show under their topic.
 FILLER_TITLE = re.compile(
@@ -330,7 +330,7 @@ def main():
     unique = [{name: value for name, value in item.items() if not name.startswith("_")} for item in unique]
     for item in unique:
         item["filler"] = int(bool(FILLER_TITLE.search(item["title"])))
-    sheets = draw_sheets(unique, {source["id"]: source["topic"] for source in sources}, {source["id"] for source in sources if source.get("visual")})
+    sheets = draw_sheets(unique, {source["id"]: source["topic"] for source in sources}, {source["id"] for source in sources if source.get("visual") or source.get("place")})
     log = DATA / "seen.json"
     seen_at = json.loads(log.read_text()) if log.exists() else {}
     seen_at.update({name: NOW for name in [item["key"] for item in unique] + list(sheets.values())})
@@ -341,7 +341,7 @@ def main():
             if file.stem not in seen_at:
                 file.unlink()
 
-    lookup = {source["id"]: {"name": source["name"], "topic": source["topic"], **({"visual": 1} if source.get("visual") else {})} for source in sources}
+    lookup = {source["id"]: {"name": source["name"], "topic": source["topic"], **{flag: 1 for flag in ("visual", "place") if source.get(flag)}} for source in sources}
     path.write_text(json.dumps({"version": VERSION, "at": NOW, "topics": config["topics"], "sources": lookup, "sheets": sheets, "rows": SHEET[1], "items": unique}, ensure_ascii=False, separators=(",", ":")))
     for n, source in enumerate(sources):
         mine = [item for item in unique if item["source"] == source["id"]]
