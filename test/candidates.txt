@@ -1,100 +1,83 @@
-land|Permaculture Research Institute|https://www.permaculturenews.org/feed/
-land|Permaculture Association UK|https://www.permaculture.org.uk/blog/feed https://www.permaculture.org.uk/rss.xml
-land|Savanna Institute|https://www.savannainstitute.org/feed/
-land|Propagate|https://www.propagateag.com/feed https://www.propagateag.com/blog?format=rss
-land|Cornell Small Farms|https://smallfarms.cornell.edu/feed/
-land|Cornell forest farming|https://smallfarms.cornell.edu/tag/forest-farming/feed/
-land|ATTRA|https://attra.ncat.org/feed/
-land|ATTRA agroforestry|https://attra.ncat.org/tag/agroforestry/feed/
-land|Balkan Ecology Project|https://balkanecologyproject.blogspot.com/feeds/posts/default?alt=rss
-land|TreeYo|https://treeyopermacultureedu.com/feed/
-land|Permaculture Apprentice|https://permacultureapprentice.com/feed/
-land|Pip Magazine|https://pipmagazine.com.au/feed/
-land|Milkwood|https://www.milkwood.net/feed/
-land|Temperate Climate Permaculture|https://tcpermaculture.com/site/feed/
-land|Deep Green Permaculture|https://deepgreenpermaculture.com/feed/
-land|Verge Permaculture|https://vergepermaculture.ca/feed/
-land|Permaculture Women|https://www.permaculturewomen.com/feed/
-land|Holmgren|https://holmgren.com.au/feed/
-land|Permaculture Principles|https://permacultureprinciples.com/feed/
-land|Life in Syntropy|https://lifeinsyntropy.org/en/feed/ https://lifeinsyntropy.org/feed/
-land|EURAF|https://euraf.net/feed/
-land|World Agroforestry|https://www.worldagroforestry.org/rss.xml https://www.worldagroforestry.org/feed
-land|Rodale Institute|https://rodaleinstitute.org/feed/
-land|EcoFarming Daily|https://www.ecofarmingdaily.com/feed/
-land|Lowimpact|https://www.lowimpact.org/feed
-land|Happen Films|https://happenfilms.com/feed https://happenfilms.com/blog?format=rss
-land|Resilience food|https://www.resilience.org/category/food-water/feed/ https://www.resilience.org/tag/permaculture/feed/
-land|Resilience agroforestry tag|https://www.resilience.org/tag/agroforestry/feed/
-land|Mongabay agroecology|https://news.mongabay.com/feed/?post_type=post&topic=agroecology
-land|Mongabay permaculture|https://news.mongabay.com/feed/?post_type=post&topic=permaculture
-land|Agricology|https://agricology.co.uk/feed/
-land|Trees for the Future|https://trees.org/feed/
-land|Sustainable Food Trust|https://sustainablefoodtrust.org/feed/
-land|Agroecology Now|https://www.agroecologynow.net/feed/ https://www.agroecologynow.com/feed/
-land|Chelsea Green|https://www.chelseagreen.com/feed/
-land|Wikifarmer|https://wikifarmer.com/feed/
-land|The Overstory agroforestry.org|https://agroforestry.org/feed https://agroforestry.org/?format=feed&type=rss
-land|Practical Farmers of Iowa|https://practicalfarmers.org/feed/
-land|Farming the Woods|https://farmingthewoods.com/feed/
-land|Modern Farmer|https://modernfarmer.com/feed/
-world|War on the Rocks|https://warontherocks.com/feed/
-world|Responsible Statecraft|https://responsiblestatecraft.org/feeds/feed.rss https://responsiblestatecraft.org/feed/
-world|Lowy Interpreter|https://www.lowyinstitute.org/the-interpreter/rss.xml
-world|Chatham House|https://www.chathamhouse.org/path/83/feed.xml https://www.chathamhouse.org/rss.xml
-world|ECFR|https://ecfr.eu/feed/
-world|Carnegie|https://carnegieendowment.org/rss/solr/?fa=recentPubs https://carnegieendowment.org/rss
-world|Brookings|https://www.brookings.edu/feed/
-world|RUSI|https://www.rusi.org/rss.xml https://rusi.org/rss/latest-commentary.xml
-world|Foreign Affairs|https://www.foreignaffairs.com/rss.xml
-world|East Asia Forum|https://eastasiaforum.org/feed/
-world|African Arguments|https://africanarguments.org/feed/
-world|The New Humanitarian|https://www.thenewhumanitarian.org/rss/all.xml
-world|Middle East Eye|https://www.middleeasteye.net/rss
-world|Just Security|https://www.justsecurity.org/feed/
-world|New Lines|https://newlinesmag.com/feed/
-world|Atlantic Council|https://www.atlanticcouncil.org/feed/
-world|NPR World|https://feeds.npr.org/1004/rss.xml
-world|Politico Europe|https://www.politico.eu/feed/
-world|Meduza|https://meduza.io/rss/en/all
-world|Kyiv Independent|https://kyivindependent.com/feed/ https://kyivindependent.com/news-archive/rss/
-world|Bellingcat|https://www.bellingcat.com/feed/
-world|InSight Crime|https://insightcrime.org/feed/
-world|Americas Quarterly|https://www.americasquarterly.org/feed/
-world|Middle East Institute|https://www.mei.edu/rss.xml
-world|Geopolitical Monitor|https://www.geopoliticalmonitor.com/feed/
-world|The Conversation politics|https://theconversation.com/global/politics/articles.atom https://theconversation.com/uk/politics/articles.atom
-world|Japan Times|https://www.japantimes.co.jp/feed/
-world|SCMP|https://www.scmp.com/rss/91/feed
-world|IPS News|https://www.ipsnews.net/feed/
-architecture|AD earth|https://www.archdaily.com/tag/earth-construction.xml
-architecture|AD rammed earth|https://www.archdaily.com/tag/rammed-earth.xml
-architecture|AD bamboo|https://www.archdaily.com/tag/bamboo.xml
-architecture|AD vernacular|https://www.archdaily.com/tag/vernacular-architecture.xml
-architecture|AD natural materials|https://www.archdaily.com/tag/natural-materials.xml
-architecture|AD traditional materials|https://www.archdaily.com/tag/traditional-materials.xml
-architecture|AD adaptive reuse|https://www.archdaily.com/tag/adaptive-reuse.xml
-architecture|AD self-build|https://www.archdaily.com/tag/self-build.xml
-architecture|AD community|https://www.archdaily.com/tag/community-architecture.xml
-architecture|Dezeen rammed earth|https://www.dezeen.com/tag/rammed-earth/feed/
-architecture|Dezeen bamboo|https://www.dezeen.com/tag/bamboo/feed/
-architecture|Dezeen self-build|https://www.dezeen.com/tag/self-build/feed/
-architecture|Dezeen biomaterials|https://www.dezeen.com/tag/biomaterials/feed/
-architecture|Dezeen reuse|https://www.dezeen.com/tag/adaptive-reuse/feed/
-architecture|Designboom bamboo|https://www.designboom.com/tag/bamboo-architecture-and-design/feed/
-architecture|Designboom rammed earth|https://www.designboom.com/tag/rammed-earth-architecture/feed/
-architecture|Lloyd Kahn|https://www.lloydkahn.com/feed/ https://lloydkahn.com/feed/
-architecture|Shelter blog|https://www.theshelterblog.com/feed/
-architecture|StrawBale.com|https://www.strawbale.com/feed/
-architecture|The Mud Home|https://www.themudhome.com/feed https://www.themudhome.com/mudbuilding?format=rss
-architecture|Bamboo U|https://bamboou.com/feed/
-architecture|Failed Architecture|https://failedarchitecture.com/feed/
-architecture|Common Edge|https://commonedge.org/feed/
-architecture|MaterialDistrict|https://materialdistrict.com/feed/
-architecture|Landezine|https://landezine.com/feed/
-architecture|Spoon & Tamago|https://www.spoon-tamago.com/feed/
-architecture|Rural Studio|https://ruralstudio.org/feed/
-architecture|Mortise & Tenon|https://www.mortiseandtenonmag.com/blogs/blog.atom
-architecture|Inhabitat|https://inhabitat.com/feed/
-architecture|Architecture in Development|https://architectureindevelopment.org/feed
-architecture|Treehugger|https://www.treehugger.com/feeds/all
+debug|Permaculture Research Institute|https://www.permaculturenews.org/feed/
+debug|ATTRA|https://attra.ncat.org/feed/
+debug|Practical Farmers of Iowa|https://practicalfarmers.org/feed/
+debug|Life in Syntropy|https://lifeinsyntropy.org/en/feed/
+debug|Trees for the Future|https://trees.org/feed/
+debug|Happen Films|https://happenfilms.com/blog?format=rss
+debug|Architecture in Development|https://architectureindevelopment.org/feed
+debug|Brookings|https://www.brookings.edu/feed/
+debug|Carnegie|https://carnegieendowment.org/rss
+land|Permaculture Mag articles|https://www.permaculture.co.uk/articles/feed/ https://www.permaculture.co.uk/category/articles/feed/
+land|Permaculture Assoc blog|https://www.permaculture.org.uk/blog/rss.xml https://www.permaculture.org.uk/blog/rss
+land|Making Permaculture Stronger|https://makingpermaculturestronger.net/feed/
+land|Permaculture Education|https://permacultureeducation.org/feed/
+land|Good Life Permaculture|https://goodlifepermaculture.com.au/feed/
+land|Shades of Green|https://shadesofgreenpermaculture.com/feed/
+land|Permaculture NZ|https://permaculture.org.nz/feed/
+land|Porvenir Design|https://www.porvenirdesign.com/blog?format=rss
+land|Rancho Mastatal|https://ranchomastatal.com/blog?format=rss
+land|TreeYo Permaculture|https://treeyopermaculture.com/feed/
+land|Tenth Acre Farm|https://www.tenthacrefarm.com/feed/
+land|Edimentals|https://www.edimentals.com/blog/?feed=rss2
+land|Forest Garden Blog|https://forestgardenblog.wordpress.com/feed/
+land|foodforest.garden|https://www.foodforest.garden/feed/
+land|Medicinal Forest Garden|https://medicinalforestgardentrust.org/feed/
+land|Food Forest Living|https://foodforestliving.com/feed/
+land|Transformative Adventures|https://transformativeadventures.org/feed/
+land|Permaculture Visions|https://permaculturevisions.com/feed/
+land|Beyond Buckthorns|https://beyondbuckthorns.com/blog?format=rss
+land|Piwakawaka Valley|https://piwakawakavalley.co.nz/feed/
+land|Fields Without Fences|https://www.fieldswithoutfences.org/blog?format=rss
+land|No Dig Home|https://nodighome.com/feed/
+land|Midwest Permaculture|https://midwestpermaculture.com/feed/
+land|Koren Helbig|https://korenhelbig.com/feed/
+land|freepermaculture|https://www.freepermaculture.com/feed/
+land|Parkrose|https://blog.parkrosepermaculture.com/feed/
+land|Insteading|https://insteading.com/feed/
+land|Natural England blog|https://naturalengland.blog.gov.uk/feed/
+land|USDA Climate Hubs / NAC|https://www.fs.usda.gov/nac/rss.xml
+land|Forest Farmers|https://www.appalachianforestfarmers.org/feed
+land|Permaculture Podcast|https://www.thepermaculturepodcast.com/feed/
+land|Regenerative Skills|https://regenerativeskills.com/feed/
+land|Grow Forage Cook Ferment|https://www.growforagecookferment.com/feed/
+land|Practical Self Reliance|https://practicalselfreliance.com/feed/
+land|Woodland Trust|https://www.woodlandtrust.org.uk/blog/rss
+land|Reforest Action / Restor|https://restor.eco/feed
+land|Soil Association|https://www.soilassociation.org/rss
+land|Acres USA|https://www.acresusa.com/blogs/news.atom
+land|Agroforestry Partners WRI|https://www.wri.org/rss.xml
+land|Low-carbon Bioneers|https://bioneers.org/feed/
+land|Perennial Agriculture / Land Institute|https://landinstitute.org/feed/
+architecture|No Tech Magazine|https://www.notechmagazine.com/feed
+architecture|Earth Architecture|https://eartharchitecture.org/?feed=rss2
+architecture|WASP|https://www.3dwasp.com/en/feed/
+architecture|3DPrint construction|https://3dprint.com/category/3d-printed-buildings/feed/ https://3dprint.com/category/construction/feed/
+architecture|HempBuild Mag|https://www.hempbuildmag.com/home?format=rss https://www.hempbuildmag.com/feed
+architecture|Open Source Ecology|https://www.opensourceecology.org/feed/
+architecture|Earthship|https://earthship.com/feed/
+architecture|CalEarth|https://calearth.org/blogs/news.atom https://calearth.org/feed
+architecture|Ecohome|https://www.ecohome.net/feed/ https://www.ecohome.net/rss
+architecture|Green Building Advisor|https://www.greenbuildingadvisor.com/feed
+architecture|Passive House Plus|https://passivehouseplus.ie/feed https://passivehouseplus.ie/?format=feed&type=rss
+architecture|Parametric Architecture|https://parametric-architecture.com/feed/
+architecture|RIBA Journal|https://www.ribaj.com/feed https://www.ribaj.com/rss
+architecture|Earthbag Building|https://earthbagbuilding.wordpress.com/feed/
+architecture|Make|https://makezine.com/feed/
+architecture|Tiny House Talk|https://tinyhousetalk.com/feed/
+architecture|BuildingGreen|https://www.buildinggreen.com/rss.xml
+architecture|Atlas of Places|https://www.atlasofplaces.com/feed
+architecture|Biomimicry|https://biomimicry.org/feed/
+architecture|One Community|https://www.onecommunityglobal.org/feed/
+architecture|Low Impact Development UK (Lammas)|https://lammas.org.uk/en/feed/
+architecture|Dezeen materials|https://www.dezeen.com/tag/materials/feed/
+architecture|Dezeen sustainable architecture|https://www.dezeen.com/tag/sustainable-architecture/feed/
+architecture|Dezeen biodesign|https://www.dezeen.com/tag/biodesign/feed/
+architecture|Dezeen timber|https://www.dezeen.com/tag/timber/feed/
+architecture|Dezeen material innovation|https://www.dezeen.com/tag/material-innovation/feed/
+architecture|AD sustainability|https://www.archdaily.com/tag/sustainability.xml
+architecture|AD materials|https://www.archdaily.com/tag/materials.xml
+architecture|AD low-cost|https://www.archdaily.com/tag/low-cost.xml
+architecture|AD timber|https://www.archdaily.com/tag/timber-construction.xml
+architecture|AD circular|https://www.archdaily.com/tag/circular-economy.xml
+architecture|AD 3d printing|https://www.archdaily.com/tag/3d-printing.xml
+architecture|New Atlas architecture|https://newatlas.com/architecture/index.rss
