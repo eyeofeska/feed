@@ -40,7 +40,7 @@ OPENING = 1500           # characters of an article kept for its summary
 KEEP_DAYS = 3            # pictures and texts stay this long after an article leaves the list
 RETRY_DAYS = 2           # an article with no picture or text is tried again for this long
 BUDGET = 420             # seconds for all articles together. The rest wait for the next run
-VERSION = 4              # raise it to have every article read anew
+VERSION = 5              # raise it to have every article read anew
 SHEET = (6, 5)           # columns and rows of a topic's sheet of pictures
 CELL = 168               # side of a picture on it, in pixels
 # Podcasts, roundups, events and calls for money: never a pick of the day. They still show under their topic.
@@ -49,6 +49,14 @@ FILLER_TITLE = re.compile(
     r"|^(event|webinar|watch|listen|live|video)\s*:|\b(top|our|the|best|biggest) \d+ .{0,60}\b(20\d\d|year)\b|\btop \d+\b"
     r"|\b(most[- ](read|popular|viewed)|(favou?rite|best|biggest|top)\b.{0,40}\b(stories|discoveries|reads|photos|projects|buildings|houses|books|of (the year|20\d\d)|in 20\d\d))"
     r"|\bstories of (the year|20\d\d)", re.I)
+# What makes a story of a general news feed world affairs ("only": "affairs" in sources.json)
+AFFAIRS = re.compile(
+    r"\b(wars?|cease-?fires?|truces?|peace|air ?strikes?|drone (strike|attack|war)\w*|missiles?|nuclear|troops|army|military|militar\w+|militias?|rebels?|insurgen\w+|junta|coups?|occup(ied|ation)|invasion|annex\w*|frontline"
+    r"|sanctions?|tariffs?|embargo\w*|treat(y|ies)|summits?|talks|diploma\w+|embass\w+|ambassadors?|foreign (minister|ministry|policy|affairs)|geopolitic\w*|sovereign\w*|alliances?|allies|borders?|territor\w+"
+    r"|elections?|referendum|parliament|opposition|prime minister|president\w*|regime|dictator\w*|autocra\w+|democra\w+|protests?|uprising|crackdown|human rights|refugees?|asylum|migrants?|displaced|deport\w*|expulsion|genocide|ethnic|famine|aid"
+    r"|nato|united nations|u\.?n\.? (security|general|human|refugee|agency|envoy|chief)|european union|brussels|kremlin|white house|pentagon|brics|asean|african union|opec|cop3\d|climate (deal|talks|summit)|supreme leader|hezbollah|hamas|taliban|houthis?"
+    r"|strikes on|(?<!cyber-)(?<!cyber )attack(s|ed|ing)? (on|in|against|by|cuba|iran|ukraine)|attacking|drones|jihad\w*|islamist\w*|extremis\w+|beheaded|massacre\w*|peacekeep\w*|guterres|secretary-general"
+    r"|trump|putin|xi jinping|beijing|moscow|tehran|iran\w*|russia\w*|ukrain\w*|gaza|israel\w*|palestin\w*|taiwan\w*)\b", re.I)
 NOW = int(time.time())
 START = time.monotonic()
 FILLER = re.compile(r"\s*(The (?:post|article) .{0,200}? (appeared first|first appeared) on .*|Continue reading.*|Read more\b.*|\[(…|\.\.\.|&hellip;)\].*)$", re.I | re.S)
@@ -66,13 +74,15 @@ def prose(markup):
 
 def shorten(text, limit):
     """Cuts at the end of a sentence, else at a word."""
-    if len(text) <= limit:
+    if len(text) <= limit and not text.endswith(("…", "...")):
         return text
     part = text[:limit]
     ends = [m.end() for m in re.finditer(r"[.!?][\"'”’)]?(?=\s)", part)]
-    if ends and ends[-1] > limit * 0.45:
+    if ends and ends[-1] >= min(60, limit * 0.45):
         return part[:ends[-1]]
-    return part[:limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:-–") + "…"
+    if len(text) <= limit:
+        return text
+    return part[:limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:-–.…") + "…"
 
 
 def sentences(text):
@@ -126,6 +136,8 @@ def parse(body, source):
     stock = {part for part, count in counts.items() if count >= 3 and part}
     for item in items:
         item.update(_blurb=without(item["_blurb"], stock), _text=without(item["_text"], stock), _stock=stock)
+    if source.get("only") == "affairs":
+        items = [item for item in items if AFFAIRS.search(item["title"] + ". " + item["_blurb"])]
     if source.get("order") == "page":  # the feed of a front page: its own order says what matters
         items = [item for item in items if item["at"] > NOW - 2 * 86400][:PER_SOURCE]
     items.sort(key=lambda item: -item["at"])
