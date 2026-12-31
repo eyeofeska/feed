@@ -1,6 +1,6 @@
 # Status
 
-Last run: 2026-12-31 06:59 UTC, 346 headlines.
+Last run: 2026-12-31 08:45 UTC, 373 headlines.
 
 | Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts |
 |---|---|---|---|---|---|---|---|---|
@@ -24,22 +24,28 @@ Last run: 2026-12-31 06:59 UTC, 346 headlines.
 | Low-tech Magazine | tech | ok | 2 | 2026-09-24 | https://solar.lowtechmagazine.com/posts/index.xml |  | 2 | 2 |
 | IEEE Spectrum | tech | ok | 10 | 2026-12-30 | https://spectrum.ieee.org/feeds/feed.rss |  | 10 | 10 |
 | Hackaday | tech | ok | 7 | 2026-12-31 | https://hackaday.com/blog/feed/ |  | 7 | 7 |
-| Canary Media | tech | ok | 10 | 2026-12-30 | https://www.canarymedia.com/rss.rss |  | 10 | 10 |
+| Canary Media | tech | ok | 10 | 2026-12-31 | https://www.canarymedia.com/rss.rss |  | 10 | 10 |
 | New Atlas | tech | ok | 10 | 2026-12-31 | https://newatlas.com/index.rss |  | 10 | 10 |
 | Anthropocene Magazine | tech | ok | 10 | 2026-12-24 | https://www.anthropocenemagazine.org/feed/ |  | 10 | 10 |
-| Reasons to be Cheerful | hopeful | ok | 10 | 2026-12-23 | https://reasonstobecheerful.world/feed/ |  | 10 | 10 |
+| Reasons to be Cheerful | hopeful | ok | 10 | 2026-12-31 | https://reasonstobecheerful.world/feed/ |  | 10 | 10 |
 | Fix the News | hopeful | ok | 7 | 2026-12-30 | https://fixthenews.com/feed |  | 7 | 7 |
 | The Optimist Daily | hopeful | ok | 10 | 2026-12-31 | https://www.optimistdaily.com/feed/ |  | 10 | 10 |
-| Good News Network | hopeful | ok | 10 | 2026-12-30 | https://www.goodnewsnetwork.org/feed/ |  | 10 | 10 |
+| Good News Network | hopeful | ok | 10 | 2026-12-31 | https://www.goodnewsnetwork.org/feed/ |  | 10 | 10 |
+| Solarpunk Magazine | hopeful | ok | 2 | 2026-11-07 | https://solarpunkmagazine.com/feed |  | 2 | 2 |
+| SOLARPUNKS | hopeful | ok | 2 | 2026-10-19 | https://solarpunks.net/rss |  | 1 | 2 |
 | Rest of World | world | ok | 10 | 2026-12-30 | https://restofworld.org/feed/latest/ |  | 10 | 10 |
-| The Conversation | world | ok | 10 | 2026-12-28 | https://theconversation.com/global/articles.atom |  | 10 | 10 |
+| The Conversation | world | ok | 10 | 2026-12-30 | https://theconversation.com/global/articles.atom |  | 10 | 10 |
 | Al Jazeera | world | ok | 10 | 2026-12-31 | https://www.aljazeera.com/xml/rss/all.xml |  | 10 | 10 |
 | The Diplomat | world | ok | 10 | 2026-12-30 | https://thediplomat.com/feed/ |  | 10 | 10 |
 | Crisis Group | world | ok | 10 | 2026-12-26 | https://www.crisisgroup.org/rss.xml |  | 9 | 10 |
-| Global Voices | world | ok | 10 | 2026-12-31 | https://globalvoices.org/feed/ |  | 10 | 10 |
+| Global Voices | world | old headlines | 10 | 2026-12-31 |  | https://globalvoices.org/feed/: ConnectTimeout | 10 | 10 |
 | BBC World | world | ok | 9 | 2026-12-31 | https://feeds.bbci.co.uk/news/world/rss.xml |  | 9 | 9 |
 | The Guardian | world | ok | 10 | 2026-12-31 | https://www.theguardian.com/world/rss |  | 10 | 10 |
-| DW | world | ok | 9 | 2026-12-30 | https://rss.dw.com/rdf/rss-en-world |  | 8 | 9 |
-| France 24 | world | ok | 10 | 2026-12-30 | https://www.france24.com/en/rss |  | 10 | 10 |
+| DW | world | ok | 8 | 2026-12-30 | https://rss.dw.com/rdf/rss-en-world |  | 7 | 8 |
+| France 24 | world | ok | 10 | 2026-12-31 | https://www.france24.com/en/rss |  | 10 | 10 |
 | Foreign Policy | world | ok | 10 | 2026-12-30 | https://foreignpolicy.com/feed/ |  | 10 | 10 |
 | UN News | world | ok | 10 | 2026-12-30 | https://news.un.org/feed/subscribe/en/news/all/rss.xml |  | 10 | 9 |
+| Our World in Data | world | ok | 10 | 2026-12-19 | https://ourworldindata.org/atom-data-insights.xml |  | 10 | 10 |
+| FlowingData | world | ok | 10 | 2026-12-30 | https://flowingdata.com/feed |  | 10 | 10 |
+| The Pudding | world | ok | 2 | 2026-12-07 | https://pudding.cool/feed/index.xml |  | 2 | 2 |
+| Visual Capitalist | world | ok | 2 | 2026-12-30 | https://www.visualcapitalist.com/feed/ |  | 2 | 2 |
