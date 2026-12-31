@@ -33,13 +33,13 @@ PER_SOURCE = 10          # headlines kept from each publication
 MAX_AGE_DAYS = 45        # older ones go, but a slow publication keeps its newest 2
 MAX_TITLE = 160
 SKIP = re.compile(r"\b(sponsored|giveaway|gift guide|newsletter|webinar)\b", re.I)
-PICTURE = 256            # side of a thumbnail, in pixels
+PICTURE = 216            # side of a thumbnail, in pixels
 BLURB = 260              # characters
 OPENING = 1500           # characters of an article kept for its summary
 KEEP_DAYS = 3            # pictures and texts stay this long after an article leaves the list
 RETRY_DAYS = 2           # an article with no picture or text is tried again for this long
 BUDGET = 420             # seconds for all articles together. The rest wait for the next run
-VERSION = 3              # raise it to have every article read anew
+VERSION = 4              # raise it to have every article read anew
 NOW = int(time.time())
 START = time.monotonic()
 FILLER = re.compile(r"\s*(The (?:post|article) .{0,200}? (appeared first|first appeared) on .*|Continue reading.*|Read more\b.*|\[(…|\.\.\.|&hellip;)\].*)$", re.I | re.S)
@@ -178,7 +178,7 @@ def thumbnail(url, path):
         picture = ImageOps.exif_transpose(picture).convert("RGBA")
         ground = Image.new("RGBA", picture.size, "white")
         ground.alpha_composite(picture)
-        ImageOps.fit(ground.convert("RGB"), (PICTURE, PICTURE), Image.LANCZOS, centering=(0.5, 0.4)).save(path, "JPEG", quality=78, optimize=True)
+        ImageOps.fit(ground.convert("RGB"), (PICTURE, PICTURE), Image.LANCZOS, centering=(0.5, 0.4)).save(path, "JPEG", quality=70, optimize=True, progressive=True)
         return True
     except Exception:  # any picture that cannot be read is no picture
         return False
