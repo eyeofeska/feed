@@ -1,11 +1,11 @@
 # feed
 
-Collects headlines and links from a hand-picked list of publications, for the Feed Home screen widget.
+Collects headlines, blurbs and small pictures from a hand-picked list of publications, for the Feed Home screen widget.
 
-`sources.json` → `build.py` (every 4 hours, on GitHub Actions) → `feed.json` → widget
+`sources.json` → `build.py` (every 4 hours, on GitHub Actions) → the `data` branch → widget
 
 - **`sources.json`** is the only file to edit. Add or remove a publication there, and the next run picks it up.
-- **`feed.json`** is what the widget reads: titles, links and dates only. No article text.
+- **The [`data` branch](../../tree/data)** is what the widget reads: `feed.json` (titles, links, dates, blurbs), `img/` (a small square of each lead picture) and `text/` (the opening of each article, at most 1,500 characters, from which the widget writes its summary). Each run replaces it, so nothing older than the current list is kept.
 - **`STATUS.md`** shows which publications answered on the last run.
 
 Votes and reading preferences are not stored here. They stay in the widget on the phone.

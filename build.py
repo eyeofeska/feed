@@ -1,29 +1,77 @@
-"""Reads every publication in sources.json and writes feed.json (headlines) and STATUS.md (what worked).
+"""Reads every publication in sources.json and writes data/ (what the widget reads) and STATUS.md (what worked).
+
+data/feed.json    headlines, links, dates, blurbs
+data/img/KEY.jpg  a small square of the article's lead picture
+data/text/KEY.txt the opening of the article, from which the widget's summary is written
 
 sources.json is the only file to edit. A source that fails keeps its last headlines.
+data/ is also the cache: an article that is in it already is not fetched again.
 """
 import calendar
+import hashlib
 import html
+import io
 import json
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+from urllib.robotparser import RobotFileParser
 
 import feedparser
 import requests
+import trafilatura
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).parent
+DATA = ROOT / "data"
 AGENT = "eyeofeska-feed/1.0 (+https://github.com/eyeofeska/feed)"
 PER_SOURCE = 10          # headlines kept from each publication
 MAX_AGE_DAYS = 45        # older ones go, but a slow publication keeps its newest 2
 MAX_TITLE = 160
 SKIP = re.compile(r"\b(sponsored|giveaway|gift guide|newsletter|webinar)\b", re.I)
+PICTURE = 256            # side of a thumbnail, in pixels
+BLURB = 260              # characters
+OPENING = 1500           # characters of an article kept for its summary
+RETRY_DAYS = 2           # an article with no picture or text is tried again for this long
+BUDGET = 420             # seconds for all articles together. The rest wait for the next run
 NOW = int(time.time())
+START = time.monotonic()
+FILLER = re.compile(r"\s*(The post .{0,200}? (appeared first|first appeared) on .*|Continue reading.*|Read more\b.*|\[(…|\.\.\.|&hellip;)\].*)$", re.I | re.S)
 
 
 def clean(text):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", "", text or ""))).strip()
+
+
+def prose(markup):
+    """Text of a piece of HTML, with a space where a tag was a break."""
+    markup = re.sub(r"(?is)<(script|style|figure|figcaption)\b.*?</\1>", " ", markup or "")
+    return FILLER.sub("", clean(re.sub(r"(?i)<(/?p|br|/?div|/?h\d|/?li)\b[^>]*>", " ", markup))).strip()
+
+
+def shorten(text, limit):
+    """Cuts at the end of a sentence, else at a word."""
+    if len(text) <= limit:
+        return text
+    part = text[:limit]
+    ends = [m.end() for m in re.finditer(r"[.!?][\"'”’)]?(?=\s)", part)]
+    if ends and ends[-1] > limit * 0.45:
+        return part[:ends[-1]]
+    return part[:limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:-–") + "…"
+
+
+def pictures(entry, content):
+    """Addresses of an entry's pictures in the feed, the likeliest first."""
+    found = [(m.get("url"), int(re.sub(r"\D", "", str(m.get("width") or "")) or 0)) for m in entry.get("media_content", [])
+             if (m.get("medium") or m.get("type") or "image").startswith("image")]
+    found.sort(key=lambda pair: -pair[1])
+    out = [url for url, _ in found]
+    out += [e.get("href") for e in entry.get("enclosures", []) if (e.get("type") or "").startswith("image")]
+    out += re.findall(r"""(?i)<img\b[^>]*?\bsrc=["']([^"']+)""", content)[:2]
+    out += [m.get("url") for m in entry.get("media_thumbnail", [])]
+    return [html.unescape(url) for url in out if url]
 
 
 def parse(body):
@@ -35,7 +83,10 @@ def parse(body):
             continue
         if not url.startswith("https://") or len(url) > 380:
             continue
-        items.append({"title": title, "url": url, "at": min(calendar.timegm(when), NOW)})
+        summary = entry.get("summary") or ""
+        content = max([c.get("value") or "" for c in entry.get("content", [])] + [summary], key=len)
+        items.append({"title": title, "url": url, "at": min(calendar.timegm(when), NOW),
+                      "_blurb": prose(summary), "_text": prose(content), "_pictures": pictures(entry, content + summary)})
     items.sort(key=lambda item: -item["at"])
     fresh = NOW - MAX_AGE_DAYS * 86400
     return [item for n, item in enumerate(items) if n < 2 or item["at"] > fresh][:PER_SOURCE]
@@ -59,10 +110,96 @@ def read(source):
     return [], None, problems
 
 
+robots, session = {}, requests.Session()
+session.headers["User-Agent"] = AGENT
+
+
+def allowed(url):
+    host = urlsplit(url).netloc
+    if host not in robots:
+        rules = RobotFileParser()
+        try:
+            reply = session.get(f"https://{host}/robots.txt", timeout=10)
+            rules.parse(reply.text.splitlines() if reply.ok else [])
+        except requests.RequestException:
+            rules.parse([])
+        robots[host] = rules
+    return robots[host].can_fetch(AGENT, url)
+
+
+def load(url, limit):
+    with session.get(url, timeout=15, stream=True) as reply:
+        reply.raise_for_status()
+        body = b""
+        for chunk in reply.iter_content(65536):
+            body += chunk
+            if len(body) > limit:
+                raise ValueError("too large")
+        return body
+
+
+def thumbnail(url, path):
+    """Saves a square of the picture. False if it is none, or too small to be one."""
+    try:
+        picture = Image.open(io.BytesIO(load(url, 15_000_000)))
+        if min(picture.size) < 150 or max(picture.size) > 3.2 * min(picture.size):
+            return False
+        picture.draft("RGB", (PICTURE * 2, PICTURE * 2))
+        picture = ImageOps.exif_transpose(picture).convert("RGBA")
+        ground = Image.new("RGBA", picture.size, "white")
+        ground.alpha_composite(picture)
+        ImageOps.fit(ground.convert("RGB"), (PICTURE, PICTURE), Image.LANCZOS, centering=(0.5, 0.4)).save(path, "JPEG", quality=78, optimize=True)
+        return True
+    except Exception:  # any picture that cannot be read is no picture
+        return False
+
+
+def enrich(item):
+    """Adds blurb, pic and text to a new article. The page is opened only for what the feed lacks."""
+    key, address = item["key"], item["url"]
+    blurb, text, found = item["_blurb"], item["_text"], item["_pictures"]
+    path = DATA / "img" / f"{key}.jpg"
+    pic = any(thumbnail(urljoin(address, url), path) for url in found[:3])
+    if not pic or len(text) < 700 or len(blurb) < 40:
+        try:
+            if allowed(address):
+                page = load(address, 5_000_000)
+                about = trafilatura.extract_metadata(page)
+                body = clean(trafilatura.extract(page, include_comments=False, include_tables=False) or "")
+                if len(body) > len(text):
+                    text = body
+                if about and len(blurb) < 40:
+                    blurb = clean(about.description) or blurb
+                if about and about.image and not pic:
+                    pic = thumbnail(urljoin(address, about.image), path)
+        except Exception as error:  # blocked, gone or odd: the feed's own words stay
+            print("page", type(error).__name__, address)
+    if len(blurb) < 40:
+        blurb = text
+    if len(text) >= 200:
+        (DATA / "text" / f"{key}.txt").write_text(shorten(text, OPENING))
+    item.update(blurb=shorten(blurb, BLURB), pic=int(pic), text=int(len(text) >= 200))
+
+
+def enrich_source(items, known):
+    """One article after the other, so that no site gets many requests at once."""
+    for item in items:
+        old = known.get(item["key"])
+        whole = old and ((old["pic"] and old["text"]) or item["at"] < NOW - RETRY_DAYS * 86400)
+        if whole or (time.monotonic() - START > BUDGET):
+            item.update({name: old[name] for name in ("blurb", "pic", "text")} if old else {"blurb": shorten(item.get("_blurb", ""), BLURB), "pic": 0, "text": 0})
+        elif "_text" in item:
+            enrich(item)
+        elif old:
+            item.update({name: old[name] for name in ("blurb", "pic", "text")})
+
+
 def main():
     config = json.loads((ROOT / "sources.json").read_text())
     sources = config["sources"]
-    path = ROOT / "feed.json"
+    for name in ("img", "text"):
+        (DATA / name).mkdir(parents=True, exist_ok=True)
+    path = DATA / "feed.json"
     old = json.loads(path.read_text())["items"] if path.exists() else []
     with ThreadPoolExecutor(8) as pool:
         results = list(pool.map(read, sources))
@@ -84,11 +221,28 @@ def main():
     if not unique:
         raise SystemExit("No source answered, so nothing was written")
 
+    known = {item["key"]: item for item in old if "key" in item}
+    groups = {}
+    for item in unique:
+        item["key"] = hashlib.sha1(item["url"].encode()).hexdigest()[:12]
+        groups.setdefault(item["source"], []).append(item)
+    with ThreadPoolExecutor(10) as pool:
+        list(pool.map(lambda items: enrich_source(items, known), groups.values()))
+    unique = [{name: value for name, value in item.items() if not name.startswith("_")} for item in unique]
+    for folder, flag in (("img", "pic"), ("text", "text")):
+        keep = {item["key"] for item in unique if item[flag]}
+        for file in (DATA / folder).iterdir():
+            if file.stem not in keep:
+                file.unlink()
+
     lookup = {source["id"]: {"name": source["name"], "topic": source["topic"]} for source in sources}
     path.write_text(json.dumps({"at": NOW, "topics": config["topics"], "sources": lookup, "items": unique}, ensure_ascii=False, separators=(",", ":")))
+    for n, source in enumerate(sources):
+        mine = [item for item in unique if item["source"] == source["id"]]
+        rows[n] += f" {sum(item['pic'] for item in mine)} | {sum(item['text'] for item in mine)} |"
     (ROOT / "STATUS.md").write_text(
         f"# Status\n\nLast run: {time.strftime('%Y-%m-%d %H:%M', time.gmtime(NOW))} UTC, {len(unique)} headlines.\n\n"
-        "| Publication | Topic | State | Headlines | Newest | Feed | Problems |\n|---|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
+        "| Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts |\n|---|---|---|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
 
 
 if __name__ == "__main__":
