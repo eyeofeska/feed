@@ -1,0 +1,106 @@
+package io.github.eyeofeska.feed
+
+import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.util.Log
+import android.widget.Toast
+import kotlin.concurrent.thread
+
+object Taps {
+    const val WHAT = "what"
+    const val WHICH = "which"
+    val LEAVES = setOf("read", "zoom")   // open something in front of the Home screen
+    @Volatile var arrived = 0L
+
+    /** The taps that change the widget itself. */
+    fun act(ctx: Context, what: String, which: String) {
+        when (what) {
+            "tab" -> Store.edit(ctx) { it.tab = which; it.open = null; it.undo = null }
+            "open" -> Store.edit(ctx) { it.open = if (it.open == which) null else which }
+            "up", "down" -> Store.edit(ctx) { s -> find(ctx, s, which)?.let { vote(s, it, if (what == "up") 1 else -1) } }
+            "undo" -> Store.edit(ctx) { s -> s.votes = s.votes.filter { it.url != s.undo }; s.undo = null }
+            "refresh" -> return RefreshJob.now(ctx)
+            else -> return
+        }
+        Render.all(ctx)
+    }
+
+    fun find(ctx: Context, s: State, url: String) = s.day.find { it.url == url } ?: Store.feed(ctx).find { it.url == url }
+
+    /** The same thumb twice takes the vote back. */
+    fun vote(s: State, x: Story, v: Int) {
+        val old = s.votes.find { it.url == x.url }
+        s.votes = s.votes.filter { it.url != x.url }
+        if (old?.v != v) s.votes = (listOf(Vote(x.url, v, x.title.take(120), x.source, x.topic)) + s.votes).take(300)
+        if (v < 0) {
+            s.undo = x.url
+            if (s.open == x.url) s.open = null
+        }
+    }
+
+    /** The whole chart is loaded when its story is unfolded. */
+    fun chartFor(ctx: Context, what: String, which: String): String? =
+        if (what != "open") null else Store.look(ctx) { s -> if (s.open != which) null else find(ctx, s, which)?.takeIf { it.full && !Net.chart(ctx, it.key).exists() }?.key }
+
+    fun leave(from: Activity, what: String, which: String) {
+        try {
+            if (what == "zoom") from.startActivity(Intent(from, ZoomActivity::class.java).putExtra(WHICH, which))
+            else if (which.startsWith("https://")) from.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(which)).addCategory(Intent.CATEGORY_BROWSABLE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(from, R.string.no_browser, Toast.LENGTH_LONG).show()
+        }
+    }
+}
+
+/**
+ * Takes every tap on the widget. A list on a widget sends all its taps one way: to a receiver, which leaves the Home screen calm,
+ * or to an activity, which may always open a page but can blink. The receiver comes first. Should a phone not let it open pages,
+ * it finds out at the first Read, opens nothing that once, and the list goes by TapActivity from then on.
+ */
+class TapReceiver : BroadcastReceiver() {
+    override fun onReceive(ctx: Context, intent: Intent) {
+        val what = intent.getStringExtra(Taps.WHAT) ?: return
+        val which = intent.getStringExtra(Taps.WHICH) ?: ""
+        val app = ctx.applicationContext
+        if (what in Taps.LEAVES) {
+            val sent = System.nanoTime()
+            runCatching { ctx.startActivity(Intent(ctx, TapActivity::class.java).putExtras(intent).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)) }
+            later {
+                Thread.sleep(3000)
+                if (Taps.arrived < sent) {
+                    Log.w("Feed", "pages are opened by activity from now on")
+                    Store.edit(app) { it.viaActivity = true }
+                    Render.all(app)
+                }
+            }
+            return
+        }
+        Taps.act(app, what, which)
+        Taps.chartFor(app, what, which)?.let { key -> later { if (Net.loadChart(app, key)) Render.all(app) } }
+    }
+
+    private fun later(work: () -> Unit) {
+        val hold = goAsync()
+        thread { try { work() } finally { hold.finish() } }
+    }
+}
+
+class TapActivity : Activity() {
+    override fun onCreate(saved: Bundle?) {
+        super.onCreate(saved)
+        Taps.arrived = System.nanoTime()
+        val what = intent.getStringExtra(Taps.WHAT) ?: ""
+        val which = intent.getStringExtra(Taps.WHICH) ?: ""
+        if (what in Taps.LEAVES) Taps.leave(this, what, which)
+        else {
+            Taps.act(applicationContext, what, which)
+            Taps.chartFor(this, what, which)?.let { key -> thread { if (Net.loadChart(applicationContext, key)) Render.all(applicationContext) } }
+        }
+        finish()
+    }
+}
