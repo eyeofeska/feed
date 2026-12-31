@@ -65,9 +65,13 @@ AFFAIRS = re.compile(
 MAKING = re.compile(
     r"\b(natural (building|materials?|plasters?|fib(re|er)s?)|earth(en|bags?|ships?)|earth[- ](sheltered|construction|blocks?|walls?|bricks?|building|craft)|(rammed|compressed|printed|raw)[- ]earth|adobe|cob|cobbauge|mud(bricks?)?|clay (plaster|walls?|houses?|blocks?)"
     r"|bamboo|straw(bales?)?|thatch\w*|hemp\w*|mycelium|seaweed|limecrete|lime (plaster|render|mortar)|to lime|dry[- ]stone|bio-?(based|materials?|design|regional|climatic|plastics?)|biogenic|local materials?|traditional (materials|building|techniques)|vernacular|indigenous"
-    r"|self[- ]?(build\w*|built|sufficien\w*)|owner[- ]built|hand[- ]?built|low[- ](cost|tech|carbon|impact|budget)|affordable (hous\w+|homes?)|off[- ]?grid|community[- ](built|led|build\w*)|co-?housing|eco-?villages?|salvaged?|reclaimed|upcycl\w*|circular (economy|construction|design|architecture|building)|built from waste|reuse"
+    r"|self[- ]?(build\w*|built|sufficien\w*)|owner[- ]built|hand[- ]?built|low[- ](cost|tech|carbon|impact|budget)|affordable (hous\w+|homes?)|off[- ]?grid|community[- ](built|led|build\w*)|co-?housing|eco-?villages?|salvaged?|reclaimed|upcycl\w*|circular (economy|construction|design|architecture|building)|built from waste"
     r"|passive cooling|zero[- ]carbon|carbon[- ]negative|regenerative|solarpunk|permaculture|food forests?|3d[- ]print\w*|flood[- ]resilient|climate[- ](responsive|resilient)|floating (schools?|homes?|houses?|neighbourhoods?|futures?))\b", re.I)
-ONLY = {"affairs": AFFAIRS, "making": MAKING}
+# What makes a story one of growing food and tending land ("only": "growing")
+GROWING = re.compile(
+    r"\b(agro-?forest\w*|agro-?ecolog\w*|agrivoltaics?|permaculture|syntropic|silvopastur\w*|alley cropping|(food|edible) forests?|forest (gardens?|gardening|farm\w*)|tree crops?|regenerative|soils?|compost\w*|mulch\w*|no[- ]dig|cover crops?|orchards?|(fruit|nut) trees?"
+    r"|perennials?|hedgerows?|pollinators?|rain ?gardens?|water harvesting|rewet\w*|grow(ing|ers?)? (food|your|guide|fruit|vegetables?|crops?|trees?|mushrooms?|\w+: a guide)|how to grow|gardens?|gardening|gardeners?|seeds?|farm(s|ers?|ing|land)?|smallholders?|organic (method|farm\w*|grow\w*)|crops?|mushrooms?)\b", re.I)
+ONLY = {"affairs": AFFAIRS, "making": MAKING, "growing": GROWING}
 NOW = int(time.time())
 START = time.monotonic()
 FILLER = re.compile(r"\s*(The (?:post|article) .{0,200}? (appeared first|first appeared) on .*|Continue reading.*|Read more\b.*|\[(…|\.\.\.|&hellip;)\].*)$", re.I | re.S)
@@ -144,13 +148,13 @@ def parse(body, source):
         summary = entry.get("summary") or ""
         content = max([c.get("value") or "" for c in entry.get("content", [])] + [summary], key=len)
         items.append({"title": title, "url": url, "at": min(calendar.timegm(when), NOW),
-                      "_tags": " | ".join(tag.get("term") or "" for tag in entry.get("tags", [])), "_blurb": "" if source.get("blurb") == "page" else body_of(prose(summary), title), "_text": body_of(prose(content), title), "_pictures": pictures(entry, content + summary)})
+                      "_blurb": "" if source.get("blurb") == "page" else body_of(prose(summary), title), "_text": body_of(prose(content), title), "_pictures": pictures(entry, content + summary)})
     counts = Counter(part for item in items for part in set(sentences(item["_blurb"]) + sentences(item["_text"])))
     stock = {part for part, count in counts.items() if count >= 3 and part}
     for item in items:
         item.update(_blurb=without(item["_blurb"], stock), _text=without(item["_text"], stock), _stock=stock)
     if source.get("only"):
-        items = [item for item in items if ONLY[source["only"]].search(". ".join([item["title"], item["_blurb"]] + ([item["_tags"]] if source["only"] == "making" else [])))]
+        items = [item for item in items if ONLY[source["only"]].search(item["title"] + ". " + item["_blurb"])]
     if source.get("order") == "page":  # the feed of a front page: its own order says what matters
         items = [item for item in items if item["at"] > NOW - 2 * 86400][:PER_SOURCE]
     items.sort(key=lambda item: -item["at"])
