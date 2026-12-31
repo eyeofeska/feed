@@ -50,19 +50,20 @@ def main():
     print(f"Collected {(now - feed['at']) / 3600:.1f} hours ago. * = in the current list (its copy can be reused), d = days since first picked.")
     for topic in feed["topics"]:
         print(f"\n== {topic}")
-        count, shown = {}, 0
+        count, shown, charts = {}, 0, 0
         for item in sorted(feed["items"], key=lambda i: -i["at"]):
             source = feed["sources"][item["source"]]
             age = (now - item["at"]) / 86400
             visual = bool(source.get("visual"))
-            if source["topic"] != topic or item["filler"] or shown >= MOST[topic]:
+            if source["topic"] != topic or item["filler"] or (charts >= 10 if visual else shown >= MOST[topic]):
                 continue
             if age > (14 if visual else MAX_AGE.get(topic, 45)) and not source.get("place"):
                 continue
-            if count.get(item["source"], 0) >= PER_SOURCE:
+            if count.get(item["source"], 0) >= (3 if visual else PER_SOURCE):
                 continue
             count[item["source"]] = count.get(item["source"], 0) + 1
-            shown += 1
+            shown += not visual
+            charts += visual
             marks = ("*" if item["url"] in have else "") + (f" d{int((now - first[item['url']]) / 86400)}" if item["url"] in first else "")
             print(f"{item['key']}{marks} | {source['name']}{' INFOGRAPHIC' if visual else ''} | {age:.0f}d | {item['title']} | {item['blurb'][:110]}")
 

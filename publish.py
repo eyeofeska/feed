@@ -13,7 +13,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-LEAST = {"world": 9, "land": 6, "architecture": 6, "tech": 4, "hopeful": 4}
+LEAST = {"world": 10, "land": 6, "architecture": 6, "tech": 4, "hopeful": 4}
 
 
 def git(*args):
