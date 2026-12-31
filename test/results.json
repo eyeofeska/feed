@@ -1,0 +1,2738 @@
+[
+ {
+  "topic": "debug",
+  "name": "Permaculture Research Institute",
+  "debug": [
+   200,
+   "text/html; charset=utf-8",
+   "<!doctype html>\n<title>Site Maintenance</title>\n<style>\n  body { text-align: center; padding: 150px; }\n  h1 { font-size: 50px; }\n  body { font: 20px Helvetica, sans-serif; color: #333; }\n  article { display: block; text-align: left; width: 650px; margin: 0 auto; }\n  a { color: #dc8100; text-decoration: none; }\n  a:hover { color: #333; text-decoration: none; }\n</style>\n\n<article>\n    <h1>Website is under maintenance</h1>\n    <div>\n        <p>We are doing some maintenance on our website to improve your experience. Meanwhile, follow us on Social Media</p>\n    </div>\n</article><script>(function(){"
+  ]
+ },
+ {
+  "topic": "debug",
+  "name": "ATTRA",
+  "debug": [
+   200,
+   "text/html; charset=utf-8",
+   "<!DOCTYPE html>\n<html lang=\"en-US\">\n  <head>\t\t\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <meta name=\"format-detection\" content=\"telephone=no\">\n    <title>ATTRA &#8211; NCAT</title>\n    <style type=\"text/css\">\n      @font-face {\n        font-family: ABC Whyte Variable;\n        src: url('https://www.ncat.org/wp-content/themes/ncat/assets/fonts/ABCWhyteVariable.woff2') format(\"woff2\"), url('https://www.ncat.org/wp-content/themes/ncat/assets/fonts/ABCWhyteVariable.woff') format(\"woff\");\n        font-weight: 100 900;\n        font-sty"
+  ]
+ },
+ {
+  "topic": "debug",
+  "name": "Practical Farmers of Iowa",
+  "debug": [
+   200,
+   "application/rss+xml; charset=UTF-8",
+   "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"\n\txmlns:content=\"http://purl.org/rss/1.0/modules/content/\"\n\txmlns:wfw=\"http://wellformedweb.org/CommentAPI/\"\n\txmlns:dc=\"http://purl.org/dc/elements/1.1/\"\n\txmlns:atom=\"http://www.w3.org/2005/Atom\"\n\txmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\"\n\txmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\"\n\t>\n\n<channel>\n\t<title>Practical Farmers of Iowa</title>\n\t<atom:link href=\"https://practicalfarmers.org/feed/\" rel=\"self\" type=\"application/rss+xml\" />\n\t<link>https://practicalfarmers.org</link>\n\t<description>Practical Farmers of Iowa</de"
+  ]
+ },
+ {
+  "topic": "debug",
+  "name": "Life in Syntropy",
+  "debug": [
+   200,
+   "text/html",
+   "<html>\n<head ><style>*{margin: 0; padding: 0;}</style><meta  name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1\" content=\"\"><script>\n  if (!\"gdprAppliesGlobally\" in window) {\n    window.gdprAppliesGlobally = true\n  }\n  if (!(\"cmp_id\" in window) || window.cmp_id < 1) {\n    window.cmp_id = 0\n  }\n  if (!(\"cmp_cdid\" in window)) {\n    window.cmp_cdid = \"40679ccc92462\"\n  }\n  if (!(\"cmp_params\" in window)) {\n    window.cmp_params = \"\"\n  }\n  if (!(\"cmp_host\" in window)) {\n    window.cmp_host = \"d.delivery.consentmanager.net\"\n  }\n  if (!(\"cmp_cdn\" in window)) {\n    window.cmp"
+  ]
+ },
+ {
+  "topic": "debug",
+  "name": "Trees for the Future",
+  "debug": [
+   200,
+   "text/html",
+   "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><script>\n\n      document.documentElement.classList.add('reveal-pending');\n      setTimeout(function () {\n        document.documentElement.classList.remove('reveal-pending');\n      }, 4000);\n    </script><link rel=\"icon\" href=\"/favicon.ico\" sizes=\"32x32\"><link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\"><link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\"><meta name=\"generator\" content=\"Astro v7.2.0\"><title>Stories â Trees for the Future</title><link rel="
+  ]
+ },
+ {
+  "topic": "debug",
+  "name": "Happen Films",
+  "debug": [
+   200,
+   "text/html; charset=UTF-8",
+   "\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset='utf-8'>\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" id=\"wixDesktopViewport\" />\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"generator\" content=\"Wix.com Website Builder\"/>\n  <meta name=\"format-detection\" content=\"telephone=no\">\n  <meta name=\"skype_toolbar\" content=\"skype_toolbar_parser_compatible\">\n  \n\n  <link rel=\"icon\" sizes=\"192x192\" href=\"https://static.parastorage.com/client/pfavico.ico\" type=\"image/x-icon\"/>\n  <link rel=\"shortcut icon\" href=\"https://static.parastorage.com/client/pf"
+  ]
+ },
+ {
+  "topic": "debug",
+  "name": "Architecture in Development",
+  "debug": [
+   200,
+   "text/html; charset=utf-8",
+   "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<title>A--D</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=yes\">\n<meta charset=\"UTF-8\">\n<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-MXFXF5H');</script>\n<!-- End Google Tag Manager -->\n<link re"
+  ]
+ },
+ {
+  "topic": "debug",
+  "name": "Brookings",
+  "debug": [
+   200,
+   "text/html; charset=UTF-8",
+   "<!DOCTYPE html>\n<html lang=\"en-US\">\n\n<head>\n\t<meta charset=\"UTF-8\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\">\n\t<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />\n<link rel=\"alternate\" href=\"https://www.brookings.edu/\" hreflang=\"en-US\" />\n<link rel=\"alternate\" href=\"https://www.brookings.edu/es/\" hreflang=\"es\" />\n<link rel=\"alternate\" href=\"https://www.brookings.edu/ar/\" hreflang=\"ar\" />\n<link rel=\"alternate\" href=\"https://www.brookings.edu/zh/\" hreflang=\"zh-CN\" />\n<link rel=\"alternate\" "
+  ]
+ },
+ {
+  "topic": "debug",
+  "name": "Carnegie",
+  "debug": [
+   200,
+   "text/html; charset=utf-8",
+   "<!DOCTYPE html><html dir=\"ltr\" lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" href=\"/_next/static/media/043b82ab31bba5a4-s.p.0c6mydv295izq.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"/><link rel=\"preload\" href=\"/_next/static/media/248e1dc0efc99276-s.p.1d6sb5kuiz5lw.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"/><link rel=\"preload\" href=\"/_next/static/media/47fe1b7cd6e6ed85-s.p.3bh2vc0w-r-ll.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"/><link rel=\"preload\" href=\"/_next/static/media/4b766aa38fdaaae3-s."
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Permaculture Mag articles",
+  "problems": [],
+  "feed": "https://www.permaculture.co.uk/articles/feed/",
+  "items": [
+   [
+    "2026-12-23",
+    "Learn more for FREE!",
+    "Podcasts Morag Gamble’s Sense-making in a Changing World This fantastic series from Australian permaculture educator, Morag Gamble, explores ‘what now’ — what t",
+    3737,
+    "https://www.permaculture.co.uk/articles/learn-more-for-free/"
+   ],
+   [
+    "2026-11-10",
+    "Gifts that Grow Change",
+    "We’ve been publishing innovative, practical and cutting-edge books for over 35 years. Browse our catalogue and find your friends and family something different ",
+    1387,
+    "https://www.permaculture.co.uk/articles/gifts-that-grow-change/"
+   ]
+  ],
+  "pages": [
+   [
+    3367,
+    true
+   ],
+   [
+    1387,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Permaculture Assoc blog",
+  "problems": [
+   "https://www.permaculture.org.uk/blog/rss.xml answered 404",
+   "https://www.permaculture.org.uk/blog/rss answered 404"
+  ],
+  "home": 200,
+  "feed": null,
+  "items": [],
+  "pages": []
+ },
+ {
+  "topic": "land",
+  "name": "Making Permaculture Stronger",
+  "problems": [
+   "https://makingpermaculturestronger.net/feed/ answered 403"
+  ],
+  "home": 403,
+  "feed": null,
+  "items": [],
+  "pages": []
+ },
+ {
+  "topic": "land",
+  "name": "Permaculture Education",
+  "problems": [],
+  "feed": "https://permacultureeducation.org/feed/",
+  "items": [
+   [
+    "2026-12-26",
+    "PDC or Permaculture Business Course: Which Should You Take Next?",
+    "You want to use permaculture in your life or work. Perhaps you have a property to plan. Perhaps you already grow plants or help with gardens and want to develop",
+    289,
+    "https://permacultureeducation.org/pdc-or-permaculture-business-course/"
+   ],
+   [
+    "2026-12-21",
+    "Can You Complete an Online PDC While Working Full Time?",
+    "If you want to learn Permaculture Design, but your week already includes a full-time or part-time job, this article is for you. Your week may also be full with ",
+    336,
+    "https://permacultureeducation.org/online-pdc-while-working-full-time/"
+   ],
+   [
+    "2026-11-18",
+    "How Will You Put Your Permaculture Learning To Practice?",
+    "Different scenarios chart different learning paths that eventually build your practice. Perhaps you want to grow food in your garden or might be helping a commu",
+    324,
+    "https://permacultureeducation.org/permaculture-learning-into-practice/"
+   ]
+  ],
+  "pages": [
+   [
+    5798,
+    false
+   ],
+   [
+    5922,
+    false
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Good Life Permaculture",
+  "problems": [],
+  "feed": "https://goodlifepermaculture.com.au/feed/",
+  "items": [
+   [
+    "2026-09-02",
+    "Another Disaster, More Art",
+    "Like a lot of people, I’ve watched the footage of the insane floods in Nepal. Actually I glimpsed some footage in horror and then looked away- watching people’s",
+    5314,
+    "https://goodlifepermaculture.com.au/another-disaster-more-art/"
+   ],
+   [
+    "2026-07-15",
+    "Serious Question…",
+    "“Serious question: Does this person actually have training or education in anything apart from permaculture modules?” Luke Roberts A fair enough question that w",
+    5432,
+    "https://goodlifepermaculture.com.au/serious-question/"
+   ]
+  ],
+  "pages": [
+   [
+    5327,
+    false
+   ],
+   [
+    7228,
+    false
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Shades of Green",
+  "problems": [],
+  "feed": "https://shadesofgreenpermaculture.com/feed/",
+  "items": [
+   [
+    "2026-11-09",
+    "Anatomy of a Rain Garden",
+    "What if the rain falling on your property could become one of the greatest assets in your landscape? Instead of rushing stormwater away through gutters, drains,",
+    6619,
+    "https://shadesofgreenpermaculture.com/blog/gardening-tips/anatomy-of-a-rain-garden/"
+   ],
+   [
+    "2026-10-26",
+    "Preparing Your Fall Garden for Spring",
+    "When the growing season starts to wind down, it’s tempting to think our work in the garden is finished. But fall is actually one of the most important times to ",
+    6921,
+    "https://shadesofgreenpermaculture.com/blog/gardening-tips/preparing-your-fall-garden-for-spring/"
+   ]
+  ],
+  "pages": [
+   [
+    6619,
+    true
+   ],
+   [
+    6921,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Permaculture NZ",
+  "problems": [],
+  "feed": "https://permaculture.org.nz/feed/",
+  "items": [
+   [
+    "2024-06-14",
+    "June 2024",
+    "Kia ora koutou Permaculture Whānau, If you are a paid member of Permaculture in New Zealand, you would have received a renewal invitation by email on Friday. If",
+    1849,
+    "https://permaculture.org.nz/june-2024/"
+   ],
+   [
+    "2024-05-14",
+    "May 2024",
+    "Kia ora koutou Permaculture Whānau, May has been both busy and productive for the Council Team kicking off the month with an in-person weekend workshop in Auckl",
+    1829,
+    "https://permaculture.org.nz/may-2024/"
+   ]
+  ],
+  "pages": [
+   [
+    6016,
+    true
+   ],
+   [
+    5085,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Porvenir Design",
+  "problems": [],
+  "feed": "https://www.porvenirdesign.com/blog?format=rss",
+  "items": [
+   [
+    "2026-05-04",
+    "Curso de Agricultura Sintrópica Julio 2026",
+    "Recientemente, en Enero de este año, hicimos el curso de Introducción a la Agricultura Sintópica en Bodha Gardens, en colaboración con Cinco Ramas. En el curso ",
+    2362,
+    "https://www.porvenirdesign.com/blog/syntropic2026curso"
+   ],
+   [
+    "2026-04-23",
+    "Syntropic Agroforestry Insights with Milan Marquis",
+    "The idea of a Community of Practice came into my field while working with Dan Palmer, a former mentor. This is a space of colleagues, of open source sharing, of",
+    1178,
+    "https://www.porvenirdesign.com/blog/syntropic-interview-milan"
+   ]
+  ],
+  "pages": [
+   [
+    2353,
+    true
+   ],
+   [
+    1161,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Rancho Mastatal",
+  "problems": [
+   "https://ranchomastatal.com/blog?format=rss has no usable items"
+  ],
+  "home": 200,
+  "feed": null,
+  "items": [],
+  "pages": []
+ },
+ {
+  "topic": "land",
+  "name": "TreeYo Permaculture",
+  "problems": [],
+  "feed": "https://treeyopermaculture.com/feed/",
+  "items": [
+   [
+    "2026-03-26",
+    "Nursery is Back Open:",
+    "After years of procuring plants and then growing them out and propagating, our nursery is becoming much more self sufficient every year. We have a better select",
+    405,
+    "https://treeyopermaculture.com/2026/03/26/nursery-is-back-open/"
+   ],
+   [
+    "2026-01-14",
+    "Pruning: That Time of the Year",
+    "Pruning. One of the most important aspects of your landscaping far overlooked with HOA trees being the perfect example of neglect. Funds are allocated for turf ",
+    307,
+    "https://treeyopermaculture.com/2026/01/14/pruning-that-time-of-the-year/"
+   ]
+  ],
+  "pages": [
+   [
+    419,
+    true
+   ],
+   [
+    321,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Tenth Acre Farm",
+  "problems": [],
+  "feed": "https://www.tenthacrefarm.com/feed/",
+  "items": [
+   [
+    "2026-11-10",
+    "Interplanting: 6 Ways to Grow More Food in Your Garden",
+    "Want to grow more food without adding more garden beds? Here are six interplanting combinations from my own gardens, from garlic and lettuce to a fruit tree gui",
+    237,
+    "https://www.tenthacrefarm.com/interplanting/"
+   ],
+   [
+    "2026-04-29",
+    "5 Ways to Build Living Soil and Support Plant Health",
+    "Healthy plants don’t grow alone. Learn how living soil supports plant health through roots, microbes, organic matter, air, and water—and discover five practical",
+    232,
+    "https://www.tenthacrefarm.com/living-soil-plant-health/"
+   ]
+  ],
+  "pages": [
+   [
+    13417,
+    true
+   ],
+   [
+    10562,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Edimentals",
+  "problems": [],
+  "feed": "https://www.edimentals.com/blog/?feed=rss2",
+  "items": [
+   [
+    "2026-12-30",
+    "Xmas 2026 Tuber Diversity",
+    "This year’s diversity of Xmas Day tubers included 33 home grown varieties as follows: Pastinaca sativa (parsnip) Dioscorea polystachya (Chinese yam) Cichorium i",
+    893,
+    "https://www.edimentals.com/blog/?p=34346"
+   ],
+   [
+    "2026-12-10",
+    "Magpie territorial dispute",
+    "Two pairs of magpies no doubt having a bit of a territorial dispute (neighbour quarrel / nabokrangel) this afternoon in the garden!",
+    208,
+    "https://www.edimentals.com/blog/?p=34335"
+   ],
+   [
+    "2026-12-08",
+    "PLANT NURSERIES AND SEED COMPANIES FOR PERMAVEGGIES AND EDIMENTALS",
+    "I asked on Instagram and the Edimentals and Perennial Vegetable FB group for suggestions of good nurseries supplying plants or seed. There was a large response ",
+    9047,
+    "https://www.edimentals.com/blog/?p=34324"
+   ]
+  ],
+  "pages": [
+   [
+    893,
+    false
+   ],
+   [
+    283,
+    false
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Forest Garden Blog",
+  "problems": [],
+  "feed": "https://forestgardenblog.wordpress.com/feed/",
+  "items": [
+   [
+    "2026-02-07",
+    "Six on Saturday: Crystallized",
+    "It snowed again last night. It began in late afternoon and snowed off and on through the night, finishing as the sun rose this morning. It is clinging to the le",
+    4196,
+    "https://forestgardenblog.wordpress.com/2026/02/07/six-on-saturday-crystallized/"
+   ],
+   [
+    "2023-04-15",
+    "Catching Up!",
+    "I appreciate all of you who have visited and chatted with me on this site over the years. It has been so heartwarming to meet so many interesting people and ded",
+    2195,
+    "https://forestgardenblog.wordpress.com/2023/04/15/catching-up/"
+   ]
+  ],
+  "pages": [
+   [
+    7320,
+    true
+   ],
+   [
+    4270,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "foodforest.garden",
+  "problems": [],
+  "feed": "https://www.foodforest.garden/feed/",
+  "items": [
+   [
+    "2025-04-04",
+    "Forest garden courses 2025",
+    "Due to personal circumstances I won’t be running lots of courses in 2025 – just one Introduction to Forest Gardening course on the 17th of May. This one day cou",
+    321,
+    "https://www.foodforest.garden/2025/04/04/forest-garden-courses-2025/"
+   ],
+   [
+    "2025-01-02",
+    "Forest garden plants and seeds 2024/25",
+    "I’ve done a last bit of seed cleaning over the holidays, so that’s my seed list finished for seeds collected in 2024. You can find the full, up to date list in ",
+    285,
+    "https://www.foodforest.garden/2025/01/02/forest-garden-plants-and-seeds-2024-25/"
+   ]
+  ],
+  "pages": [
+   [
+    1587,
+    false
+   ],
+   [
+    4645,
+    false
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Medicinal Forest Garden",
+  "problems": [],
+  "feed": "https://medicinalforestgardentrust.org/feed/",
+  "items": [
+   [
+    "2026-08-05",
+    "Medicinal Forest Garden Trust updates",
+    "You can sign up for further posts from Medicinal Tree Woman with a free or paid subscription",
+    92,
+    "https://medicinalforestgardentrust.org/medicinal-forest-garden-trust-updates/"
+   ],
+   [
+    "2026-02-09",
+    "How I created the Discover Medicinal Forest Gardening course",
+    "",
+    0,
+    "https://medicinalforestgardentrust.org/33010-2/"
+   ]
+  ],
+  "pages": [
+   [
+    770,
+    true
+   ],
+   [
+    641,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Food Forest Living",
+  "problems": [],
+  "feed": "https://foodforestliving.com/feed/",
+  "items": [
+   [
+    "2023-12-19",
+    "38 Full Sun Ground Covers for Zone 4 (Best Choices)",
+    "There’s no shortage of full-sun ground covers for zone 4 climates! Each plant in this list can withstand the frigid temperatures and also enjoy the hot sun in s",
+    171,
+    "https://foodforestliving.com/38-full-sun-ground-covers-for-zone-4-best-choices/"
+   ],
+   [
+    "2023-12-12",
+    "34 Full Sun Ground Covers for Zone 3 (Best Choices)",
+    "There’s no shortage of full sun ground covers, not even in zone 3! Zone 3 climates offer hot but short-lived summers and very cold winters. So each plant in thi",
+    161,
+    "https://foodforestliving.com/34-full-sun-ground-covers-for-zone-3-best-choices/"
+   ]
+  ],
+  "pages": [
+   [
+    27939,
+    true
+   ],
+   [
+    25208,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Transformative Adventures",
+  "problems": [],
+  "feed": "https://transformativeadventures.org/feed/",
+  "items": [
+   [
+    "2026-07-07",
+    "New Key To Abundance Companion CLASS!!!!",
+    "Thanks to you guys who always like and share my posts, a recent video of mine has been seen more than 5 million times! Thats makes it one of my top 5 videos of ",
+    277,
+    "https://lilliehousekzoo.wordpress.com/2026/07/07/new-key-to-abundance-class-and-2-day-flash-sale/"
+   ],
+   [
+    "2026-06-30",
+    "Start Your Own Permaculture CSA!!!",
+    "Sign up now for this limited opportunity to partner with me and Transformative Adventures to launch your own Permaculture career with a proven business plan tha",
+    187,
+    "https://lilliehousekzoo.wordpress.com/2026/06/30/start-your-own-permaculture-csa/"
+   ]
+  ],
+  "pages": [
+   [
+    434,
+    true
+   ],
+   [
+    351,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Permaculture Visions",
+  "problems": [],
+  "feed": "https://permaculturevisions.com/feed/",
+  "items": [
+   [
+    "2026-11-27",
+    "Postcard from International Permaculture Conference and Convergence in Thailand",
+    "The people of Thailand are welcoming, kind, creative, and know first hand the effects of the climate crisis. The latest International Permaculture Conference wa",
+    364,
+    "https://permaculturevisions.com/postcard-from-international-permaculture-conference-and-convergence/"
+   ],
+   [
+    "2026-11-24",
+    "How to Escape a Heatwave",
+    "Heatwaves are slow and deadly. A heatwave is more fatal than flood, fire, tsunami and hurricane. So how can we escape the heat? When do we start? And what added",
+    308,
+    "https://permaculturevisions.com/how-to-escape-a-heatwave/"
+   ]
+  ],
+  "pages": [
+   [
+    2577,
+    true
+   ],
+   [
+    4394,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Beyond Buckthorns",
+  "problems": [
+   "https://beyondbuckthorns.com/blog?format=rss has no usable items"
+  ],
+  "home": 200,
+  "feed": null,
+  "items": [],
+  "pages": []
+ },
+ {
+  "topic": "land",
+  "name": "Piwakawaka Valley",
+  "problems": [],
+  "feed": "https://piwakawakavalley.co.nz/feed/",
+  "items": [
+   [
+    "2026-08-03",
+    "Beginner Gardening Advice: 20 Lessons Every New Gardener Should Know",
+    "",
+    0,
+    "https://piwakawakavalley.co.nz/beginner-gardening-advice/"
+   ],
+   [
+    "2026-08-02",
+    "The Complete Composting Guide: How to Make Amazing Compost at Home",
+    "",
+    0,
+    "https://piwakawakavalley.co.nz/the-easy-guide-to-starting-a-compost-pile/"
+   ]
+  ],
+  "pages": [
+   [
+    19276,
+    true
+   ],
+   [
+    32802,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Fields Without Fences",
+  "problems": [],
+  "feed": "https://www.fieldswithoutfences.org/blog?format=rss",
+  "items": [
+   [
+    "2025-02-28",
+    "Photo Journal: February in ten photos",
+    "“We’re just not used to cold winters like this anymore,” has become an unwitting refrain all season long. Rushing from another vehicle to another building; slid",
+    6837,
+    "https://www.fieldswithoutfences.org/blog/2025/2/28/photo-journal-february-in-ten-photos"
+   ],
+   [
+    "2025-01-29",
+    "Photo Journal: January in ten photos",
+    "If January is a seed containing the full articulation of the year, the forthcoming story has been frozen solid around here. Blanketed in a perma-snow since Dece",
+    7576,
+    "https://www.fieldswithoutfences.org/blog/2025/1/28/photo-journal-january-in-ten-photos"
+   ]
+  ],
+  "pages": [
+   [
+    6876,
+    true
+   ],
+   [
+    7614,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "No Dig Home",
+  "problems": [],
+  "feed": "https://nodighome.com/feed/",
+  "items": [
+   [
+    "2026-06-07",
+    "May and early June",
+    "It’s a bit long. You’ll probably want to make a cup of tea first. Whatever the",
+    78,
+    "https://nodighome.com/2026/06/07/may-and-early-june/"
+   ],
+   [
+    "2026-06-02",
+    "Strawberry Cordial Recipe",
+    "This strawberry cordial recipe is a taste of summer in a bottle. Easy to make, the cordial will make your kitchen smell divinely of strawberries as it simmers o",
+    165,
+    "https://nodighome.com/2026/06/02/strawberry-cordial-recipe/"
+   ]
+  ],
+  "pages": [
+   [
+    10327,
+    true
+   ],
+   [
+    4533,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Midwest Permaculture",
+  "problems": [],
+  "feed": "https://midwestpermaculture.com/feed/",
+  "items": [
+   [
+    "2026-11-16",
+    "Woodpeckers and Wood-Borers in our Timber Framed Cabin. Ouch!",
+    "This cabin took six years to build and was shaped by the efforts of more than 150 people (helpers and volunteers) along the way. As we began enjoying it ourselv",
+    5351,
+    "https://midwestpermaculture.com/woodpeckers-and-wood-borers-in-our-timber-framed-cabin-ouch/"
+   ],
+   [
+    "2026-07-31",
+    "A Permaculture Approach to Dealing with Hornets",
+    "A couple of days ago, I was setting up new paddocks for my sheep when I stumbled across a bald-faced hornet nest. This isn’t the first time I’ve run across one ",
+    3204,
+    "https://midwestpermaculture.com/a-permaculture-approach-to-dealing-with-hornets/"
+   ]
+  ],
+  "pages": [
+   [
+    5091,
+    true
+   ],
+   [
+    5207,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Koren Helbig",
+  "problems": [
+   "https://korenhelbig.com/feed/: ConnectTimeout"
+  ],
+  "home": "ConnectTimeout",
+  "feed": null,
+  "items": [],
+  "pages": []
+ },
+ {
+  "topic": "land",
+  "name": "freepermaculture",
+  "problems": [],
+  "feed": "https://www.freepermaculture.com/feed/",
+  "items": [
+   [
+    "2023-08-03",
+    "Landscape Design Apps for Permaculture Beginners (even if you’re not a computer genius)",
+    "Free Permaculture This is an evolving resource base, curating links, reviews, and tutorials for the best landscape design apps.",
+    127,
+    "https://www.freepermaculture.com/landscape-design-apps/"
+   ],
+   [
+    "2023-07-31",
+    "How to Learn Permaculture for Free",
+    "Free Permaculture Learn permaculture online and in your local community, for free. Here's a list of ways to do it.",
+    114,
+    "https://www.freepermaculture.com/learn-permaculture-for-free/"
+   ]
+  ],
+  "pages": [
+   [
+    29375,
+    true
+   ],
+   [
+    6006,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Parkrose",
+  "problems": [],
+  "feed": "https://blog.parkrosepermaculture.com/feed/",
+  "items": [
+   [
+    "2023-02-28",
+    "If you live in a temperate climate, what should you plant in your food forest?",
+    "Food Forests are human-designed garden systems utilizing patterns found in nature. Whether your food forest is small like mine (1/4 acre or even smaller) or exp",
+    449,
+    "https://blog.parkrosepermaculture.com/2023/02/if-you-live-in-a-temperate-climate-what-should-you-plant-in-your-food-forest/"
+   ],
+   [
+    "2023-02-23",
+    "My Top 5 Perennial Leafy Spring Greens – Plant Once, Enjoy For Years!!",
+    "Here are my 5 favorite perennial leafy greens that provide a tasty, abundant, low-maintenance harvest of nutritious spring greens.",
+    301,
+    "https://blog.parkrosepermaculture.com/2023/02/my-top-5-perennial-leafy-spring-greens-plant-once-enjoy-for-years/"
+   ]
+  ],
+  "pages": [
+   [
+    449,
+    false
+   ],
+   [
+    301,
+    false
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Insteading",
+  "problems": [],
+  "feed": "https://insteading.com/feed/",
+  "items": [
+   [
+    "2025-11-18",
+    "Growing Moss Rose From Seed to Seed",
+    "In my hot, dry corner of the Ozarks, any plant that can hold its own during a 14-day stretch of 100-plus degrees, no rain, and full, blazing sun, is one that ha",
+    5926,
+    "https://insteading.com/blog/moss-rose/"
+   ],
+   [
+    "2025-11-11",
+    "Sweetgum Benefits and Uses",
+    "Sweetgum, otherwise known as starleaf gum, redgum, gumball, or by the scientific name Liquidambar styraciflua, is a tree species characteristic of the Southeast",
+    6825,
+    "https://insteading.com/blog/sweetgum/"
+   ]
+  ],
+  "pages": [
+   [
+    6162,
+    true
+   ],
+   [
+    6775,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Natural England blog",
+  "problems": [],
+  "feed": "https://naturalengland.blog.gov.uk/feed/",
+  "items": [
+   [
+    "2026-12-21",
+    "Delivering for nature and for people: looking back on 2026",
+    "Natural England CEO Neil Hornby looks back on 2026: planning advice, wildlife licensing, nature recovery, farming support and access to nature.",
+    9091,
+    "https://naturalengland.blog.gov.uk/2026/12/21/delivering-for-nature-and-for-people-looking-back-on-2026/"
+   ],
+   [
+    "2026-12-18",
+    "Nature: bringing the construction industry together",
+    "By Kunle Barker, Natural England Board Member From catching fish on a Raleigh Boxer to designing a new town around Nature, Kunle Barker has spent a lifetime thi",
+    5666,
+    "https://naturalengland.blog.gov.uk/2026/12/18/nature-bringing-the-construction-industry-together/"
+   ],
+   [
+    "2026-12-17",
+    "Restoring the processes that help nature thrive",
+    "Following the publication of a new article in Conservation Letters, and subsequent presentation at the British Ecological Society Winter Meeting this week, Natu",
+    5230,
+    "https://naturalengland.blog.gov.uk/2026/12/17/restoring-the-processes-that-help-nature-thrive/"
+   ],
+   [
+    "2026-12-16",
+    "Guest blog: Regenerating Manchester: thriving nature, climate resilience and healthier communities",
+    "By Matt Doran, Strategy & Coordination Lead at Manchester City Council Tom Fenton, Strategic Partnerships Director at Far East Consortium Sally Maguire, Senior ",
+    6995,
+    "https://naturalengland.blog.gov.uk/2026/12/16/guest-blog-regenerating-manchester-thriving-nature-climate-resilience-and-healthier-communities/"
+   ],
+   [
+    "2026-12-14",
+    "How Biodiversity Net Gain Is Helping Transform Landscapes in North Yorkshire",
+    "Natural England visited the Ripon Habitat Bank in North Yorkshire to see how Biodiversity Net Gain is creating connected, long-term habitats for wildlife on a w",
+    6099,
+    "https://naturalengland.blog.gov.uk/2026/12/14/how-biodiversity-net-gain-is-helping-transform-landscapes-in-north-yorkshire/"
+   ],
+   [
+    "2026-12-04",
+    "New Peatland Restoration Grant Scheme 2027-2029",
+    "By Steve Clarke, Principal Officer, Peatland Grant Schemes Natural England Natural England, on behalf of Defra, is launching a new Peatland Restoration Grant Sc",
+    3216,
+    "https://naturalengland.blog.gov.uk/2026/12/04/new-peatland-restoration-grant-scheme-2027-2029/"
+   ],
+   [
+    "2026-12-02",
+    "Nature and growth: how Natural England helps development go ahead",
+    "Natural England’s role is to protect nature, wildlife and contribute to sustainable development. This is a legal duty which places us in an increasingly contest",
+    5464,
+    "https://naturalengland.blog.gov.uk/2026/12/02/nature-and-growth-how-natural-england-helps-development-go-ahead/"
+   ],
+   [
+    "2026-11-27",
+    "Wildlife surveillance identifies isolated bTB cases in wild beavers in south-west England",
+    "Two wild beavers found dead in south-west England have tested positive for bovine tuberculosis (bTB), the first known cases recorded in beavers in the UK. Read ",
+    6904,
+    "https://naturalengland.blog.gov.uk/2026/11/27/wildlife-surveillance-identifies-isolated-btb-cases-in-wild-beavers-in-south-west-england/"
+   ],
+   [
+    "2026-11-26",
+    "Natural England and Department for Work and Pensions: a partnership for people, skills and nature",
+    "Natural England and the Department for Work and Pensions have launched a new partnership to help young people overcome barriers to employment through nature-bas",
+    5428,
+    "https://naturalengland.blog.gov.uk/2026/11/26/natural-england-and-department-for-work-and-pensions-a-partnership-for-people-skills-and-nature/"
+   ],
+   [
+    "2026-11-23",
+    "Introducing our new report: Landscape, species and anthropogenic change 5: Ancient grasslands",
+    "By Hannah Rigden, Senior Historic Environment Officer, Landscape, Heritage and Geodiversity Team This blog introduces a new Natural England report, Landscape, s",
+    4298,
+    "https://naturalengland.blog.gov.uk/2026/11/23/introducing-our-new-report-landscape-species-and-anthropogenic-change-5-ancient-grasslands/"
+   ]
+  ],
+  "pages": [
+   [
+    9107,
+    true
+   ],
+   [
+    5682,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "USDA Climate Hubs / NAC",
+  "problems": [
+   "https://www.fs.usda.gov/nac/rss.xml answered 403"
+  ],
+  "home": 403,
+  "feed": null,
+  "items": [],
+  "pages": []
+ },
+ {
+  "topic": "land",
+  "name": "Forest Farmers",
+  "problems": [
+   "https://www.appalachianforestfarmers.org/feed answered 404"
+  ],
+  "home": 200,
+  "feed": "https://www.appalachianforestfarmers.org/blog-feed.xml",
+  "items": [
+   [
+    "2026-12-24",
+    "Forest Farming Footnotes — Issue 22 | December 2026",
+    "Winter Greetings From the Appalachian Forest Farmer Coalition",
+    61,
+    "https://www.appalachianforestfarmers.org/post/forest-farming-footnotes-issue-22-december-2026"
+   ],
+   [
+    "2026-12-23",
+    "2026 Gather to Grow Forest Farming Conference Proceedings Are Here!",
+    "2026 Gather to Grow Morning Keynote, by Jeanine Davis Program Thank you to everyone who joined us in Blacksburg, Virginia, for the second biennial Gather to Gro",
+    489,
+    "https://www.appalachianforestfarmers.org/post/2026-gather-to-grow-forest-farming-conference-proceedings-are-here"
+   ],
+   [
+    "2026-11-17",
+    "Three Grant Opportunities for Forest Farmers",
+    "Whether you are planting your first woodland shade beds, stabilizing steep hillside slopes with tree crops, or scaling up an existing forest farm enterprise, th",
+    303,
+    "https://www.appalachianforestfarmers.org/post/three-major-grant-opportunities-for-appalachian-forest-farmers"
+   ]
+  ],
+  "pages": [
+   [
+    926,
+    true
+   ],
+   [
+    1176,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Permaculture Podcast",
+  "problems": [],
+  "feed": "https://www.thepermaculturepodcast.com/feed/",
+  "items": [
+   [
+    "2026-11-08",
+    "Steve Solomon",
+    "This episode is a profile of the author, seedsman, and homesteader Steve Solomon. The founder of Territorial Seed Company, Steve has written several books which",
+    459,
+    "https://thepermaculturepodcast.podbean.com/e/steve-solomon/"
+   ],
+   [
+    "2026-10-17",
+    "Starting a Food Forest",
+    "A non-technical exploration of questions to consider when you decide you want to start a food forest, based on Owen's question:\"How do you convert a lawn to a f",
+    274,
+    "https://thepermaculturepodcast.podbean.com/e/starting-a-food-forest/"
+   ]
+  ],
+  "pages": [
+   [
+    508,
+    true
+   ],
+   [
+    358,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Regenerative Skills",
+  "problems": [],
+  "feed": "https://regenerativeskills.com/feed/",
+  "items": [
+   [
+    "2024-05-17",
+    "Soil health and drought mitigation panel from REVOLVE magazine",
+    "A couple weeks ago I was invited to speak on a panel discussion about soil health for the release of a new issue of REVOLVE magazine. Established in 2010, REVOL",
+    315,
+    "https://regenerativeskills.com/soil-health-and-drought-mitigation-panel-from-revolve-magazine/?utm_source=rss&utm_medium=rss&utm_campaign=soil-health-and-drought-mitigation-panel-from-revolve-magazine"
+   ],
+   [
+    "2024-05-10",
+    "Simplifying gardening and food forests, with David the Good",
+    "Continuing on the theme of last week’s episode in which I spoke with Jessica Robertson about community food forests, we’re going to go deeper into the practical",
+    304,
+    "https://regenerativeskills.com/simplifying-gardening-and-food-forests-with-david-the-good/?utm_source=rss&utm_medium=rss&utm_campaign=simplifying-gardening-and-food-forests-with-david-the-good"
+   ]
+  ],
+  "pages": [
+   [
+    1629,
+    false
+   ],
+   [
+    326,
+    false
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Grow Forage Cook Ferment",
+  "problems": [],
+  "feed": "https://www.growforagecookferment.com/feed/",
+  "items": [
+   [
+    "2026-05-25",
+    "Simple Sautéed Purslane",
+    "This easy sautéed purslane recipe is a really simple way to eat foraged purslane. Made with onions, garlic, and lemon juice, this simple purslane recipe has a f",
+    372,
+    "https://www.growforagecookferment.com/sauteed-purslane/"
+   ],
+   [
+    "2026-05-06",
+    "Foraging for Creeping Charlie (Ground Ivy)",
+    "Ground ivy, popularly known as creeping charlie, is a wild edible weed that pops up in early spring. This low-growing, creeping plant can be a ground cover, use",
+    338,
+    "https://www.growforagecookferment.com/foraging-creeping-charlie/"
+   ]
+  ],
+  "pages": [
+   [
+    4621,
+    true
+   ],
+   [
+    7235,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Practical Self Reliance",
+  "problems": [],
+  "feed": "https://practicalselfreliance.com/feed/",
+  "items": [
+   [
+    "2026-12-26",
+    "How to Dehydrate Citrus",
+    "Dehydrated citrus puts winter’s bright fruit on your shelf, ready for a cup of tea in July or a garland…",
+    15452,
+    "https://practicalselfreliance.com/dehydrate-citrus/"
+   ],
+   [
+    "2026-12-14",
+    "50+ Ways to Preserve Citrus",
+    "Citrus comes into season in the dead of winter, right when snow buries the garden and we’re hungry for something…",
+    11983,
+    "https://practicalselfreliance.com/preserving-citrus/"
+   ],
+   [
+    "2026-11-23",
+    "Emergency Essentials Review (Bulk Freeze-Dried Food)",
+    "Emergency Essentials is my #1 pick for freeze-dried pantry staples: plain fruit, vegetables, and meat in big #10 cans that…",
+    12470,
+    "https://practicalselfreliance.com/emergency-essentials-review/"
+   ]
+  ],
+  "pages": [
+   [
+    13295,
+    true
+   ],
+   [
+    11191,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Woodland Trust",
+  "problems": [
+   "https://www.woodlandtrust.org.uk/blog/rss answered 404"
+  ],
+  "home": 200,
+  "feed": null,
+  "items": [],
+  "pages": []
+ },
+ {
+  "topic": "land",
+  "name": "Reforest Action / Restor",
+  "problems": [
+   "https://restor.eco/feed answered 404"
+  ],
+  "home": 200,
+  "feed": null,
+  "items": [],
+  "pages": []
+ },
+ {
+  "topic": "land",
+  "name": "Soil Association",
+  "problems": [
+   "https://www.soilassociation.org/rss answered 404"
+  ],
+  "home": 200,
+  "feed": null,
+  "items": [],
+  "pages": []
+ },
+ {
+  "topic": "land",
+  "name": "Acres USA",
+  "problems": [
+   "https://www.acresusa.com/blogs/news.atom answered 404"
+  ],
+  "home": 200,
+  "feed": "https://acresusa.com/feed/",
+  "items": [
+   [
+    "2023-12-19",
+    "2023 Eco-Ag Conference & Trade Show: A Success!",
+    "The 48th annual Eco-Ag Conference and Trade-Show was held, December 4-7, in Covington, KY. The conference was a success, with over 550 attendees from across the",
+    4100,
+    "https://acresusa.com/2023-eco-ag-conference-trade-show-a-success/"
+   ],
+   [
+    "2023-12-15",
+    "Transitioning to Regenerative",
+    "Looking to learn more about starting or improving your regenerative agriculture operation? Start here with this list of resources.",
+    2379,
+    "https://acresusa.com/transitioning-to-regenerative/"
+   ]
+  ],
+  "pages": [
+   [
+    4148,
+    true
+   ],
+   [
+    2558,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Agroforestry Partners WRI",
+  "problems": [
+   "https://www.wri.org/rss.xml answered 403"
+  ],
+  "home": 200,
+  "feed": null,
+  "items": [],
+  "pages": []
+ },
+ {
+  "topic": "land",
+  "name": "Low-carbon Bioneers",
+  "problems": [],
+  "feed": "https://bioneers.org/feed/",
+  "items": [
+   [
+    "2026-12-20",
+    "Nature Positive Cities: The Next Frontier in Green Building",
+    "Amanda Sturgeon, FAIA, the CEO of The Biomimicry Institute, is an award-winning architect and a thought leader on how people, buildings and cities connect to na",
+    32514,
+    "https://bioneers.org/nature-positive-cities-the-next-frontier-in-green-building/"
+   ],
+   [
+    "2026-12-15",
+    "Welcoming the River: Restoring Farmland to its Natural Floodplain",
+    "An Interview with Neil Wilson of River Partners Water in California swings drastically between extremes. Farmers often struggle trying to create a balance betwe",
+    16503,
+    "https://bioneers.org/welcoming-the-river-restoring-farmland-to-its-natural-floodplain/"
+   ],
+   [
+    "2026-12-10",
+    "From a Pet Monkey in Brooklyn to Saving Madagascar’s Lemurs: A Conversation with Patricia Wright",
+    "Primatologist Patricia Wright tells how a pet owl monkey drew her from social work in Brooklyn into the jungles of Peru and then to Madagascar, where she found ",
+    38289,
+    "https://bioneers.org/from-a-pet-monkey-in-brooklyn-to-saving-madagascars-lemurs-a-conversation-with-patricia-wright/"
+   ],
+   [
+    "2026-12-02",
+    "The Living Earth Community Conference",
+    "In October 2026, Senior Producer J.P. Harpignies attended the Living Earth Community Conference sponsored by the Yale Forum on Religion and Ecology with the Yal",
+    21730,
+    "https://bioneers.org/the-living-earth-community-conference/"
+   ],
+   [
+    "2026-11-25",
+    "Restoring Nature’s Infrastructure for the Climate Emergency",
+    "Brett KenCairn, Founding Director of the Center for Regenerative Solutions says a radical redirection of climate solutions is imperative if we have any chance o",
+    24907,
+    "https://bioneers.org/restoring-natures-infrastructure-climate-emergency/"
+   ],
+   [
+    "2026-11-17",
+    "The Pulse – 11/17/26: Honoring Intergenerational Culture-Keeping with Indigenous Elders",
+    "In this issue, we invite you to engage with Indigenous leaders, art, and storytelling and celebrate and amplify the voices of Indigenous Peoples.",
+    5936,
+    "https://bioneers.org/the-pulse-honoring-intergenerational-culture-keeping-indigenous-elders/"
+   ]
+  ],
+  "pages": [
+   [
+    32325,
+    true
+   ],
+   [
+    16569,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "land",
+  "name": "Perennial Agriculture / Land Institute",
+  "problems": [],
+  "feed": "https://landinstitute.org/feed/",
+  "items": [
+   [
+    "2026-11-15",
+    "HPLC and LC–MS/MS analysis of intermediate wheatgrass protein composition",
+    "Research collaborators at the University of Manitoba examined Kernza protein composition to understand how its gluten network differs from that of standard brea",
+    2119,
+    "https://landinstitute.org/learn/hplc-and-lc-ms-ms-analysis-of-intermediate-wheatgrass-protein-composition/"
+   ],
+   [
+    "2026-11-14",
+    "Uncoupling traits, colonization, and benefits: genotype-dependent growth promotion by endophytic bacteria in Poaceae, including perennial Kernza",
+    "Researchers in Poland investigated how certain bacterial strains isolated from Kernza perennial grain may promote growth and potentially serve as bioinoculants ",
+    2145,
+    "https://landinstitute.org/learn/uncoupling-traits-colonization-and-benefits-genotype-dependent-growth-promotion-by-endophytic-bacteria-in-poaceae-including-perennial-kernza/"
+   ]
+  ],
+  "pages": [
+   [
+    2080,
+    true
+   ],
+   [
+    2135,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "No Tech Magazine",
+  "problems": [],
+  "feed": "https://www.notechmagazine.com/feed",
+  "items": [
+   [
+    "2025-06-28",
+    "Practical Retrofitting for Obsolete Devices",
+    "Over the last twenty years, smartphones gradually replaced many earlier digital tools such as PDAs, cameras and music players. Today these objects are regarded ",
+    895,
+    "https://www.notechmagazine.com/2025/06/practical-retrofitting-for-obsolete-devices.html"
+   ],
+   [
+    "2025-04-20",
+    "Welcome to the new Dumb House",
+    "“Just like the arts-and-crafts movement was a reaction against industrialization, we’re now experiencing a reaction against the smart home. People are looking f",
+    209,
+    "https://www.notechmagazine.com/2025/04/welcome-to-the-new-dumb-house.html"
+   ]
+  ],
+  "pages": [
+   [
+    1019,
+    false
+   ],
+   [
+    327,
+    false
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "Earth Architecture",
+  "problems": [],
+  "feed": "https://eartharchitecture.org/?feed=rss2",
+  "items": [
+   [
+    "2026-05-22",
+    "Equitable Earth Methodology: A Study on the Production of Compressed Earth Blocks",
+    "Yifeng Jiang, Carlos Pimienta Prof. Ronald Rael ARCH 269 Raúl Ramírez created the CINVA-Ram press in 1956 at the Centro Interamericano de Vivienda in Bogotá as ",
+    2956,
+    "https://eartharchitecture.org/?p=3382"
+   ],
+   [
+    "2026-05-21",
+    "Robert Holton: Earth Construction (Compressed Earth Blocks)",
+    "Robert Holton’s research on compressed earth blocks investigates how locally sourced earthen materials can support more sustainable, affordable, and equitable f",
+    5156,
+    "https://eartharchitecture.org/?p=3365"
+   ]
+  ],
+  "pages": [
+   [
+    2956,
+    false
+   ],
+   [
+    5162,
+    false
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "WASP",
+  "problems": [],
+  "feed": "https://www.3dwasp.com/en/feed/",
+  "items": [
+   [
+    "2026-12-16",
+    "3D Printed Corals in Mexico | Last Human",
+    "Thanks to the Last Human team, 3D printed clay structures become modular shelters designed to restore the reefs of the",
+    4205,
+    "https://www.3dwasp.com/en/3d-printed-corals-in-mexico-last-human/"
+   ],
+   [
+    "2026-12-15",
+    "Here’s how rrreefs uses 3D printing to restore coral reefs",
+    "With rrreefs, 3D printed terracotta modules become modular reefs that host corals and marine life, helping restore damaged coral reefs",
+    5618,
+    "https://www.3dwasp.com/en/heres-how-rrreefs-uses-3d-printing-to-restore-coral-reefs/"
+   ],
+   [
+    "2026-12-09",
+    "Combining 3D printing and sound to restore coral reefs: Coral Sonic Resilience",
+    "With Coral Sonic Resilience, Marco Barotti uses ceramic 3D printing to create sound sculptures that help corals regenerate damaged reefs",
+    4885,
+    "https://www.3dwasp.com/en/3d-printing-and-sound-to-restore-coral-reefs-coral-sonic-resilience/"
+   ]
+  ],
+  "pages": [
+   [
+    4115,
+    true
+   ],
+   [
+    5604,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "3DPrint construction",
+  "problems": [
+   "https://3dprint.com/category/3d-printed-buildings/feed/ answered 404",
+   "https://3dprint.com/category/construction/feed/ answered 404"
+  ],
+  "home": 200,
+  "feed": null,
+  "items": [],
+  "pages": []
+ },
+ {
+  "topic": "architecture",
+  "name": "HempBuild Mag",
+  "problems": [],
+  "feed": "https://www.hempbuildmag.com/home?format=rss",
+  "items": [
+   [
+    "2026-12-17",
+    "Ecobilda Relaunch: Cousins Revive Free Natural Building Volunteer Platform",
+    "Two Belgian cousins have relaunched Ecobilda, a free matchmaking site that connects natural builders who need hands on a job with volunteers who want to learn.",
+    6631,
+    "https://www.hempbuildmag.com/home/ecobilda-relaunch"
+   ],
+   [
+    "2026-12-17",
+    "Industrial Hemp Seeks its Own Home at ASTM",
+    "Industrial hemp is a step closer to having its own home at ASTM International, a US organization that develops testing and standards for industry. At a virtual ",
+    10468,
+    "https://www.hempbuildmag.com/home/astm-industrial-hemp-vote"
+   ],
+   [
+    "2026-12-15",
+    "MacKenzie Scott-Backed Hempcrete Elder House Rises on Lower Sioux Reservation",
+    "Crews this week set 34 prefabricated hempcrete wall panels on the \"Eighth Elder House,\" a senior home on the Lower Sioux reservation in southwest Minnesota. Mon",
+    8916,
+    "https://www.hempbuildmag.com/home/lower-sioux-8th-elder-house"
+   ]
+  ],
+  "pages": [
+   [
+    8579,
+    true
+   ],
+   [
+    12416,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "Open Source Ecology",
+  "problems": [],
+  "feed": "https://www.opensourceecology.org/feed/",
+  "items": [
+   [
+    "2025-07-27",
+    "Future Builder Crash Course Is Here",
+    "September 1-14, 2025 Factor e Farm, Maysvile, Missouri + Kansas City Area, USA Future Builder Crash Course Build a Complete House in Just 14 Days – From Foundat",
+    31714,
+    "https://www.opensourceecology.org/future-builder-crash-course-is-here/"
+   ],
+   [
+    "2025-05-02",
+    "Introducing the OSE Fellowship",
+    "Announcement: A World-Changing Opportunity Open Source Ecology (OSE) is excited to introduce the OSE Fellowship, a four-year, a $100,000 work-study grant to emp",
+    4208,
+    "https://www.opensourceecology.org/introducing-the-ose-fellowship/"
+   ]
+  ],
+  "pages": [
+   [
+    30827,
+    true
+   ],
+   [
+    4316,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "Earthship",
+  "problems": [],
+  "feed": "https://earthship.com/feed/",
+  "items": [
+   [
+    "2021-05-08",
+    "Michael Reynolds Zoom Lectures",
+    "Michael Reynolds is now offering zoom lectures on any sustainable/earthship related topic…Email lauren@earthship.com for scheduling and rates",
+    142,
+    "https://earthship.com/2021/05/08/michael-reynolds-zoom-lectures/"
+   ],
+   [
+    "2021-04-24",
+    "Nomadland Movie Earthship Feature",
+    "https://d2pbni5h22hdt0.cloudfront.net/wp-content/uploads/2022/12/29134349/NomadLand-Earthship-Video.mp4 Nomadland is up for an Oscar and channel seven is doing ",
+    96,
+    "https://earthship.com/2021/04/24/nomadland-earthship/"
+   ]
+  ],
+  "pages": [
+   [
+    1733,
+    true
+   ],
+   [
+    1784,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "CalEarth",
+  "problems": [
+   "https://calearth.org/blogs/news.atom answered 404",
+   "https://calearth.org/feed answered 404"
+  ],
+  "home": 200,
+  "feed": null,
+  "items": [],
+  "pages": []
+ },
+ {
+  "topic": "architecture",
+  "name": "Ecohome",
+  "problems": [
+   "https://www.ecohome.net/feed/ answered 404"
+  ],
+  "feed": "https://www.ecohome.net/rss",
+  "items": [
+   [
+    "2026-07-08",
+    "How to Actually Get the $100 Per Window Rebate in Ontario",
+    "",
+    0,
+    "https://www.ecohome.net/en/guides/4222/window-grant-and-rebate-programs/"
+   ],
+   [
+    "2026-07-02",
+    "What is Building-Integrated Photovoltaics? Understanding the Latest Advancements in Residential Solar",
+    "",
+    0,
+    "https://www.ecohome.net/en/guides/4219/building-integrated-photovoltaics-a-homeowners-and-pros-guide/"
+   ]
+  ],
+  "pages": [
+   [
+    10522,
+    true
+   ],
+   [
+    10486,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "Green Building Advisor",
+  "problems": [],
+  "feed": "https://www.greenbuildingadvisor.com/feed",
+  "items": [
+   [
+    "2026-12-31",
+    "Tools We Use: A Manometer for Gas Appliance Troubleshooting",
+    "A gas fireplace wouldn’t light, and a pool heater shut down during startup. Measuring pressure at the right points helped explain both failures.",
+    144,
+    "https://www.greenbuildingadvisor.com/article/tools-we-use-a-manometer-for-gas-appliance-troubleshooting"
+   ],
+   [
+    "2026-12-31",
+    "Attic hatch in climate zone 6: seal first or add insulation first?",
+    "Rochester, Minnesota. The hatch is uninsulated plywood with a visible gap on one side, and the hallway below feels drafty on windy nights. Short version: is air",
+    183,
+    "https://www.greenbuildingadvisor.com/question/attic-hatch-in-climate-zone-6-seal-first-or-add-insulation-first"
+   ],
+   [
+    "2026-12-30",
+    "Over roof with batts, over-rafters",
+    "Thinking about options for the future. I'm likely going to be doing siding/windows/roof at the same time, because of the headwall roof sections.Existing conditi",
+    201,
+    "https://www.greenbuildingadvisor.com/question/over-roof-with-batts-over-rafters"
+   ],
+   [
+    "2026-12-30",
+    "Can Exterior Sprinklers Help Protect Homes From Wildfire?",
+    "Two approaches to active wildfire protection offer an additional layer of defense, but their effectiveness depends on more than sprinkler placement",
+    147,
+    "https://www.greenbuildingadvisor.com/article/can-exterior-sprinklers-help-protect-homes-from-wildfire"
+   ],
+   [
+    "2026-12-30",
+    "Monopoly framing a flat roof",
+    "I'm facing the challenge of building a flat roof with NO OVERHANG (FML), and matching into an existing flat roof. In my mental rumination, I'm wondering if anyo",
+    171,
+    "https://www.greenbuildingadvisor.com/question/monopoly-framing-a-flat-roof"
+   ],
+   [
+    "2026-12-29",
+    "Does Electrifying a House Really Require a 200-Amp Service?",
+    "Research into actual residential electrical demand suggests many homes have more available capacity than conventional load calculations indicate",
+    144,
+    "https://www.greenbuildingadvisor.com/article/does-electrifying-a-house-really-require-a-200-amp-service"
+   ],
+   [
+    "2026-12-29",
+    "Dew point calculator for walls – update and new features",
+    "If you’ve used the wall dew point calculator on Builder-Calc before, you’ll notice a few changes. I’ve been working on it recently and wanted to share the new v",
+    172,
+    "https://www.greenbuildingadvisor.com/question/dew-point-calculator-for-walls-update-and-new-features"
+   ],
+   [
+    "2026-12-29",
+    "Insulating a pole building that has vapor barrier already",
+    "I have an existing pole building 40 x 60 x 14 that has the basic thin fiberglass w/ polysomething face on it to keep from having condensation on the bare…",
+    154,
+    "https://www.greenbuildingadvisor.com/question/insulating-a-pole-building-that-has-vapor-barrier-already"
+   ],
+   [
+    "2026-12-28",
+    "Crawl space insulation",
+    "I have two quotes for crawl space insulation. One quote puts down foam on the dirt and walls then encapsulates with a plastic vapor barrier. The other does the ",
+    168,
+    "https://www.greenbuildingadvisor.com/question/crawl-space-insulation-4"
+   ],
+   [
+    "2026-12-28",
+    "Auto-renew",
+    "How do I successfully cancel my subscription? I canceled last month and found a new charge this month.",
+    102,
+    "https://www.greenbuildingadvisor.com/question/auto-renew"
+   ]
+  ],
+  "pages": [
+   [
+    2228,
+    true
+   ],
+   [
+    498,
+    false
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "Passive House Plus",
+  "problems": [
+   "https://passivehouseplus.ie/feed answered 404"
+  ],
+  "feed": "https://passivehouseplus.ie/?format=feed&type=rss",
+  "items": [
+   [
+    "2026-12-16",
+    "The interview - Prof Wolfgang Feist",
+    "When the professor who founded the passive house standard visited Dublin this spring, it marked a rare journey for a man who prefers his bicycle to an aeroplane",
+    386,
+    "https://passivehouseplus.ie/magazine/feature/the-interview-prof-wolfgang-feist"
+   ],
+   [
+    "2026-12-09",
+    "Building to passive house standard is solved - selling it is not",
+    "A 52-home development in North Somerset has achieved passive house certification across three standards. The contractor who built it says the technology is the ",
+    220,
+    "https://passivehouseplus.ie/magazine/feature/proof-of-concept"
+   ],
+   [
+    "2026-12-08",
+    "Mitsubishi Electric doubles down on R290 with smaller Ecodan heat pumps",
+    "Mitsubishi Electric Ireland is doubling down on its shift to R290 refrigerant, extending its Ecodan R290 range with two smaller heat pumps. The new 4kW and 6.5k",
+    328,
+    "https://passivehouseplus.ie/news/marketplace/mitsubishi-electric-doubles-down-on-r290-with-smaller-ecodan-heat-pumps"
+   ],
+   [
+    "2026-12-03",
+    "Showersave: shower heat recovery drives down cap ex and op ex costs for homes",
+    "Housebuilders have the opportunity to reduce capital costs on heating systems and take pressure off the grid by installing waste water heat recovery (WWHR), man",
+    190,
+    "https://passivehouseplus.ie/news/marketplace/showersave-shower-heat-recovery-drives-down-cap-ex-and-op-ex-costs-for-homes"
+   ],
+   [
+    "2026-12-03",
+    "Unipipe offers exhaust air heat pumps with tempered supply air",
+    "NIBE’s S735 exhaust air heat pump, which operates on low GWP refrigerant, can also be paired with a tempered supply air module.",
+    127,
+    "https://passivehouseplus.ie/news/marketplace/unipipe-offers-exhaust-air-heat-pumps-with-tempered-supply-air"
+   ],
+   [
+    "2026-12-03",
+    "Dublin demonstrator for low-carbon cement technology",
+    "Ecocem, Cairn, Kilsaran and University College Dublin have unveiled a demonstrator building made with Ecocem’s low-carbon cement, called Advanced Cement Technol",
+    170,
+    "https://passivehouseplus.ie/news/marketplace/dublin-demonstrator-for-low-carbon-cement-technology"
+   ],
+   [
+    "2026-12-03",
+    "Grant tailors hot water storage for passive and low energy homes",
+    "As fabric performance improves and space-heating demand falls, domestic hot water accounts for a growing share of a home's total energy use, something that make",
+    304,
+    "https://passivehouseplus.ie/news/marketplace/grant-tailors-hot-water-storage-for-passive-and-low-energy-homes"
+   ],
+   [
+    "2026-12-03",
+    "Proctor Group backs Social Bite villages with free membranes",
+    "The Proctor Group has supplied membrane products and accessories free of charge to Social Bite, the Scottish homelessness charity, for its new supported village",
+    173,
+    "https://passivehouseplus.ie/news/marketplace/proctor-group-backs-social-bite-villages-with-free-membranes"
+   ],
+   [
+    "2026-12-03",
+    "Ecological Building Systems launches online system calculator",
+    "Ecological Building Systems has launched an online system calculator designed to help architects, contractors and homeowners make better-informed decisions at t",
+    192,
+    "https://passivehouseplus.ie/news/marketplace/ecological-building-systems-launches-online-system-calculator"
+   ],
+   [
+    "2026-12-03",
+    "Ejot highlights passive housecertified fixings for external wall insulation",
+    "The Iso-Corner, Iso-Bar and Iso-Bar ECO are all designed for use in external thermal insulation composite systems (ETICS), also known as external wall insulatio",
+    1259,
+    "https://passivehouseplus.ie/news/marketplace/ejot-highlights-passive-housecertified-fixings-for-external-wall-insulation"
+   ]
+  ],
+  "pages": [
+   [
+    10550,
+    true
+   ],
+   [
+    18214,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "Parametric Architecture",
+  "problems": [],
+  "feed": "https://parametric-architecture.com/feed/",
+  "items": [
+   [
+    "2026-12-31",
+    "Ma Way Transforms a Chinese Character Into a Playful Urban Landscape",
+    "In a newly built residential development in Hangzhou, 100architects has completed an 8,000-square-meter public realm that reads, from the surrounding towers, as",
+    5661,
+    "https://parametric-architecture.com/ma-way-100architects-hangzhou/"
+   ],
+   [
+    "2026-12-30",
+    "15 Highly Anticipated Museum Projects Expected to Be Completed in 2027",
+    "Explore 15 museum projects opening in 2027 and discover how adaptive reuse, public space and sustainable design are reshaping museum architecture.",
+    27183,
+    "https://parametric-architecture.com/15-museum-projects-completion-2027/"
+   ],
+   [
+    "2026-12-30",
+    "Dancing Turtle and Snail Trace the Rhythms of Nature in Bamboo",
+    "Architecture is the learned game, correct and magnificent, of forms assembled in the light. Le Corbusier’s line still holds when the forms are made of treated b",
+    6120,
+    "https://parametric-architecture.com/dancing-turtle-snail-chiangmai/"
+   ],
+   [
+    "2026-12-30",
+    "GRRIZ’s Cromawaltz Turns Everyday Movement Into an Optical Dance in Paris",
+    "Hold your hand at arm’s length and look at the vertical lines of your fingers. Now take three steps to the left while keeping your eyes fixed on the same point.",
+    5342,
+    "https://parametric-architecture.com/cromawaltz-grriz-optical-sculpture/"
+   ],
+   [
+    "2026-12-30",
+    "Chenhu Migratory Bird Observation Tower Turns Ascent Into an Encounter With Nature",
+    "Xiang Architects, founded by Xiang Nan in Shanghai, works across architecture, interiors, landscape, and urban design. Public accounts of the studio describe a ",
+    6239,
+    "https://parametric-architecture.com/chenhu-migratory-observation-tower/"
+   ],
+   [
+    "2026-12-29",
+    "15 Experimental Pavilions of 2026 Where Design Meets Innovation",
+    "Pavilion architecture has given architects and designers the freedom to experiment with forms and materials and explore beyond traditional construction techniqu",
+    19895,
+    "https://parametric-architecture.com/15-pavilions-completed-in-2026/"
+   ],
+   [
+    "2026-12-29",
+    "How Small Can an SUV Be? Micro’s Microverdi Answers with Modular Brilliance",
+    "What happens when the ambition of an off-roader collides with the constraints of a city parking bay? The Microverdi, unveiled by the Swiss maker of the Microlin",
+    8498,
+    "https://parametric-architecture.com/micro-microverdi-worlds-smallest-suv/"
+   ],
+   [
+    "2026-12-29",
+    "Infinite Island School Complex Turns a Metro Depot into Open Learning Ground",
+    "What happens when the ground itself is no longer available for a school? In Hangzhou, GLA answered that question by lifting an entire educational campus onto a ",
+    6998,
+    "https://parametric-architecture.com/infinite-island-school-complex/"
+   ],
+   [
+    "2026-12-29",
+    "Aflora Tulum Bamboo Reception Spirals Between Jungle and Community",
+    "A threshold can be more than a door. In Aldea Zama, just inland from the Caribbean coast of Tulum, the reception of Aflora Tulum has been given the form of a co",
+    5561,
+    "https://parametric-architecture.com/aflora-tulum-bamboo-reception/"
+   ],
+   [
+    "2026-12-28",
+    "15 Architectural Landmarks to Discover in Kyoto, From Temples to Modern Icons",
+    "Kyoto’s temples, villas, and palaces share the city with a giant rail hub and Modernist cultural venues. These 15 buildings show that range, from Katsura’s stag",
+    16760,
+    "https://parametric-architecture.com/kyoto-city-guide-15-landmarks/"
+   ]
+  ],
+  "pages": [
+   [
+    5661,
+    true
+   ],
+   [
+    27234,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "RIBA Journal",
+  "problems": [
+   "https://www.ribaj.com/feed answered 404",
+   "https://www.ribaj.com/rss answered 404"
+  ],
+  "home": 200,
+  "feed": null,
+  "items": [],
+  "pages": []
+ },
+ {
+  "topic": "architecture",
+  "name": "Earthbag Building",
+  "problems": [],
+  "feed": "https://earthbagbuilding.wordpress.com/feed/",
+  "items": [
+   [
+    "2012-05-04",
+    "We Moved to Naturalbuildingblog.com — Subscribe There!",
+    "Recently we moved this site from earthbagbuilding.wordpress.com to naturalbuildingblog.com, and one thing that seems to have been lost in the shuffle was how to",
+    630,
+    "https://earthbagbuilding.wordpress.com/2012/05/04/we-moved-to-naturalbuildingblog-com-subscribe-there/"
+   ],
+   [
+    "2012-04-12",
+    "Additional Passive Cooling Strategies for Hot Climates",
+    "The following list includes dozens of low tech, low cost ways to cool buildings in hot climates passively without electricity or machinery, i.e., passive coolin",
+    3648,
+    "https://earthbagbuilding.wordpress.com/2012/04/11/additional-passive-cooling-strategies-for-hot-climates/"
+   ]
+  ],
+  "pages": [
+   [
+    644,
+    false
+   ],
+   [
+    4457,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "Make",
+  "problems": [],
+  "feed": "https://makezine.com/feed/",
+  "items": [
+   [
+    "2026-12-30",
+    "Tiny Toy Gets Mighty Makeover",
+    "Polly Pocket's iconic miniature world gets a cyberdeck makeover.",
+    64,
+    "https://makezine.com/article/technology/tiny-toy-gets-mighty-makeover/"
+   ],
+   [
+    "2026-12-28",
+    "Trees, Transistors, and Time",
+    "Steve Parker's installation Funeral for a Tree is less a single object than a network of machines translating physical material into sound.",
+    139,
+    "https://makezine.com/article/craft/fine-art/trees-transistors-and-time/"
+   ],
+   [
+    "2026-12-24",
+    "1802 Animated LED Face Card Blinks Without Code",
+    "The 1802 is a classic microprocessor that controls this animated face LED face without any lines of code!",
+    105,
+    "https://makezine.com/projects/1802-animated-face-card-blinks-without-code/"
+   ],
+   [
+    "2026-12-23",
+    "Youtube Secret Santa Makers Keep on Giving",
+    "Youtube Makers Secret Santa has 10 videos for you to autoplay something simultaneously festive and over-engineered.",
+    115,
+    "https://makezine.com/article/maker-news/youtube-secret-santa-makers-keep-on-giving/"
+   ],
+   [
+    "2026-12-22",
+    "Cyber-Duck — Build The XGO-Duck Robot, a DIY Microduck",
+    "Build the XGO-Duck robot, a DIY version of Pollen’s Microduck, using Arduino Uno Q.",
+    83,
+    "https://makezine.com/projects/cyber-duck-build-the-xgo-duck-robot-a-diy-microduck/"
+   ],
+   [
+    "2026-12-18",
+    "Creality Falcon T1 Laser – Multitools Aren’t Just for 3D Printers",
+    "Creality’s Falcon T1 laser cutter has fantastically capable hardware, but the documentation has room to improve.",
+    112,
+    "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/"
+   ],
+   [
+    "2026-12-18",
+    "From Blinking to Thinking — Arduino’s Way Forward",
+    "Will Arduino, now part of Qualcomm, still be Arduino or better?",
+    63,
+    "https://makezine.com/article/maker-news/from-blinking-to-thinking-arduinos-way-forward/"
+   ],
+   [
+    "2026-12-16",
+    "Made By Makers: Global Maker Faire Yearbook 2026",
+    "One way to see Maker Faire is as an open-to-the-public workshop with robots, rockets, electronics, kinetic sculptures, crafts, clever contraptions, and projects",
+    392,
+    "https://makezine.com/article/maker-news/made-by-makers-global-maker-faire-yearbook-2026/"
+   ],
+   [
+    "2026-12-16",
+    "Guide to Boards 2027: Back to Our Maker Roots",
+    "2027 is the year to pick up a once-loved dev board and send the market a message that the AI bubble won’t put you off building and making.",
+    138,
+    "https://makezine.com/article/technology/microcontrollers/guide-to-boards-2027-back-to-our-maker-roots/"
+   ],
+   [
+    "2026-12-16",
+    "Open Source Hardware Certifications for November 2026",
+    "In November, OSHWA added 41 new certifications, from poker chips to wearable health devices and everything in between.",
+    118,
+    "https://makezine.com/article/technology/open-source/open-source-hardware-certifications-for-november-2026/"
+   ]
+  ],
+  "pages": [
+   [
+    1873,
+    true
+   ],
+   [
+    3892,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "Tiny House Talk",
+  "problems": [],
+  "feed": "https://tinyhousetalk.com/feed/",
+  "items": [
+   [
+    "2026-12-30",
+    "84 Small Home Plan Ideas in One Package: Special Holiday Pricing Ends January 3",
+    "Our Tiny House Holiday Plan Package has 84 small home plan ideas, starter material lists, and a budget planner. Special pricing ends January 3, 2027.",
+    149,
+    "https://tinyhousetalk.com/tiny-house-holiday-plan-package-84-small-home-plans/"
+   ],
+   [
+    "2026-12-30",
+    "Last Call: Escape’s Year-End Clearance on Three In-Stock Tiny Houses Ends December 31",
+    "Escape's year-end clearance on three finished tiny houses ends December 31. Here's a quick look at each home, plus what to confirm with Escape before you buy.",
+    158,
+    "https://tinyhousetalk.com/escape-year-end-clearance-last-call/"
+   ],
+   [
+    "2026-12-30",
+    "What Life Looked Like Before They Went Tiny: 17 Stories",
+    "Long hours, big houses, city rent and cookie-cutter plans: 17 tiny house, van, bus and boat dwellers look back on what life was like before they went tiny.",
+    155,
+    "https://tinyhousetalk.com/life-before-going-tiny/"
+   ],
+   [
+    "2026-12-29",
+    "An Upgraded Dragon Element 16 Tiny House With Quartz Counters in Cartersville, Georgia",
+    "A 2025 Dragon Tiny Homes Element 16 in Cartersville, Georgia, with quartz counters, added kitchen cabinets, a bathroom closet, a sleeping loft and a mini-split.",
+    160,
+    "https://tinyhousetalk.com/upgraded-dragon-element-16-tiny-house-cartersville-georgia/"
+   ],
+   [
+    "2026-12-29",
+    "A Blue Tiny House on Wheels in Lutz, Florida With a Bed Tucked Under a Raised Platform",
+    "A blue tiny house on wheels listed in Lutz, Florida, with a bed tucked under a raised platform, a palm-print living room, a tiled shower and a washer/dryer comb",
+    162,
+    "https://tinyhousetalk.com/blue-tiny-house-on-wheels-lutz-florida-bed-under-platform/"
+   ],
+   [
+    "2026-12-29",
+    "20-Foot Custom Tiny House on Wheels With Stained Glass and a Bay Window",
+    "Clerestory windows, a raised cloud-painted ceiling and a couch that pulls out into a bed are among the details of Michael Ostaski's hand-built tiny house, which",
+    216,
+    "https://tinyhousetalk.com/20-foot-custom-tiny-house-stained-glass-bay-window-new-mexico/"
+   ],
+   [
+    "2026-12-27",
+    "2020 ESCAPE One XL Tiny House With Two Lofts in ESCAPE Tampa Bay Village, Florida",
+    "Natural wood cabinetry, a full kitchen with laundry, and a second loft with a custom California Closet are among the features of Sandra Johnson's 388-square-foo",
+    198,
+    "https://tinyhousetalk.com/2020-escape-one-xl-two-lofts-tampa-bay-village/"
+   ]
+  ],
+  "pages": [
+   [
+    5928,
+    true
+   ],
+   [
+    5163,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "BuildingGreen",
+  "problems": [],
+  "feed": "https://www.buildinggreen.com/rss.xml",
+  "items": [
+   [
+    "2026-12-13",
+    "Back to the Drawing Board",
+    "Description: This report explores the differences from analog and digital forms of drawing in architectural designs. The environmental, human health and aesthet",
+    1137,
+    "https://www.buildinggreen.com/quiz/back-drawing-board"
+   ],
+   [
+    "2026-12-09",
+    "Ecotopia",
+    "Description: How can we make car-free cities and a healthier population a reality through civil infrastructure changes? This feature explores that very question",
+    1429,
+    "https://www.buildinggreen.com/quiz/ecotopia"
+   ],
+   [
+    "2026-12-02",
+    "Unbuilt: High Above Central Park",
+    "SPAN Architecture’s fantastical vision on the top floors of Hampshire House awaits its awakening There’s an oft-repeated sentiment in the architectural realm: T",
+    7284,
+    "https://www.buildinggreen.com/feature/unbuilt-high-above-central-park"
+   ]
+  ],
+  "pages": [
+   [
+    437,
+    false
+   ],
+   [
+    420,
+    false
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "Atlas of Places",
+  "problems": [
+   "https://www.atlasofplaces.com/feed answered 404"
+  ],
+  "home": 200,
+  "feed": null,
+  "items": [],
+  "pages": []
+ },
+ {
+  "topic": "architecture",
+  "name": "Biomimicry",
+  "problems": [],
+  "feed": "https://biomimicry.org/feed/",
+  "items": [
+   [
+    "2026-12-18",
+    "Following Nature’s Blueprint: Reflections on a Year of Building Together",
+    "As 2026 comes to a close, I am reflecting on a year focused on bringing our strategic plan to life. Throughout the year I have turned to nature for inspiration,",
+    4007,
+    "https://biomimicry.org/following-natures-blueprint-reflections-on-a-year-of-building-together/"
+   ],
+   [
+    "2026-11-23",
+    "What Nature Knows About Being Human",
+    "November has a way of quieting things. Here in the Mission Mountain Valley of western Montana, leaves are down, the light comes in low, and the land settles int",
+    8706,
+    "https://biomimicry.org/what-nature-knows-about-being-human/"
+   ]
+  ],
+  "pages": [
+   [
+    4007,
+    true
+   ],
+   [
+    8706,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "One Community",
+  "problems": [],
+  "feed": "https://www.onecommunityglobal.org/feed/",
+  "items": [
+   [
+    "2026-12-30",
+    "One Community Welcomes Aarya Shah to the Software Development Team!",
+    "One Community welcomes Aarya Shah to the Software Team as our newest Volunteer/Consultant! Aarya is a software engineer with a Master’s in Computer Science from",
+    1181,
+    "https://onecommunityglobal.org/one-community-welcomes-aarya-shah-to-the-software-development-team/"
+   ],
+   [
+    "2026-12-30",
+    "One Community Welcomes Mahika Kakkad to the Software Development Team!",
+    "One Community welcomes Mahika Kakkad to the Software Team as our newest Volunteer/Consultant! Mahika is a computer science graduate from the University of Flori",
+    1055,
+    "https://onecommunityglobal.org/one-community-welcomes-mahika-kakkad-to-the-software-development-team/"
+   ],
+   [
+    "2026-12-30",
+    "One Community Welcomes Shreya Shailesh Bandodkar to the Software Development Team!",
+    "One Community welcomes Shreya Shailesh Bandodkar to the Software Team as our newest Volunteer/Consultant! Shreya has over six years of software development expe",
+    1896,
+    "https://onecommunityglobal.org/one-community-welcomes-shreya-shailesh-bandodkar-to-the-software-development-team/"
+   ],
+   [
+    "2026-12-30",
+    "One Community welcomes Shubham Jakhete to the Software Development Team!",
+    "One Community welcomes Shubham Jakhete to the Software Team as our newest Volunteer/Consultant! Shubham is a full-stack software engineer with two years of prof",
+    868,
+    "https://onecommunityglobal.org/one-community-welcomes-shubham-jakhete-to-the-software-team/"
+   ],
+   [
+    "2026-12-30",
+    "One Community Welcomes Shreyas Battula to the Software Development Team!",
+    "One Community welcomes Shreyas Battula to the Software Team as our newest Volunteer/Consultant! Shreyas is a software engineer focused on AI/ML infrastructure a",
+    995,
+    "https://onecommunityglobal.org/one-community-welcomes-shreyas-battula-to-the-software-development-team/"
+   ],
+   [
+    "2026-12-28",
+    "Sustainably Building Our Civilization’s Future – One Community Weekly Progress Update #719",
+    "Every generation inherits a choice, and ours is sustainably building our civilization’s future together. One Community is an all-volunteer team sharing its comp",
+    46614,
+    "https://onecommunityglobal.org/sustainably-building-our-civilizations-future/"
+   ],
+   [
+    "2026-12-21",
+    "Luxury Living Through Eco-communities – One Community Weekly Progress Update #718",
+    "True abundance does not have to cost the Earth, and luxury living through eco-communities is proof. As an all-volunteer organization, One Community designs sust",
+    53215,
+    "https://onecommunityglobal.org/luxury-living-through-eco-communities/"
+   ],
+   [
+    "2026-12-14",
+    "Creating an Open Source Ecological Renaissance – One Community Weekly Progress Update #717",
+    "Across the globe, a movement is rising toward creating an open source ecological renaissance, and One Community is proud to be part of it. Our all-volunteer tea",
+    46058,
+    "https://onecommunityglobal.org/creating-an-open-source-ecological-renaissance/"
+   ],
+   [
+    "2026-12-12",
+    "One Community Welcomes Jay Nair to the Architecture Team!",
+    "One Community welcomes Jay Nair to the Architecture Team as our newest Volunteer/Consultant! Jay is an Architecture BIM Specialist with experience in Building I",
+    1502,
+    "https://onecommunityglobal.org/one-community-welcomes-jay-nair-to-the-architecture-team/"
+   ],
+   [
+    "2026-12-12",
+    "One Community Welcomes Yunjia (Zoey) Zou to the Architecture Team!",
+    "One Community welcomes Yunjia (Zoey) Zou to the Architecture Team as our newest Volunteer/Consultant! Zoey holds a Master of Landscape Architecture from the Uni",
+    1670,
+    "https://onecommunityglobal.org/one-community-welcomes-yunjia-zoey-zou-to-the-architecture-team/"
+   ]
+  ],
+  "pages": [
+   [
+    1262,
+    true
+   ],
+   [
+    1135,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "Low Impact Development UK (Lammas)",
+  "problems": [
+   "https://lammas.org.uk/en/feed/ has no usable items",
+   "https://lammas.org.uk/en/feed/ has no usable items",
+   "https://lammas.org.uk/en/comments/feed/ has no usable items"
+  ],
+  "home": 200,
+  "feed": null,
+  "items": [],
+  "pages": []
+ },
+ {
+  "topic": "architecture",
+  "name": "Dezeen materials",
+  "problems": [],
+  "feed": "https://www.dezeen.com/tag/materials/feed/",
+  "items": [
+   [
+    "2026-12-29",
+    "Biodesign meets collectible objects in the insect resin lights of Ori Orisun Merhav",
+    "Insect-made lac polymer is blown, shaped and 3D-printed into intricate layers by designer Ori Orisun Merhav, whose work occupies a rare space between biomateria",
+    4689,
+    "https://www.dezeen.com/2026/12/29/made-by-insects-ori-orisun-merhav/"
+   ],
+   [
+    "2026-11-14",
+    "Arudeko transforms discarded wool into paper-like material",
+    "Mexican studio Arudeko has developed Bianni, a paper-like material from colourful waste wool, which can be sculpted into everything from lampshades to room divi",
+    2709,
+    "https://www.dezeen.com/2026/11/14/arudeko-bianni-waste-wool-paper-material/"
+   ]
+  ],
+  "pages": [
+   "403 Client Error: Forbidden for url: https://www.dezeen.com/2026/12/29/made-by-i",
+   "403 Client Error: Forbidden for url: https://www.dezeen.com/2026/11/14/arudeko-b"
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "Dezeen sustainable architecture",
+  "problems": [],
+  "feed": "https://www.dezeen.com/tag/sustainable-architecture/feed/",
+  "items": [
+   [
+    "2026-12-22",
+    "\"I'm glad I started my practice before sustainability jargon\" says Anupama Kundoo as Museo ICO exhibition opens",
+    "Anupama Kundoo's latest exhibition showcases 35 years of eco-conscious architecture. In this interview, she says the best way to be sustainable is to trust your",
+    5069,
+    "https://www.dezeen.com/2026/12/22/anupama-kundoo-interview-museo-ico-exhibition/"
+   ],
+   [
+    "2026-12-18",
+    "Madeleine Blanchfield designs off-grid Australian home to let the land “reveal its own potential”",
+    "Madeleine Blanchfield Architects has designed a rural family home in Australia that is embedded within the natural landscape.",
+    4634,
+    "https://www.dezeen.com/2026/12/18/madeleine-blanchfield-seafarm-house-australia/"
+   ],
+   [
+    "2026-12-12",
+    "Neolithic longhouses inform CobBauge community hub by Studio Dera",
+    "Walls made from earth, hemp and straw enclose this community hub by Studio Dera, which is made up of the first two buildings in London to be built using CobBaug",
+    2880,
+    "https://www.dezeen.com/2026/12/12/hadley-road-community-hub-studio-dera/"
+   ],
+   [
+    "2026-11-25",
+    "Are trees on buildings more than a greenwashing gimmick?",
+    "As buildings bearing trees continue to sprout up all over the world, Nat Barker explores whether criticisms of the trend are justified.",
+    10675,
+    "https://www.dezeen.com/2026/11/25/trees-on-buildings-greenwashing/"
+   ]
+  ],
+  "pages": [
+   "403 Client Error: Forbidden for url: https://www.dezeen.com/2026/12/22/anupama-k",
+   "403 Client Error: Forbidden for url: https://www.dezeen.com/2026/12/18/madeleine"
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "Dezeen biodesign",
+  "problems": [
+   "https://www.dezeen.com/tag/biodesign/feed/ answered 404"
+  ],
+  "home": 403,
+  "feed": null,
+  "items": [],
+  "pages": []
+ },
+ {
+  "topic": "architecture",
+  "name": "Dezeen timber",
+  "problems": [
+   "https://www.dezeen.com/tag/timber/feed/ answered 404"
+  ],
+  "home": 403,
+  "feed": null,
+  "items": [],
+  "pages": []
+ },
+ {
+  "topic": "architecture",
+  "name": "Dezeen material innovation",
+  "problems": [
+   "https://www.dezeen.com/tag/material-innovation/feed/ answered 404"
+  ],
+  "home": 403,
+  "feed": null,
+  "items": [],
+  "pages": []
+ },
+ {
+  "topic": "architecture",
+  "name": "AD sustainability",
+  "problems": [],
+  "feed": "https://www.archdaily.com/tag/sustainability.xml",
+  "items": [
+   [
+    "2026-12-25",
+    "Shamballa Research Site Explores Self-Sufficient Living and Large Scale 3D Printing in Italy",
+    "Shamballa, an 8-hectare open-air laboratory and research site dedicated to sustainable living and advanced architectural 3D printing, was inaugurated on June 8,",
+    878,
+    "https://www.archdaily.com/1042422/shamballa-opens-in-italy-as-a-3d-printed-research-site-exploring-self-sufficient-sustainable-living"
+   ],
+   [
+    "2026-12-24",
+    "From Diplomacy to Mobility: Six Legislative Responses Cities Are Using to Confront Climate Change",
+    "From building codes to mobility restrictions and new diplomatic roles within city governments, climate policy is increasingly being shaped at the local level th",
+    970,
+    "https://www.archdaily.com/1036162/from-diplomacy-to-mobility-six-legislative-responses-cities-are-using-to-confront-climate-change"
+   ],
+   [
+    "2026-12-22",
+    "Designing Around Timber: What Architects Learned About Wood in 2026",
+    "For years, timber has been promoted as a sustainable alternative to concrete and steel, often treated as a direct drop-in replacement within conventional buildi",
+    669,
+    "https://www.archdaily.com/1190197/designing-around-timber-what-architects-learned-about-wood-in-2026"
+   ],
+   [
+    "2026-12-16",
+    "2026 in Review: How Spanish Designers and Manufacturers Are Rethinking Materials",
+    "What connects a configurable seating system designed for changing workplaces, an outdoor collection made from recyclable aluminum, and ceramic elements that bec",
+    1002,
+    "https://www.archdaily.com/1190032/2026-in-review-how-spanish-designers-and-manufacturers-are-rethinking-materials"
+   ],
+   [
+    "2026-12-04",
+    "City Governments Transform Industrial Buildings into Circular Construction Hubs in New York, London, and Brussels",
+    "During the last week of August, 2026, the New York City government announced a new project for the MADE Bush Terminal in Sunset Park, Brooklyn. It involves the ",
+    746,
+    "https://www.archdaily.com/1184701/city-governments-transform-industrial-buildings-into-circular-construction-hubs-in-new-york-london-and-brussels"
+   ],
+   [
+    "2026-12-03",
+    "Green, Low-Carbon, Circular: How Sustainability Language Shapes Architectural Imagination",
+    "For decades, environmental campaigns have shaped public awareness of sustainability, influencing how individuals and communities understand their relationship w",
+    860,
+    "https://www.archdaily.com/1189529/green-low-carbon-circular-how-sustainability-language-shapes-architectural-imagination"
+   ],
+   [
+    "2026-11-19",
+    "The Architecture of Distance: Encountering Wildlife at Shomari Wild Reserve",
+    "What does it mean to encounter another living subject through architecture? The experience of observing wildlife is often understood in terms of proximity: how ",
+    659,
+    "https://www.archdaily.com/1188546/the-architecture-of-distance-encountering-wildlife-at-shomari-wild-reserve"
+   ]
+  ],
+  "pages": [
+   [
+    5046,
+    true
+   ],
+   [
+    7942,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "AD materials",
+  "problems": [],
+  "feed": "https://www.archdaily.com/tag/materials.xml",
+  "items": [
+   [
+    "2026-12-24",
+    "Why Architects Keep Returning to Lime",
+    "The history of the use of lime in the construction industry dates back thousands of years, spanning cultures and communities worldwide. In fact, around 4000 B.C",
+    658,
+    "https://www.archdaily.com/1017261/why-architects-keep-returning-to-lime"
+   ],
+   [
+    "2026-12-23",
+    "Nothing Starts from Zero: How Architecture Built from Waste and Demolition in 2026",
+    "In Aqaba, along Jordan's coastline, shells discarded by restaurants after serving oysters and mussels found a second life in the perforated facade of a retail s",
+    542,
+    "https://www.archdaily.com/1190187/nothing-starts-from-zero-how-architecture-built-from-waste-and-demolition-in-2026"
+   ],
+   [
+    "2026-12-22",
+    "Designing Around Timber: What Architects Learned About Wood in 2026",
+    "For years, timber has been promoted as a sustainable alternative to concrete and steel, often treated as a direct drop-in replacement within conventional buildi",
+    669,
+    "https://www.archdaily.com/1190197/designing-around-timber-what-architects-learned-about-wood-in-2026"
+   ],
+   [
+    "2026-12-18",
+    "Defining Boundaries Without Dividing the Bathroom",
+    "In ancient Roman bathhouses, the organization of bathing spaces was closely tied to changes in temperature, water, and floor levels. At Pompeii's Stabian Baths,",
+    883,
+    "https://www.archdaily.com/1190073/defining-boundaries-without-dividing-the-bathroom"
+   ],
+   [
+    "2026-12-11",
+    "How AI Gives Architects More Room to Explore with a Flexible Design Workspace",
+    "During a design review, a team might place two AI-generated views of the same facade side by side to compare cladding options. Even when the prompt calls for a ",
+    458,
+    "https://www.archdaily.com/1190139/how-ai-gives-architects-more-room-to-explore-with-a-flexible-design-workspace"
+   ],
+   [
+    "2026-12-03",
+    "Meet the Winners of ArchDaily’s Top Brands by Architects 2026",
+    "For nearly twenty years, we've told the story of architecture through its buildings. More than 5,500 projects are published on ArchDaily every year, and each on",
+    570,
+    "https://www.archdaily.com/1189586/meet-the-winners-of-archdailys-top-brands-by-architects-2026"
+   ],
+   [
+    "2026-12-03",
+    "How Folded Paper Becomes a Freestanding Wall",
+    "Selecting a material during the design process involves more than defining an appearance. Its behavior in response to light, sound, touch, and the passage of ti",
+    619,
+    "https://www.archdaily.com/1186530/from-paper-to-space-matter-as-sensory-architecture"
+   ],
+   [
+    "2026-12-02",
+    "Floating Forms: The Architectural Role of the Wall-Hung Vanity",
+    "The bathroom is designed with the same attention to material, light, and proportion as the rooms around it. Within this composition, the vanity can serve as mor",
+    477,
+    "https://www.archdaily.com/1189182/floating-forms-the-architectural-role-of-the-wall-hung-vanity"
+   ],
+   [
+    "2026-12-02",
+    "Technology That Extends the Human Hand: Inside the Work of MANUFACTURA",
+    "\"We believe in the power of technology to build a sustainable future—not as a force that replaces human hands, but as one that extends them,\" states MANUFACTURA",
+    773,
+    "https://www.archdaily.com/1189030/technology-that-extends-the-human-hand-inside-the-work-of-manufactura"
+   ],
+   [
+    "2026-12-01",
+    "Year in Architectural Context: ArchDaily's December Editorial Focus",
+    "From the UIA World Congress of Architects in Barcelona and the World Urban Forum in Baku, to the Sharjah Architecture Triennial, another year comes to a close. ",
+    610,
+    "https://www.archdaily.com/1189372/year-in-architectural-context-archdailys-december-editorial-focus"
+   ]
+  ],
+  "pages": [
+   [
+    1164,
+    true
+   ],
+   [
+    13211,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "AD low-cost",
+  "problems": [
+   "https://www.archdaily.com/tag/low-cost.xml answered 404"
+  ],
+  "home": 200,
+  "feed": "https://www.archdaily.com/feed",
+  "items": [
+   [
+    "2026-12-31",
+    "Revisiting 2026: 27 Historic Projects and Defining Stories in Architecture",
+    "Exploring a building's history offers insight into the society that produced it. The stories surrounding its existence shed light on the circumstances of its co",
+    310,
+    "https://www.archdaily.com/1190895/revisiting-2026-27-historic-projects-and-defining-stories-in-architecture"
+   ],
+   [
+    "2026-12-31",
+    "Aayam House / J & D Architects",
+    "AAYAM is an exploration of architecture through dimensions, layers, and spatial experiences. It is a composition of interconnected volumes where each layer unfo",
+    660,
+    "https://www.archdaily.com/1190911/aayam-house-j-and-d-architects"
+   ],
+   [
+    "2026-12-31",
+    "Rhythm of the Wood Restaurant / MAS Architects",
+    "The restaurant was built in Soc Son as a destination for tourists to rest and feel the surrounding nature. Surrounded by perennial pine forests next to a natura",
+    662,
+    "https://www.archdaily.com/1022981/rhythm-of-the-wood-restaurant-mas-architects"
+   ],
+   [
+    "2026-12-31",
+    "Betweenness Light Installation at Jinji Lake / Atelier Yipan",
+    "\" Betweenness\" is the main installation of the Jinji Lake sub-venue of the Shanghai International Light and Shadow Festival, located on the shore of Jinji Lake ",
+    515,
+    "https://www.archdaily.com/1191062/betweenness-light-installation-at-jinji-lake-atelier-yipan"
+   ],
+   [
+    "2026-12-30",
+    "ONTO Álvaro Obregón / CRB Arquitectos",
+    "ONTO Álvaro Obregón is located in the Roma Norte neighborhood of Mexico City, on Álvaro Obregón Street. This area is known for its blend of locals and foreigner",
+    357,
+    "https://www.archdaily.com/1191124/onto-alvaro-obregon-crb-arquitectos"
+   ],
+   [
+    "2026-12-30",
+    "Prism House / PS | Pascali Semerdjian Arquitetos",
+    "The urban disorder felt when walking along Brigadeiro Faria Lima Avenue gradually dissipates upon entering the adjacent residential streets. It is within this t",
+    776,
+    "https://www.archdaily.com/1191026/prism-house-ps-pascali-semerdjian-arquitetos"
+   ],
+   [
+    "2026-12-30",
+    "Las Tres Marías / Claudio Rojas",
+    "A home located in front of the Pachingo wetland in Tongoy marks the starting point of what is now known locally as the “Las Tres Marías” project. Originally con",
+    417,
+    "https://www.archdaily.com/1191119/las-tres-marias-claudio-rojas"
+   ],
+   [
+    "2026-12-30",
+    "Mill House / Silverline",
+    "Implanted within an agricultural property in Vila Nova de Gaia, characterized by gentle slopes, the Casa do Engenho is part of a built ensemble from the early 1",
+    498,
+    "https://www.archdaily.com/1037201/mill-house-silverline"
+   ],
+   [
+    "2026-12-30",
+    "SARVASVA Building / SPASM Design Architects",
+    "Bombay is a tough city in which to build anything of real reckoning. The rapid and random development of the city continued from the late 1970s.",
+    144,
+    "https://www.archdaily.com/1020515/sarvasva-building-spasm-design-architects"
+   ],
+   [
+    "2026-12-30",
+    "Sand-Tucked House / Anders Berensson Architects",
+    "Anders Berensson Architects has designed a house partly tucked into the sand to preserve the sea views from the buildings behind it.",
+    132,
+    "https://www.archdaily.com/1190298/sand-tucked-house-anders-berensson-architects"
+   ]
+  ],
+  "pages": [
+   [
+    7141,
+    true
+   ],
+   [
+    796,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "AD timber",
+  "problems": [],
+  "feed": "https://www.archdaily.com/tag/timber-construction.xml",
+  "items": [
+   [
+    "2018-05-12",
+    "Provencher_Roy Envisions Futureproof Timber Vertical Campus Building For Toronto",
+    "As their entry in a competition for The Arbour, a new academic building for the campus of George Brown College on Toronto’s Lake Ontario waterfront, Montreal-ba",
+    284,
+    "https://www.archdaily.com/894071/provencher-roy-envisions-futureproof-campus-building-for-toronto"
+   ],
+   [
+    "2018-05-10",
+    "Toronto Competition Awards Timber Building to be Constructed on City's Waterfront",
+    "A collaboration between Moriyama & Teshima Architects and Acton Ostry Architects have been announced as the winner of the competition for a new timber building ",
+    549,
+    "https://www.archdaily.com/893892/toronto-competition-awards-timber-building-to-be-constructed-on-citys-waterfront"
+   ]
+  ],
+  "pages": [
+   [
+    1379,
+    true
+   ],
+   [
+    1407,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "AD circular",
+  "problems": [],
+  "feed": "https://www.archdaily.com/tag/circular-economy.xml",
+  "items": [
+   [
+    "2026-12-23",
+    "Nothing Starts from Zero: How Architecture Built from Waste and Demolition in 2026",
+    "In Aqaba, along Jordan's coastline, shells discarded by restaurants after serving oysters and mussels found a second life in the perforated facade of a retail s",
+    542,
+    "https://www.archdaily.com/1190187/nothing-starts-from-zero-how-architecture-built-from-waste-and-demolition-in-2026"
+   ],
+   [
+    "2026-12-22",
+    "Designing Around Timber: What Architects Learned About Wood in 2026",
+    "For years, timber has been promoted as a sustainable alternative to concrete and steel, often treated as a direct drop-in replacement within conventional buildi",
+    669,
+    "https://www.archdaily.com/1190197/designing-around-timber-what-architects-learned-about-wood-in-2026"
+   ],
+   [
+    "2026-12-04",
+    "City Governments Transform Industrial Buildings into Circular Construction Hubs in New York, London, and Brussels",
+    "During the last week of August, 2026, the New York City government announced a new project for the MADE Bush Terminal in Sunset Park, Brooklyn. It involves the ",
+    746,
+    "https://www.archdaily.com/1184701/city-governments-transform-industrial-buildings-into-circular-construction-hubs-in-new-york-london-and-brussels"
+   ],
+   [
+    "2026-12-01",
+    "Year in Architectural Context: ArchDaily's December Editorial Focus",
+    "From the UIA World Congress of Architects in Barcelona and the World Urban Forum in Baku, to the Sharjah Architecture Triennial, another year comes to a close. ",
+    610,
+    "https://www.archdaily.com/1189372/year-in-architectural-context-archdailys-december-editorial-focus"
+   ]
+  ],
+  "pages": [
+   [
+    13211,
+    true
+   ],
+   [
+    4930,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "AD 3d printing",
+  "problems": [],
+  "feed": "https://www.archdaily.com/tag/3d-printing.xml",
+  "items": [
+   [
+    "2026-12-25",
+    "Shamballa Research Site Explores Self-Sufficient Living and Large Scale 3D Printing in Italy",
+    "Shamballa, an 8-hectare open-air laboratory and research site dedicated to sustainable living and advanced architectural 3D printing, was inaugurated on June 8,",
+    878,
+    "https://www.archdaily.com/1042422/shamballa-opens-in-italy-as-a-3d-printed-research-site-exploring-self-sufficient-sustainable-living"
+   ],
+   [
+    "2026-12-02",
+    "Technology That Extends the Human Hand: Inside the Work of MANUFACTURA",
+    "\"We believe in the power of technology to build a sustainable future—not as a force that replaces human hands, but as one that extends them,\" states MANUFACTURA",
+    773,
+    "https://www.archdaily.com/1189030/technology-that-extends-the-human-hand-inside-the-work-of-manufactura"
+   ]
+  ],
+  "pages": [
+   [
+    5046,
+    true
+   ],
+   [
+    998,
+    true
+   ]
+  ]
+ },
+ {
+  "topic": "architecture",
+  "name": "New Atlas architecture",
+  "problems": [],
+  "feed": "https://newatlas.com/architecture/index.rss",
+  "items": [
+   [
+    "2026-12-29",
+    "Five holiday homes vanish into Greek island hillside",
+    "Greek architectural studio MOLD Architects has completed a collection of five vacation residences that almost disappear into a rocky hillside on the island of S",
+    308,
+    "https://newatlas.com/architecture/mold-architects-perma-serifos/"
+   ],
+   [
+    "2026-12-27",
+    "Reaching new heights: 2026's best skyscrapers",
+    "Since humans first started building there has been an ambition to go taller – and this shows no sign of slowing any time soon. The last 12 months have has broug",
+    366,
+    "https://newatlas.com/architecture/top-10-skyscrapers-2026/"
+   ],
+   [
+    "2026-12-26",
+    "Giant solar rock makes twice its energy needs to power thousands of homes",
+    "The Sun Rock is finished. The impressive building of Taiwan's state-owned power company, Taipower, is wrapped top to bottom in 2,270 solar panels that, accordin",
+    410,
+    "https://newatlas.com/architecture/mvrdv-sun-rock-taipower-complete/"
+   ],
+   [
+    "2026-12-19",
+    "1980s office block being reborn as lush vertical forest",
+    "Every city has them: aging, unloved office buildings that are no longer needed. But rather than simply demolish these eyesores, Stefano Boeri Architetti offers ",
+    291,
+    "https://newatlas.com/architecture/villa-verde-vertical-forest/"
+   ],
+   [
+    "2026-12-15",
+    "This remarkable skyscraper is actually three connected towers in one",
+    "At its best, there are few firms with the ability to wow quite like ZHA. This is definitely the case with its almost-complete Taikang Financial Centre, which ta",
+    267,
+    "https://newatlas.com/architecture/taikang-financial-centre-zha/"
+   ],
+   [
+    "2026-12-07",
+    "This clever ceiling upgrade makes old apartments cooler and quieter",
+    "Here are some great ways to destroy society: 1. Demolish old buildings and ignore the massive ecological damage due to waste and replacement. 2. Keep letting pe",
+    398,
+    "https://newatlas.com/architecture/combisound-soundproofing-insulation-old-buildings/"
+   ],
+   [
+    "2026-11-24",
+    "Stepped-roof masterpiece hailed as world's best new building",
+    "This year's winner of the World Architecture Festival (WAF) World Building of the Year competition has been announced. Prestige University, by Sanjay Puri Archi",
+    257,
+    "https://newatlas.com/architecture/waf-2026-prestige-university/"
+   ]
+  ],
+  "pages": [
+   [
+    2262,
+    true
+   ],
+   [
+    888,
+    true
+   ]
+  ]
+ }
+]
