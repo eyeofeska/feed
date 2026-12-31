@@ -2,6 +2,7 @@
 
 data/feed.json    headlines, links, dates, blurbs
 data/img/KEY.jpg  a small square of the article's lead picture
+data/sheet/TOPIC-HASH.jpg  the pictures of a topic's likeliest articles in one file, so that the phone loads 1 and not 30
 data/text/KEY.txt the opening of the article, from which the widget's summary is written
 data/seen.json    when each article was last in the list, so that its files outlast the day
 
@@ -40,6 +41,14 @@ KEEP_DAYS = 3            # pictures and texts stay this long after an article le
 RETRY_DAYS = 2           # an article with no picture or text is tried again for this long
 BUDGET = 420             # seconds for all articles together. The rest wait for the next run
 VERSION = 4              # raise it to have every article read anew
+SHEET = (6, 5)           # columns and rows of a topic's sheet of pictures
+CELL = 168               # side of a picture on it, in pixels
+# Podcasts, roundups, events and calls for money: never a pick of the day. They still show under their topic.
+FILLER_TITLE = re.compile(
+    r"\b(podcast|episode \d+|year in (review|pictures|photos)|annual report|membership|open calls?|call for (papers|entries)|register now|book now|for free|calendar)\b"
+    r"|^(event|webinar|watch|listen|live|video)\s*:|\b(top|our|the|best|biggest) \d+ .{0,60}\b(20\d\d|year)\b|\btop \d+\b"
+    r"|\b(most[- ](read|popular|viewed)|(favou?rite|best|biggest|top)\b.{0,40}\b(stories|discoveries|reads|photos|projects|buildings|houses|books|of (the year|20\d\d)|in 20\d\d))"
+    r"|\bstories of (the year|20\d\d)", re.I)
 NOW = int(time.time())
 START = time.monotonic()
 FILLER = re.compile(r"\s*(The (?:post|article) .{0,200}? (appeared first|first appeared) on .*|Continue reading.*|Read more\b.*|\[(…|\.\.\.|&hellip;)\].*)$", re.I | re.S)
@@ -117,6 +126,8 @@ def parse(body, source):
     stock = {part for part, count in counts.items() if count >= 3 and part}
     for item in items:
         item.update(_blurb=without(item["_blurb"], stock), _text=without(item["_text"], stock), _stock=stock)
+    if source.get("order") == "page":  # the feed of a front page: its own order says what matters
+        items = [item for item in items if item["at"] > NOW - 2 * 86400][:PER_SOURCE]
     items.sort(key=lambda item: -item["at"])
     fresh = NOW - MAX_AGE_DAYS * 86400
     return [item for n, item in enumerate(items) if n < 2 or item["at"] > fresh][:PER_SOURCE]
@@ -178,7 +189,7 @@ def thumbnail(url, path):
         picture = ImageOps.exif_transpose(picture).convert("RGBA")
         ground = Image.new("RGBA", picture.size, "white")
         ground.alpha_composite(picture)
-        ImageOps.fit(ground.convert("RGB"), (PICTURE, PICTURE), Image.LANCZOS, centering=(0.5, 0.4)).save(path, "JPEG", quality=70, optimize=True, progressive=True)
+        ImageOps.fit(ground.convert("RGB"), (PICTURE, PICTURE), Image.LANCZOS, centering=(0.5, 0.4)).save(path, "JPEG", quality=70, optimize=True)
         return True
     except Exception:  # any picture that cannot be read is no picture
         return False
@@ -225,10 +236,34 @@ def enrich_source(items, known):
             item.update({name: old[name] for name in ("blurb", "pic", "text")})
 
 
+def draw_sheets(items, topic_of):
+    """One sheet for each topic. Gives its articles "cell", and returns {topic: file name}."""
+    sheets, columns = {}, SHEET[0]
+    for topic in sorted(set(topic_of.values())):
+        place, ranked = Counter(), []
+        for item in items:  # newest first. Each further article of one publication stands lower
+            if topic_of[item["source"]] == topic and item["pic"]:
+                place[item["source"]] += 1
+                days = (NOW - item["at"]) / 86400
+                ranked.append((min(4, days * (0.8 if topic == "world" else 0.15)) + place[item["source"]] * 0.9 + (5 if item["filler"] else 0), item["key"], item))
+        chosen = sorted((item for _, _, item in sorted(ranked, key=lambda row: row[:2])[:SHEET[0] * SHEET[1]]), key=lambda item: item["key"])
+        if not chosen:
+            continue
+        sheet = Image.new("RGB", (columns * CELL, SHEET[1] * CELL), "#33475A")
+        for n, item in enumerate(chosen):
+            with Image.open(DATA / "img" / f"{item['key']}.jpg") as picture:
+                sheet.paste(picture.convert("RGB").resize((CELL, CELL), Image.LANCZOS), (n % columns * CELL, n // columns * CELL))
+            item["cell"] = n
+        name = f"{topic}-{hashlib.sha1(' '.join(item['key'] for item in chosen).encode()).hexdigest()[:8]}"
+        sheet.save(DATA / "sheet" / f"{name}.jpg", "JPEG", quality=70, optimize=True)
+        sheets[topic] = name
+    return sheets
+
+
 def main():
     config = json.loads((ROOT / "sources.json").read_text())
     sources = config["sources"]
-    for name in ("img", "text"):
+    for name in ("img", "text", "sheet"):
         (DATA / name).mkdir(parents=True, exist_ok=True)
     path = DATA / "feed.json"
     last = json.loads(path.read_text()) if path.exists() else {"items": []}
@@ -261,18 +296,21 @@ def main():
     with ThreadPoolExecutor(10) as pool:
         list(pool.map(lambda items: enrich_source(items, known), groups.values()))
     unique = [{name: value for name, value in item.items() if not name.startswith("_")} for item in unique]
+    for item in unique:
+        item["filler"] = int(bool(FILLER_TITLE.search(item["title"])))
+    sheets = draw_sheets(unique, {source["id"]: source["topic"] for source in sources})
     log = DATA / "seen.json"
     seen_at = json.loads(log.read_text()) if log.exists() else {}
-    seen_at.update({item["key"]: NOW for item in unique})
+    seen_at.update({name: NOW for name in [item["key"] for item in unique] + list(sheets.values())})
     seen_at = {key: at for key, at in seen_at.items() if at > NOW - KEEP_DAYS * 86400}
     log.write_text(json.dumps(seen_at, separators=(",", ":")))
-    for folder in ("img", "text"):
+    for folder in ("img", "text", "sheet"):
         for file in (DATA / folder).iterdir():
             if file.stem not in seen_at:
                 file.unlink()
 
     lookup = {source["id"]: {"name": source["name"], "topic": source["topic"]} for source in sources}
-    path.write_text(json.dumps({"version": VERSION, "at": NOW, "topics": config["topics"], "sources": lookup, "items": unique}, ensure_ascii=False, separators=(",", ":")))
+    path.write_text(json.dumps({"version": VERSION, "at": NOW, "topics": config["topics"], "sources": lookup, "sheets": sheets, "items": unique}, ensure_ascii=False, separators=(",", ":")))
     for n, source in enumerate(sources):
         mine = [item for item in unique if item["source"] == source["id"]]
         rows[n] += f" {sum(item['pic'] for item in mine)} | {sum(item['text'] for item in mine)} |"

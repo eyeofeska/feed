@@ -37,6 +37,12 @@
     {"id": "aljazeera", "name": "Al Jazeera", "topic": "world", "feeds": ["https://www.aljazeera.com/xml/rss/all.xml"]},
     {"id": "diplomat", "name": "The Diplomat", "topic": "world", "feeds": ["https://thediplomat.com/feed/"]},
     {"id": "crisisgroup", "name": "Crisis Group", "topic": "world", "feeds": ["https://www.crisisgroup.org/rss.xml"]},
-    {"id": "globalvoices", "name": "Global Voices", "topic": "world", "feeds": ["https://globalvoices.org/feed/"]}
+    {"id": "globalvoices", "name": "Global Voices", "topic": "world", "feeds": ["https://globalvoices.org/feed/"]},
+    {"id": "bbc", "name": "BBC World", "topic": "world", "order": "page", "feeds": ["https://feeds.bbci.co.uk/news/world/rss.xml"]},
+    {"id": "guardian", "name": "The Guardian", "topic": "world", "order": "page", "feeds": ["https://www.theguardian.com/world/rss"]},
+    {"id": "dw", "name": "DW", "topic": "world", "order": "page", "feeds": ["https://rss.dw.com/rdf/rss-en-world", "https://rss.dw.com/xml/rss-en-world"]},
+    {"id": "france24", "name": "France 24", "topic": "world", "order": "page", "feeds": ["https://www.france24.com/en/rss"]},
+    {"id": "foreignpolicy", "name": "Foreign Policy", "topic": "world", "feeds": ["https://foreignpolicy.com/feed/"]},
+    {"id": "unnews", "name": "UN News", "topic": "world", "feeds": ["https://news.un.org/feed/subscribe/en/news/all/rss.xml"]}
   ]
 }

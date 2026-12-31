@@ -4,8 +4,8 @@ Collects headlines, blurbs and small pictures from a hand-picked list of publica
 
 `sources.json` → `build.py` (every 4 hours, on GitHub Actions) → the `data` branch → widget
 
-- **`sources.json`** is the only file to edit. Add or remove a publication there, and the next run picks it up. `"blurb": "page"` takes the blurb from the article's page, for a feed whose own is no use.
-- **The [`data` branch](../../tree/data)** is what the widget reads: `feed.json` (titles, links, dates, blurbs), `img/` (a small square of each lead picture) and `text/` (the opening of each article, at most 1,500 characters, from which the widget writes its summary). Each run replaces it. Pictures and texts go 3 days after their article has left the list.
+- **`sources.json`** is the only file to edit. Add or remove a publication there, and the next run picks it up. `"blurb": "page"` takes the blurb from the article's page, for a feed whose own is no use. `"order": "page"` keeps the top stories of a front page, not its newest.
+- **The [`data` branch](../../tree/data)** is what the widget reads: `feed.json` (titles, links, dates, blurbs), `img/` (a small square of each lead picture), `sheet/` (each topic's likeliest 30 pictures in one file) and `text/` (the opening of each article, at most 1,500 characters, from which the widget writes its summary). Each run replaces it. Pictures and texts go 3 days after their article has left the list.
 - **`STATUS.md`** shows which publications answered on the last run.
 
 Votes and reading preferences are not stored here. They stay in the widget on the phone.
