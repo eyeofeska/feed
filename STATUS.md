@@ -1,6 +1,6 @@
 # Status
 
-Last run: 2026-12-31 09:41 UTC, 408 headlines.
+Last run: 2026-12-31 12:32 UTC, 409 headlines.
 
 | Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts |
 |---|---|---|---|---|---|---|---|---|
@@ -37,29 +37,29 @@ Last run: 2026-12-31 09:41 UTC, 408 headlines.
 | Anthropocene Magazine | tech | ok | 10 | 2026-12-24 | https://www.anthropocenemagazine.org/feed/ |  | 10 | 10 |
 | Reasons to be Cheerful | hopeful | ok | 10 | 2026-12-31 | https://reasonstobecheerful.world/feed/ |  | 10 | 10 |
 | Fix the News | hopeful | ok | 7 | 2026-12-30 | https://fixthenews.com/feed |  | 7 | 7 |
-| The Optimist Daily | hopeful | ok | 10 | 2026-12-30 | https://www.optimistdaily.com/feed/ |  | 10 | 10 |
+| The Optimist Daily | hopeful | ok | 10 | 2026-12-31 | https://www.optimistdaily.com/feed/ |  | 10 | 10 |
 | Good News Network | hopeful | ok | 10 | 2026-12-31 | https://www.goodnewsnetwork.org/feed/ |  | 10 | 10 |
 | Solarpunk Magazine | hopeful | ok | 2 | 2026-11-07 | https://solarpunkmagazine.com/feed |  | 2 | 2 |
 | SOLARPUNKS | hopeful | ok | 2 | 2026-10-19 | https://solarpunks.net/rss |  | 1 | 2 |
 | Rest of World | tech | ok | 10 | 2026-12-30 | https://restofworld.org/feed/latest/ |  | 10 | 10 |
 | The Conversation | world | ok | 10 | 2026-12-30 | https://theconversation.com/global/articles.atom |  | 10 | 10 |
 | Al Jazeera | world | ok | 10 | 2026-12-31 | https://www.aljazeera.com/xml/rss/all.xml |  | 10 | 10 |
-| The Diplomat | world | ok | 10 | 2026-12-30 | https://thediplomat.com/feed/ |  | 10 | 10 |
+| The Diplomat | world | ok | 10 | 2026-12-31 | https://thediplomat.com/feed/ |  | 10 | 10 |
 | Crisis Group | world | ok | 10 | 2026-12-26 | https://www.crisisgroup.org/rss.xml |  | 9 | 10 |
-| Global Voices | world | ok | 6 | 2026-12-31 | https://globalvoices.org/feed/ |  | 6 | 6 |
+| Global Voices | world | old headlines | 6 | 2026-12-31 |  | https://globalvoices.org/feed/: ConnectTimeout | 6 | 6 |
 | BBC World | world | ok | 10 | 2026-12-31 | https://feeds.bbci.co.uk/news/world/rss.xml |  | 10 | 10 |
 | The Guardian | world | ok | 10 | 2026-12-31 | https://www.theguardian.com/world/rss |  | 10 | 10 |
 | DW | world | ok | 8 | 2026-12-30 | https://rss.dw.com/rdf/rss-en-world |  | 7 | 8 |
 | France 24 | world | ok | 10 | 2026-12-31 | https://www.france24.com/en/rss |  | 10 | 10 |
-| Foreign Policy | world | ok | 10 | 2026-12-30 | https://foreignpolicy.com/feed/ |  | 10 | 10 |
+| Foreign Policy | world | ok | 10 | 2026-12-31 | https://foreignpolicy.com/feed/ |  | 10 | 10 |
 | Foreign Affairs | world | ok | 10 | 2026-12-31 | https://www.foreignaffairs.com/rss.xml |  | 10 | 10 |
 | Geopolitical Monitor | world | ok | 10 | 2026-12-30 | https://www.geopoliticalmonitor.com/feed/ |  | 10 | 10 |
-| Responsible Statecraft | world | ok | 10 | 2026-12-30 | https://responsiblestatecraft.org/feeds/feed.rss |  | 10 | 10 |
+| Responsible Statecraft | world | ok | 10 | 2026-12-31 | https://responsiblestatecraft.org/feeds/feed.rss |  | 10 | 10 |
 | Atlantic Council | world | ok | 10 | 2026-12-30 | https://www.atlanticcouncil.org/feed/ |  | 10 | 10 |
 | Lowy Interpreter | world | ok | 10 | 2026-12-18 | https://www.lowyinstitute.org/the-interpreter/rss.xml |  | 10 | 10 |
 | African Arguments | world | ok | 10 | 2026-12-30 | https://africanarguments.org/feed/ |  | 9 | 10 |
-| UN News | world | ok | 10 | 2026-12-30 | https://news.un.org/feed/subscribe/en/news/all/rss.xml |  | 10 | 9 |
+| UN News | world | ok | 10 | 2026-12-31 | https://news.un.org/feed/subscribe/en/news/all/rss.xml |  | 10 | 10 |
 | Our World in Data | world | ok | 10 | 2026-12-19 | https://ourworldindata.org/atom-data-insights.xml |  | 10 | 10 |
-| FlowingData | world | ok | 10 | 2026-12-30 | https://flowingdata.com/feed |  | 10 | 10 |
+| FlowingData | world | ok | 10 | 2026-12-31 | https://flowingdata.com/feed |  | 10 | 10 |
 | The Pudding | world | ok | 2 | 2026-12-07 | https://pudding.cool/feed/index.xml |  | 2 | 2 |
-| Visual Capitalist | world | ok | 2 | 2026-12-30 | https://www.visualcapitalist.com/feed/ |  | 2 | 2 |
+| Visual Capitalist | world | ok | 3 | 2026-12-31 | https://www.visualcapitalist.com/feed/ |  | 3 | 3 |
