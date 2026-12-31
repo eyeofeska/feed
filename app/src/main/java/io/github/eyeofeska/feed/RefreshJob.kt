@@ -59,12 +59,13 @@ class RefreshJob : JobService() {
             runCatching { Net.sync(ctx, Net.PICKS, "picks.json") }.onFailure { Log.w("Feed", "picks.json", it) }   // without it, votes and dates decide
             val feed = Store.feed(ctx)
             val picks = runCatching { Logic.picks(Net.file(ctx, "picks.json").readText(), feed, now) }.getOrNull()
+            val before = Store.look(ctx) { it.plan }
             Store.edit(ctx) { s ->
                 s.offline = !online
                 if (online) s.updated = now
                 if (feed.isNotEmpty()) plan(s, feed, picks, now)
             }
-            Render.all(ctx)
+            Render.all(ctx, top = Store.look(ctx) { it.plan != before })   // a new day starts at its top
 
             val shown = Store.look(ctx) { s -> (s.day + Render.TABS.drop(1).flatMap { Logic.tab(it.id, s.day, feed, s.votes, s.undo, now) }).filter { it.pic }.distinctBy { it.key } }
             val pool = Executors.newFixedThreadPool(6)

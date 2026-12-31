@@ -29,28 +29,28 @@ class FeedWidget : AppWidgetProvider() {
     override fun onDisabled(ctx: Context) = RefreshJob.stop(ctx)
 }
 
-class Tab(val id: String, val view: Int, val title: Int, val icon: Int)
+class Tab(val id: String, val view: Int, val list: Int, val title: Int, val icon: Int)
 
 object Render {
     val TABS = listOf(
-        Tab("", R.id.tab_you, R.string.today, R.drawable.sun),
-        Tab("architecture", R.id.tab_architecture, R.string.architecture, R.drawable.ruler),
-        Tab("land", R.id.tab_land, R.string.land, R.drawable.leaf),
-        Tab("tech", R.id.tab_tech, R.string.tech, R.drawable.bolt),
-        Tab("hopeful", R.id.tab_hopeful, R.string.hopeful, R.drawable.sun),
-        Tab("world", R.id.tab_world, R.string.world, R.drawable.globe),
+        Tab("", R.id.tab_you, R.id.list_you, R.string.today, R.drawable.sun),
+        Tab("architecture", R.id.tab_architecture, R.id.list_architecture, R.string.architecture, R.drawable.ruler),
+        Tab("land", R.id.tab_land, R.id.list_land, R.string.land, R.drawable.leaf),
+        Tab("tech", R.id.tab_tech, R.id.list_tech, R.string.tech, R.drawable.bolt),
+        Tab("hopeful", R.id.tab_hopeful, R.id.list_hopeful, R.string.hopeful, R.drawable.sun),
+        Tab("world", R.id.tab_world, R.id.list_world, R.string.world, R.drawable.globe),
     )
     private val thumbs = LruCache<String, Bitmap>(60)
     private var chart: Pair<String, Bitmap>? = null
 
     @Synchronized
-    fun all(ctx: Context) {
+    fun all(ctx: Context, top: Boolean = false) {
         val manager = AppWidgetManager.getInstance(ctx)
         val ids = manager.getAppWidgetIds(ComponentName(ctx, FeedWidget::class.java))
-        if (ids.isNotEmpty()) manager.updateAppWidget(ids, Store.look(ctx) { views(ctx, it) })
+        if (ids.isNotEmpty()) manager.updateAppWidget(ids, Store.look(ctx) { views(ctx, it, top) })
     }
 
-    private fun views(ctx: Context, s: State): RemoteViews {
+    private fun views(ctx: Context, s: State, top: Boolean): RemoteViews {
         val v = RemoteViews(ctx.packageName, R.layout.widget)
         val tab = TABS.find { it.id == s.tab } ?: TABS[0]
         v.setInt(R.id.ground, "setImageAlpha", s.ground * 255 / 100)
@@ -73,10 +73,11 @@ object Render {
         val now = System.currentTimeMillis() / 1000
         val list = if (tab.id == "") Logic.forYou(s.day, s.votes, s.undo) else Logic.tab(tab.id, s.day, Store.feed(ctx), s.votes, s.undo, now)
         v.setTextViewText(R.id.empty, ctx.getString(when { s.loading -> R.string.finding; s.day.isEmpty() -> R.string.none; else -> R.string.all_read }))
-        v.setEmptyView(R.id.list, R.id.empty)
+        v.setViewVisibility(R.id.empty, if (list.isEmpty()) View.VISIBLE else View.GONE)
+        for (t in TABS) v.setViewVisibility(t.list, if (t === tab) View.VISIBLE else View.GONE)   // a list for each, so that each keeps its place
         val template = Intent(ctx, if (s.viaActivity) TapActivity::class.java else TapReceiver::class.java).addFlags(Intent.FLAG_RECEIVER_FOREGROUND.takeIf { !s.viaActivity } ?: Intent.FLAG_ACTIVITY_NEW_TASK)
         val flags = PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT   // mutable, so that each row can say which story it is
-        v.setPendingIntentTemplate(R.id.list, if (s.viaActivity) PendingIntent.getActivity(ctx, 0, template, flags) else PendingIntent.getBroadcast(ctx, 0, template, flags))
+        v.setPendingIntentTemplate(tab.list, if (s.viaActivity) PendingIntent.getActivity(ctx, 0, template, flags) else PendingIntent.getBroadcast(ctx, 0, template, flags))
 
         // The system refuses a widget whose pictures take more than 1.5 screens
         val screen = ctx.resources.displayMetrics
@@ -92,7 +93,8 @@ object Render {
             if (row.layoutId != R.layout.row_hidden) head(ctx, row, x) { room -= it; room > 0 }
             rows.addItem(x.url.hashCode().toLong(), row)
         }
-        v.setRemoteAdapter(R.id.list, rows.build())
+        v.setRemoteAdapter(tab.list, rows.build())
+        if (top) v.setScrollPosition(tab.list, 0)
         return v
     }
 

@@ -12,6 +12,9 @@ import android.widget.SeekBar
 import android.widget.TextView
 
 class SettingsActivity : Activity() {
+    private val widgets get() = AppWidgetManager.getInstance(this)
+    private val mine get() = ComponentName(this, FeedWidget::class.java)
+
     override fun onCreate(saved: Bundle?) {
         super.onCreate(saved)
         // When the launcher opens this for a widget, it wants to hear that all is well
@@ -19,12 +22,7 @@ class SettingsActivity : Activity() {
         if (id != AppWidgetManager.INVALID_APPWIDGET_ID) setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id))
         setContentView(R.layout.settings)
 
-        val widgets = AppWidgetManager.getInstance(this)
-        val mine = ComponentName(this, FeedWidget::class.java)
-        findViewById<Button>(R.id.add).apply {
-            visibility = if (widgets.getAppWidgetIds(mine).isEmpty() && widgets.isRequestPinAppWidgetSupported) View.VISIBLE else View.GONE
-            setOnClickListener { widgets.requestPinAppWidget(mine, null, null) }
-        }
+        findViewById<Button>(R.id.add).setOnClickListener { widgets.requestPinAppWidget(mine, null, null) }
         val percent = findViewById<TextView>(R.id.percent)
         findViewById<SeekBar>(R.id.ground).apply {
             progress = Store.look(context) { it.ground }
@@ -47,6 +45,7 @@ class SettingsActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        findViewById<View>(R.id.add).visibility = if (widgets.getAppWidgetIds(mine).isEmpty() && widgets.isRequestPinAppWidgetSupported) View.VISIBLE else View.GONE
         findViewById<TextView>(R.id.status).text = Store.look(this) { s ->
             fun time(at: Long) = DateUtils.formatDateTime(this, at * 1000, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH)
             listOf(
