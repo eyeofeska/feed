@@ -1,43 +1,242 @@
 {
-  "topics": {
-    "architecture": "Architecture and making",
-    "land": "Land and nature",
-    "tech": "Hopeful tech",
-    "hopeful": "Hopeful news",
-    "world": "World"
+ "topics": {
+  "architecture": "Architecture and making",
+  "land": "Land and nature",
+  "tech": "Hopeful tech",
+  "hopeful": "Hopeful news",
+  "world": "World"
+ },
+ "sources": [
+  {
+   "id": "naturalbuilding",
+   "name": "Natural Building Blog",
+   "topic": "architecture",
+   "feeds": [
+    "https://naturalbuildingblog.com/feed/"
+   ]
   },
-  "sources": [
-    { "id": "archdaily", "name": "ArchDaily", "topic": "architecture", "feeds": ["https://feeds.feedburner.com/Archdaily", "https://www.archdaily.com/feed"] },
-    { "id": "dezeen", "name": "Dezeen", "topic": "architecture", "feeds": ["https://www.dezeen.com/architecture/feed/", "https://www.dezeen.com/feed/"] },
-    { "id": "designboom", "name": "Designboom", "topic": "architecture", "feeds": ["https://www.designboom.com/architecture/feed/", "https://www.designboom.com/feed/"] },
-    { "id": "places", "name": "Places Journal", "topic": "architecture", "feeds": ["https://placesjournal.org/feed/"] },
-    { "id": "archreview", "name": "Architectural Review", "topic": "architecture", "feeds": ["https://www.architectural-review.com/feed", "https://www.architectural-review.com/rss"] },
-
-    { "id": "permaculture", "name": "Permaculture Magazine", "topic": "land", "feeds": ["https://www.permaculture.co.uk/feed/", "https://www.permaculturemagazine.org/feed/"] },
-    { "id": "forestsnews", "name": "Forests News", "topic": "land", "feeds": ["https://forestsnews.cifor.org/feed", "https://forestsnews.cifor.org/feed/?lang=en"] },
-    { "id": "civileats", "name": "Civil Eats", "topic": "land", "feeds": ["https://civileats.com/feed/"] },
-    { "id": "resilience", "name": "Resilience", "topic": "land", "feeds": ["https://www.resilience.org/feed/"] },
-    { "id": "mongabay", "name": "Mongabay", "topic": "land", "feeds": ["https://news.mongabay.com/feed/"] },
-    { "id": "e360", "name": "Yale E360", "topic": "land", "feeds": ["https://e360.yale.edu/feed.xml"] },
-    { "id": "biographic", "name": "bioGraphic", "topic": "land", "feeds": ["https://www.biographic.com/feed/"] },
-    { "id": "orion", "name": "Orion", "topic": "land", "feeds": ["https://orionmagazine.org/feed/"] },
-    { "id": "atmos", "name": "Atmos", "topic": "land", "feeds": ["https://atmos.earth/feed/"] },
-
-    { "id": "lowtech", "name": "Low-tech Magazine", "topic": "tech", "feeds": ["https://solar.lowtechmagazine.com/posts/index.xml"] },
-    { "id": "spectrum", "name": "IEEE Spectrum", "topic": "tech", "feeds": ["https://spectrum.ieee.org/feeds/feed.rss"] },
-    { "id": "hackaday", "name": "Hackaday", "topic": "tech", "feeds": ["https://hackaday.com/blog/feed/", "https://hackaday.com/feed/"] },
-    { "id": "canary", "name": "Canary Media", "topic": "tech", "feeds": ["https://www.canarymedia.com/rss.rss", "https://www.canarymedia.com/rss", "https://www.canarymedia.com/feed"] },
-    { "id": "newatlas", "name": "New Atlas", "topic": "tech", "feeds": ["https://newatlas.com/index.rss"] },
-
-    { "id": "positive", "name": "Positive News", "topic": "hopeful", "feeds": ["https://www.positive.news/feed/"] },
-    { "id": "cheerful", "name": "Reasons to be Cheerful", "topic": "hopeful", "feeds": ["https://reasonstobecheerful.world/feed/"] },
-    { "id": "fixthenews", "name": "Fix the News", "topic": "hopeful", "feeds": ["https://fixthenews.com/feed", "https://fixthenews.com/rss/"] },
-
-    { "id": "restofworld", "name": "Rest of World", "topic": "world", "feeds": ["https://restofworld.org/feed/latest/", "https://restofworld.org/feed/"] },
-    { "id": "conversation", "name": "The Conversation", "topic": "world", "feeds": ["https://theconversation.com/global/articles.atom", "https://theconversation.com/articles.atom"] },
-    { "id": "aljazeera", "name": "Al Jazeera", "topic": "world", "feeds": ["https://www.aljazeera.com/xml/rss/all.xml"] },
-    { "id": "diplomat", "name": "The Diplomat", "topic": "world", "feeds": ["https://thediplomat.com/feed/"] },
-    { "id": "crisisgroup", "name": "Crisis Group", "topic": "world", "feeds": ["https://www.crisisgroup.org/rss", "https://www.crisisgroup.org/rss.xml", "https://www.crisisgroup.org/rss-0"] },
-    { "id": "globalvoices", "name": "Global Voices", "topic": "world", "feeds": ["https://globalvoices.org/feed/"] }
-  ]
+  {
+   "id": "colossal",
+   "name": "Colossal",
+   "topic": "architecture",
+   "feeds": [
+    "https://www.thisiscolossal.com/feed/"
+   ]
+  },
+  {
+   "id": "permalife",
+   "name": "Our Permaculture Life",
+   "topic": "land",
+   "feeds": [
+    "https://ourpermaculturelife.com/feed/"
+   ]
+  },
+  {
+   "id": "verge",
+   "name": "Verge Permaculture",
+   "topic": "land",
+   "feeds": [
+    "https://vergepermaculture.ca/feed",
+    "https://vergepermaculture.ca/feed/"
+   ]
+  },
+  {
+   "id": "milkwood",
+   "name": "Milkwood",
+   "topic": "land",
+   "feeds": [
+    "https://www.milkwood.net/feed/"
+   ]
+  },
+  {
+   "id": "holmgren",
+   "name": "Holmgren Design",
+   "topic": "land",
+   "feeds": [
+    "https://holmgren.com.au/feed/"
+   ]
+  },
+  {
+   "id": "gotsch",
+   "name": "Agenda Gotsch",
+   "topic": "land",
+   "feeds": [
+    "https://agendagotsch.com/en/feed/",
+    "https://agendagotsch.com/feed/"
+   ]
+  },
+  {
+   "id": "mongabayaf",
+   "name": "Mongabay agroforestry",
+   "topic": "land",
+   "feeds": [
+    "https://news.mongabay.com/feed/?post_type=post&topic=agroforestry",
+    "https://news.mongabay.com/list/agroforestry/feed/"
+   ]
+  },
+  {
+   "id": "agroecologynow",
+   "name": "AgroecologyNow",
+   "topic": "land",
+   "feeds": [
+    "https://www.agroecologynow.net/feed",
+    "https://agroecologynow.net/feed/"
+   ]
+  },
+  {
+   "id": "savanna",
+   "name": "Savanna Institute",
+   "topic": "land",
+   "feeds": [
+    "https://www.savannainstitute.org/feed/"
+   ]
+  },
+  {
+   "id": "sft",
+   "name": "Sustainable Food Trust",
+   "topic": "land",
+   "feeds": [
+    "https://sustainablefoodtrust.org/feed/"
+   ]
+  },
+  {
+   "id": "regenint",
+   "name": "Regeneration International",
+   "topic": "land",
+   "feeds": [
+    "https://regenerationinternational.org/feed/"
+   ]
+  },
+  {
+   "id": "woodlandorchard",
+   "name": "The Woodland Orchard",
+   "topic": "land",
+   "feeds": [
+    "https://thewoodlandorchard.substack.com/feed"
+   ]
+  },
+  {
+   "id": "weekregen",
+   "name": "This Week in Regenerative Agriculture",
+   "topic": "land",
+   "feeds": [
+    "https://thisweekinag.substack.com/feed"
+   ]
+  },
+  {
+   "id": "foodtank",
+   "name": "Food Tank",
+   "topic": "land",
+   "feeds": [
+    "https://foodtank.com/feed/"
+   ]
+  },
+  {
+   "id": "atmos",
+   "name": "Atmos",
+   "topic": "land",
+   "feeds": [
+    "https://atmos.earth/rss/",
+    "https://atmos.earth/feed",
+    "https://atmos.earth/rss.xml"
+   ]
+  },
+  {
+   "id": "goodgood",
+   "name": "Good Good Good",
+   "topic": "hopeful",
+   "feeds": [
+    "https://www.goodgoodgood.co/articles/rss.xml"
+   ]
+  },
+  {
+   "id": "gnn",
+   "name": "Good News Network",
+   "topic": "hopeful",
+   "feeds": [
+    "https://www.goodnewsnetwork.org/feed/"
+   ]
+  },
+  {
+   "id": "optimist",
+   "name": "The Optimist Daily",
+   "topic": "hopeful",
+   "feeds": [
+    "https://www.optimistdaily.com/feed/"
+   ]
+  },
+  {
+   "id": "yes",
+   "name": "YES! Magazine",
+   "topic": "hopeful",
+   "feeds": [
+    "https://www.yesmagazine.org/feed"
+   ]
+  },
+  {
+   "id": "shareable",
+   "name": "Shareable",
+   "topic": "hopeful",
+   "feeds": [
+    "https://www.shareable.net/feed/"
+   ]
+  },
+  {
+   "id": "waging",
+   "name": "Waging Nonviolence",
+   "topic": "hopeful",
+   "feeds": [
+    "https://wagingnonviolence.org/feed/"
+   ]
+  },
+  {
+   "id": "nextcity",
+   "name": "Next City",
+   "topic": "hopeful",
+   "feeds": [
+    "https://nextcity.org/rss",
+    "https://nextcity.org/feeds/daily"
+   ]
+  },
+  {
+   "id": "anthropocene",
+   "name": "Anthropocene Magazine",
+   "topic": "tech",
+   "feeds": [
+    "https://www.anthropocenemagazine.org/feed/"
+   ]
+  },
+  {
+   "id": "grist",
+   "name": "Grist",
+   "topic": "land",
+   "feeds": [
+    "https://grist.org/feed/"
+   ]
+  },
+  {
+   "id": "noema",
+   "name": "Noema",
+   "topic": "world",
+   "feeds": [
+    "https://www.noemamag.com/feed/"
+   ]
+  },
+  {
+   "id": "aeon",
+   "name": "Aeon",
+   "topic": "world",
+   "feeds": [
+    "https://aeon.co/feed.rss"
+   ]
+  },
+  {
+   "id": "nautilus",
+   "name": "Nautilus",
+   "topic": "land",
+   "feeds": [
+    "https://nautil.us/feed/"
+   ]
+  }
+ ]
 }
