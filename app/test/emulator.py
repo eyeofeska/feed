@@ -41,7 +41,7 @@ def has(node, *, text=None, id=None, says=None):
             and (says is None or re.search(says, node.get("content-desc", ""), re.I)))
 
 
-def find(wait=15, nth=0, **what):
+def find(wait=15, nth=0, **what):   # nth -1 is the last
     end = time.time() + wait
     while True:
         hits = [n for n in nodes() if has(n, **what)]
@@ -97,10 +97,16 @@ adb("install", "-r", APK)
 shell(f"am start -W -n {APP}/.SettingsActivity")
 time.sleep(3)
 shot("settings-new")
-tap(id="add", pause=4)
+for _ in range(6):   # a launcher that has just started takes no widgets yet
+    tap(id="add", pause=5)
+    if any(n.get("resource-id") != f"{APP}:id/add" and has(n, text="add (automatically|to home screen)") for n in nodes()):
+        break
 shot("pin")
-tap(text="add (automatically|to home screen)", pause=4)
+tap(text="add (automatically|to home screen)", pause=4, nth=-1)
 home()
+if find(id="tab_you", wait=20) is None:
+    shot("no-widget")
+    sys.exit("FAILED: no widget")
 check("the widget is on the Home screen", find(id="tab_you", wait=20) is not None)
 for _ in range(20):
     if len(names()) > 1:
@@ -161,10 +167,17 @@ tap(says="infographic", pause=4)
 check("the chart opens on the full screen", "ZoomActivity" in front())
 shot("zoom")
 whole = (OUT / f"{shots:02}-zoom.png").read_bytes()
-shell("input tap 400 1000 & input tap 400 1000; wait")
-time.sleep(1)
-shot("zoomed")
-check("a double tap zooms", (OUT / f"{shots:02}-zoomed.png").read_bytes() != whole)
+def fingers(line):
+    shell(f"printf 'type= raw events\\ncount= 1\\nspeed= 1.0\\nstart data >>\\n{line}\\n' > /sdcard/m.txt; monkey -f /sdcard/m.txt 1")
+    time.sleep(1)
+
+
+fingers("PinchZoom(500,1100,200,700,580,1200,880,1600,20)")
+shot("pinched")
+check("a pinch zooms", (OUT / f"{shots:02}-pinched.png").read_bytes() != whole)
+fingers("Tap(500,1100,30)\\nUserWait(60)\\nTap(500,1100,30)")
+shot("back")
+check("a double tap shows all of it again", (OUT / f"{shots:02}-back.png").read_bytes() == whole)
 home()
 
 tap(id="tab_you")

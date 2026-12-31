@@ -29,6 +29,7 @@
     <string name="no_browser">No browser found</string>
     <string name="no_chart">The infographic could not be loaded</string>
     <string name="add">Add to Home screen</string>
+    <string name="add_by_hand">Hold an empty spot on the Home screen, tap Widgets, then choose Feed</string>
     <string name="ground">Background strength: %1$d%%</string>
     <string name="ground_help">0 is fully transparent. Raise it if your wallpaper makes the text hard to read.</string>
     <string name="share">Share my votes</string>

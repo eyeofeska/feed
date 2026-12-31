@@ -49,7 +49,7 @@ object Taps {
 
     fun leave(from: Activity, what: String, which: String) {
         try {
-            if (what == "zoom") from.startActivity(Intent(from, ZoomActivity::class.java).putExtra(WHICH, which))
+            if (what == "zoom") from.startActivity(Intent(from, ZoomActivity::class.java).putExtra(WHICH, which).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
             else if (which.startsWith("https://")) from.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(which)).addCategory(Intent.CATEGORY_BROWSABLE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (_: ActivityNotFoundException) {
             Toast.makeText(from, R.string.no_browser, Toast.LENGTH_LONG).show()
