@@ -71,6 +71,8 @@ def check(name, good):
     print("ok  " if good else "FAIL", name, flush=True)
     if not good:
         failed.append(name)
+        shot("FAIL")
+        seen(name)
 
 
 def front():
@@ -80,6 +82,11 @@ def front():
 def home():
     shell("input keyevent HOME")
     time.sleep(2)
+
+
+def seen(what):
+    """What stands on the screen, for the log."""
+    print(what, [(n.get("resource-id", "").split("/")[-1], n.get("text") or n.get("content-desc")) for n in nodes() if n.get("text") or n.get("content-desc")][:40], flush=True)
 
 
 def names():
@@ -113,7 +120,7 @@ tap(id="tab_you")
 tap(id="head", nth=1)
 shot("unfolded")
 check("a tap unfolds a summary", bool(find(id="summary", wait=5)))
-opened = first[1]
+opened = first[1] if len(first) > 1 else ''
 tap(id="up")
 check("voted up", bool(find(says="voted up", wait=5)))
 shot("voted-up")

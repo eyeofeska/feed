@@ -43,3 +43,18 @@ jobs:
         with:
           name: shots-${{ matrix.android }}
           path: shots
+      - if: always()
+        name: Print the screenshots, small, for a reader who has only the log
+        run: |
+          pip install -q pillow
+          python3 - <<'PY'
+          import base64, io
+          from pathlib import Path
+          from PIL import Image
+          for f in sorted(Path("shots").glob("*.png")):
+              try:
+                  p = Image.open(f).convert("RGB"); p.thumbnail((540, 1200)); b = io.BytesIO(); p.save(b, "WEBP", quality=60)
+                  print("SHOT", f.stem, base64.b64encode(b.getvalue()).decode())
+              except Exception as e:
+                  print("no picture", f, e)
+          PY
