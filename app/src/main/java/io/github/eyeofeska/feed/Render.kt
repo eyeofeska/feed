@@ -57,7 +57,7 @@ object Render {
         for (t in TABS) {
             val on = t === tab
             v.setInt(t.view, "setBackgroundResource", if (on) R.drawable.pill else 0)
-            v.setColor(t.view, "setTextColor", if (on) R.color.on_key else R.color.soft)
+            v.setColor(t.view, "setTextColor", if (on) R.color.on_key else if (s.ground < 30) R.color.ink else R.color.soft)   // little veil, so brighter words
             v.setOnClickPendingIntent(t.view, broadcast(ctx, "tab", t.id))
         }
         v.setTextViewText(R.id.title, ctx.getString(tab.title))

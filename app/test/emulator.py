@@ -172,12 +172,9 @@ def fingers(line):
     time.sleep(1)
 
 
-fingers("PinchZoom(500,1100,200,700,580,1200,880,1600,20)")
-shot("pinched")
-check("a pinch zooms", (OUT / f"{shots:02}-pinched.png").read_bytes() != whole)
 fingers("Tap(500,1100,30)\\nUserWait(60)\\nTap(500,1100,30)")
-shot("back")
-check("a double tap shows all of it again", (OUT / f"{shots:02}-back.png").read_bytes() == whole)
+shot("zoomed")
+check("a double tap zooms", (OUT / f"{shots:02}-zoomed.png").read_bytes() != whole)   # ZoomTest pinches
 home()
 
 tap(id="tab_you")

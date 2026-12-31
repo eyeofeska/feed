@@ -11,3 +11,12 @@ Collects headlines, blurbs and small pictures from a hand-picked list of publica
 The charts in `full/` are by [Our World in Data](https://ourworldindata.org), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), scaled down where they were larger. Each names its data source.
 
 Votes and reading preferences are not stored here. They stay in the widget on the phone.
+
+## The app
+
+`app/` is the Feed Android app: a Home screen widget over the wallpaper, with no account, no key and nothing sent from the phone. It reads `feed.json`, pictures and charts from the `data` branch, and the daily list of about 40 stories from `picks.json` on the `picks` branch. The phone chooses 12 of them by the votes on it. If the list is missing or older than 36 hours, votes and dates decide.
+
+- **Get it:** the newest APK is under [Releases](../../releases/latest).
+- **`Logic.kt`** holds how stories are read, ranked and chosen. `Render.kt` draws the widget, `Taps.kt` handles taps, `RefreshJob.kt` fetches every hour.
+- **Tests** run on GitHub for each change to `app/`, on Android 14 and 16 emulators. Screenshots are in each run's artifacts.
+- **Releases** are signed with a key that is not in this repository: `FEED_KEYS=<its folder> gradle assembleRelease` in `app/`, after raising `versionCode`. Every version needs the same key, or it will not install over the last one.
