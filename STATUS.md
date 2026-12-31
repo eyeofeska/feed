@@ -1,10 +1,10 @@
 # Status
 
-Last run: 2026-12-31 05:57 UTC, 346 headlines.
+Last run: 2026-12-31 06:59 UTC, 346 headlines.
 
 | Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts |
 |---|---|---|---|---|---|---|---|---|
-| ArchDaily | architecture | ok | 10 | 2026-12-30 | https://feeds.feedburner.com/Archdaily |  | 10 | 10 |
+| ArchDaily | architecture | ok | 10 | 2026-12-31 | https://feeds.feedburner.com/Archdaily |  | 10 | 10 |
 | Dezeen | architecture | ok | 10 | 2026-12-30 | https://www.dezeen.com/architecture/feed/ |  | 10 | 10 |
 | Designboom | architecture | ok | 10 | 2026-12-30 | https://www.designboom.com/architecture/feed/ |  | 10 | 10 |
 | Architectural Review | architecture | ok | 10 | 2026-12-18 | https://www.architectural-review.com/feed |  | 10 | 10 |
@@ -36,7 +36,7 @@ Last run: 2026-12-31 05:57 UTC, 346 headlines.
 | Al Jazeera | world | ok | 10 | 2026-12-31 | https://www.aljazeera.com/xml/rss/all.xml |  | 10 | 10 |
 | The Diplomat | world | ok | 10 | 2026-12-30 | https://thediplomat.com/feed/ |  | 10 | 10 |
 | Crisis Group | world | ok | 10 | 2026-12-26 | https://www.crisisgroup.org/rss.xml |  | 9 | 10 |
-| Global Voices | world | ok | 10 | 2026-12-30 | https://globalvoices.org/feed/ |  | 10 | 10 |
+| Global Voices | world | ok | 10 | 2026-12-31 | https://globalvoices.org/feed/ |  | 10 | 10 |
 | BBC World | world | ok | 9 | 2026-12-31 | https://feeds.bbci.co.uk/news/world/rss.xml |  | 9 | 9 |
 | The Guardian | world | ok | 10 | 2026-12-31 | https://www.theguardian.com/world/rss |  | 10 | 10 |
 | DW | world | ok | 9 | 2026-12-30 | https://rss.dw.com/rdf/rss-en-world |  | 8 | 9 |
