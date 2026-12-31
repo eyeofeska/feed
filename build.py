@@ -40,7 +40,7 @@ OPENING = 1500           # characters of an article kept for its summary
 KEEP_DAYS = 3            # pictures and texts stay this long after an article leaves the list
 RETRY_DAYS = 2           # an article with no picture or text is tried again for this long
 BUDGET = 420             # seconds for all articles together. The rest wait for the next run
-VERSION = 5              # raise it to have every article read anew
+VERSION = 6              # raise it to have every article read anew
 SHEET = (6, 4)           # columns and rows of a topic's sheet of pictures. feed.json tells the widget the rows; the columns stand in its code
 CELL = 168               # side of a picture on it, in pixels
 VISUALS = 5              # places on a sheet kept for infographics ("visual": true in sources.json), which news would push out
@@ -240,8 +240,9 @@ def enrich(item):
                     pic = thumbnail(urljoin(address, about.image), path)
         except Exception as error:  # blocked, gone or odd: the feed's own words stay
             print("page", type(error).__name__, address)
-    if len(blurb) < 40:
-        blurb = text
+    blurb = re.sub(r"\s*\bTags: .*$", "", blurb)
+    if len(blurb) < 40 or (blurb.endswith(("…", "...")) and text[:30] == blurb[:30]):  # an excerpt that breaks off is finished from the article
+        blurb = text or blurb
     if len(text) >= 200:
         (DATA / "text" / f"{key}.txt").write_text(shorten(text, OPENING))
     item.update(blurb=shorten(blurb, BLURB), pic=int(pic), text=int(len(text) >= 200))
