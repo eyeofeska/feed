@@ -43,6 +43,7 @@ BUDGET = 420             # seconds for all articles together. The rest wait for 
 VERSION = 5              # raise it to have every article read anew
 SHEET = (6, 4)           # columns and rows of a topic's sheet of pictures. feed.json tells the widget the rows; the columns stand in its code
 CELL = 168               # side of a picture on it, in pixels
+VISUALS = 5              # places on a sheet kept for infographics ("visual": true in sources.json), which news would push out
 SHEET_QUALITY = 55       # a phone loads 5 sheets at once, so each kilobyte counts
 # Podcasts, roundups, events and calls for money: never a pick of the day. They still show under their topic.
 FILLER_TITLE = re.compile(
@@ -129,6 +130,8 @@ def parse(body, source):
             continue
         if not url.startswith("https://") or len(url) > 380:
             continue
+        if source.get("skip") and re.search(source["skip"], " | ".join([title] + [tag.get("term") or "" for tag in entry.get("tags", [])]), re.I):
+            continue
         summary = entry.get("summary") or ""
         content = max([c.get("value") or "" for c in entry.get("content", [])] + [summary], key=len)
         items.append({"title": title, "url": url, "at": min(calendar.timegm(when), NOW),
@@ -142,6 +145,14 @@ def parse(body, source):
     if source.get("order") == "page":  # the feed of a front page: its own order says what matters
         items = [item for item in items if item["at"] > NOW - 2 * 86400][:PER_SOURCE]
     items.sort(key=lambda item: -item["at"])
+    if source.get("daily"):  # so many a day at most, for a publication that would swamp the rest
+        days, kept = Counter(), []
+        for item in items:
+            day = item["at"] // 86400
+            days[day] += 1
+            if days[day] <= source["daily"]:
+                kept.append(item)
+        items = kept
     fresh = NOW - MAX_AGE_DAYS * 86400
     return [item for n, item in enumerate(items) if n < 2 or item["at"] > fresh][:PER_SOURCE]
 
@@ -249,7 +260,7 @@ def enrich_source(items, known):
             item.update({name: old[name] for name in ("blurb", "pic", "text")})
 
 
-def draw_sheets(items, topic_of):
+def draw_sheets(items, topic_of, visual):
     """One sheet for each topic. Gives its articles "cell", and returns {topic: file name}."""
     sheets, columns = {}, SHEET[0]
     for topic in sorted(set(topic_of.values())):
@@ -258,8 +269,15 @@ def draw_sheets(items, topic_of):
             if topic_of[item["source"]] == topic and item["pic"]:
                 place[item["source"]] += 1
                 days = (NOW - item["at"]) / 86400
-                ranked.append((min(4, days * (0.8 if topic == "world" else 0.15)) + place[item["source"]] * 0.9 + (5 if item["filler"] else 0), item["key"], item))
-        chosen = sorted((item for _, _, item in sorted(ranked, key=lambda row: row[:2])[:SHEET[0] * SHEET[1]]), key=lambda item: item["key"])
+                ranked.append((min(4, days * (0.8 if topic == "world" and item["source"] not in visual else 0.15)) + place[item["source"]] * 0.9 + (5 if item["filler"] else 0), item["key"], item))
+        ranked = [item for _, _, item in sorted(ranked, key=lambda row: row[:2])]
+        turn, waiting = Counter(), []
+        for item in ranked:  # each source's best comes before any source's second
+            if item["source"] in visual:
+                waiting.append((turn[item["source"]], item))
+                turn[item["source"]] += 1
+        first = [item for _, item in sorted(waiting, key=lambda pair: pair[0])[:VISUALS]]
+        chosen = sorted((first + [item for item in ranked if item not in first])[:SHEET[0] * SHEET[1]], key=lambda item: item["key"])
         if not chosen:
             continue
         sheet = Image.new("RGB", (columns * CELL, SHEET[1] * CELL), "#33475A")
@@ -311,7 +329,7 @@ def main():
     unique = [{name: value for name, value in item.items() if not name.startswith("_")} for item in unique]
     for item in unique:
         item["filler"] = int(bool(FILLER_TITLE.search(item["title"])))
-    sheets = draw_sheets(unique, {source["id"]: source["topic"] for source in sources})
+    sheets = draw_sheets(unique, {source["id"]: source["topic"] for source in sources}, {source["id"] for source in sources if source.get("visual")})
     log = DATA / "seen.json"
     seen_at = json.loads(log.read_text()) if log.exists() else {}
     seen_at.update({name: NOW for name in [item["key"] for item in unique] + list(sheets.values())})
@@ -322,7 +340,7 @@ def main():
             if file.stem not in seen_at:
                 file.unlink()
 
-    lookup = {source["id"]: {"name": source["name"], "topic": source["topic"]} for source in sources}
+    lookup = {source["id"]: {"name": source["name"], "topic": source["topic"], **({"visual": 1} if source.get("visual") else {})} for source in sources}
     path.write_text(json.dumps({"version": VERSION, "at": NOW, "topics": config["topics"], "sources": lookup, "sheets": sheets, "rows": SHEET[1], "items": unique}, ensure_ascii=False, separators=(",", ":")))
     for n, source in enumerate(sources):
         mine = [item for item in unique if item["source"] == source["id"]]
