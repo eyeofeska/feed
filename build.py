@@ -3,6 +3,7 @@
 data/feed.json    headlines, links, dates, blurbs
 data/img/KEY.jpg  a small square of the article's lead picture
 data/text/KEY.txt the opening of the article, from which the widget's summary is written
+data/seen.json    when each article was last in the list, so that its files outlast the day
 
 sources.json is the only file to edit. A source that fails keeps its last headlines.
 data/ is also the cache: an article that is in it already is not fetched again.
@@ -35,12 +36,13 @@ SKIP = re.compile(r"\b(sponsored|giveaway|gift guide|newsletter|webinar)\b", re.
 PICTURE = 256            # side of a thumbnail, in pixels
 BLURB = 260              # characters
 OPENING = 1500           # characters of an article kept for its summary
+KEEP_DAYS = 3            # pictures and texts stay this long after an article leaves the list
 RETRY_DAYS = 2           # an article with no picture or text is tried again for this long
 BUDGET = 420             # seconds for all articles together. The rest wait for the next run
-VERSION = 2              # raise it to have every article read anew
+VERSION = 3              # raise it to have every article read anew
 NOW = int(time.time())
 START = time.monotonic()
-FILLER = re.compile(r"\s*(The post .{0,200}? (appeared first|first appeared) on .*|Continue reading.*|Read more\b.*|\[(…|\.\.\.|&hellip;)\].*)$", re.I | re.S)
+FILLER = re.compile(r"\s*(The (?:post|article) .{0,200}? (appeared first|first appeared) on .*|Continue reading.*|Read more\b.*|\[(…|\.\.\.|&hellip;)\].*)$", re.I | re.S)
 
 
 def clean(text):
@@ -74,10 +76,16 @@ def without(text, stock):
 
 
 def body_of(text, title):
-    """What follows the title, if the text repeats it at its start. Nothing, if that is a site's menu."""
+    """What follows the title, if the text repeats it at its start."""
     at = text.find(title, 0, len(title) + 60)
-    rest = text[at + len(title):].lstrip(" -–:.|") if at >= 0 else text
-    return "" if re.search(r"\d{1,2}/\d{1,2}/\d{4} - \d{1,2}:\d\d", rest[:120]) else rest
+    if at < 0:
+        return text
+    rest = text[at + len(title):].lstrip(" -–:.|")
+    if re.search(r"\d{1,2}/\d{1,2}/\d{4} - \d{1,2}:\d\d", rest[:120]):  # a whole page with its menu: the body follows the next title
+        rest = rest.partition(title)[2]
+        lead, _, tail = rest.partition(" Share BlueSky")
+        rest = f"{lead} {tail.partition('Related Tags')[2]}"
+    return rest.strip()
 
 
 def pictures(entry, content):
@@ -92,7 +100,7 @@ def pictures(entry, content):
     return [html.unescape(url) for url in out if url]
 
 
-def parse(body):
+def parse(body, source):
     items = []
     for entry in feedparser.parse(body).entries:
         when = entry.get("published_parsed") or entry.get("updated_parsed")
@@ -104,7 +112,7 @@ def parse(body):
         summary = entry.get("summary") or ""
         content = max([c.get("value") or "" for c in entry.get("content", [])] + [summary], key=len)
         items.append({"title": title, "url": url, "at": min(calendar.timegm(when), NOW),
-                      "_blurb": body_of(prose(summary), title), "_text": body_of(prose(content), title), "_pictures": pictures(entry, content + summary)})
+                      "_blurb": "" if source.get("blurb") == "page" else body_of(prose(summary), title), "_text": body_of(prose(content), title), "_pictures": pictures(entry, content + summary)})
     counts = Counter(part for item in items for part in set(sentences(item["_blurb"]) + sentences(item["_text"])))
     stock = {part for part, count in counts.items() if count >= 3 and part}
     for item in items:
@@ -123,7 +131,7 @@ def read(source):
             if reply.status_code != 200:
                 problems.append(f"{feed} answered {reply.status_code}")
                 continue
-            items = parse(reply.content)
+            items = parse(reply.content, source)
             if items:
                 return items, feed, problems
             problems.append(f"{feed} has no usable items")
@@ -253,10 +261,14 @@ def main():
     with ThreadPoolExecutor(10) as pool:
         list(pool.map(lambda items: enrich_source(items, known), groups.values()))
     unique = [{name: value for name, value in item.items() if not name.startswith("_")} for item in unique]
-    for folder, flag in (("img", "pic"), ("text", "text")):
-        keep = {item["key"] for item in unique if item[flag]}
+    log = DATA / "seen.json"
+    seen_at = json.loads(log.read_text()) if log.exists() else {}
+    seen_at.update({item["key"]: NOW for item in unique})
+    seen_at = {key: at for key, at in seen_at.items() if at > NOW - KEEP_DAYS * 86400}
+    log.write_text(json.dumps(seen_at, separators=(",", ":")))
+    for folder in ("img", "text"):
         for file in (DATA / folder).iterdir():
-            if file.stem not in keep:
+            if file.stem not in seen_at:
                 file.unlink()
 
     lookup = {source["id"]: {"name": source["name"], "topic": source["topic"]} for source in sources}

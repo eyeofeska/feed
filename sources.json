@@ -32,7 +32,7 @@
     {"id": "optimist", "name": "The Optimist Daily", "topic": "hopeful", "feeds": ["https://www.optimistdaily.com/feed/"]},
     {"id": "gnn", "name": "Good News Network", "topic": "hopeful", "feeds": ["https://www.goodnewsnetwork.org/feed/"]},
 
-    {"id": "restofworld", "name": "Rest of World", "topic": "world", "feeds": ["https://restofworld.org/feed/latest/", "https://restofworld.org/feed/"]},
+    {"id": "restofworld", "name": "Rest of World", "topic": "world", "blurb": "page", "feeds": ["https://restofworld.org/feed/latest/", "https://restofworld.org/feed/"]},
     {"id": "conversation", "name": "The Conversation", "topic": "world", "feeds": ["https://theconversation.com/global/articles.atom", "https://theconversation.com/articles.atom"]},
     {"id": "aljazeera", "name": "Al Jazeera", "topic": "world", "feeds": ["https://www.aljazeera.com/xml/rss/all.xml"]},
     {"id": "diplomat", "name": "The Diplomat", "topic": "world", "feeds": ["https://thediplomat.com/feed/"]},
