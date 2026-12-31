@@ -14,6 +14,7 @@ import io
 import json
 import re
 import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -36,6 +37,7 @@ BLURB = 260              # characters
 OPENING = 1500           # characters of an article kept for its summary
 RETRY_DAYS = 2           # an article with no picture or text is tried again for this long
 BUDGET = 420             # seconds for all articles together. The rest wait for the next run
+VERSION = 2              # raise it to have every article read anew
 NOW = int(time.time())
 START = time.monotonic()
 FILLER = re.compile(r"\s*(The post .{0,200}? (appeared first|first appeared) on .*|Continue reading.*|Read more\b.*|\[(…|\.\.\.|&hellip;)\].*)$", re.I | re.S)
@@ -62,6 +64,22 @@ def shorten(text, limit):
     return part[:limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:-–") + "…"
 
 
+def sentences(text):
+    return re.split(r"(?<=[.!?…])\s+", text)
+
+
+def without(text, stock):
+    """Leaves out the sentences that a publication puts into every article."""
+    return " ".join(part for part in sentences(text) if part not in stock)
+
+
+def body_of(text, title):
+    """What follows the title, if the text repeats it at its start. Nothing, if that is a site's menu."""
+    at = text.find(title, 0, len(title) + 60)
+    rest = text[at + len(title):].lstrip(" -–:.|") if at >= 0 else text
+    return "" if re.search(r"\d{1,2}/\d{1,2}/\d{4} - \d{1,2}:\d\d", rest[:120]) else rest
+
+
 def pictures(entry, content):
     """Addresses of an entry's pictures in the feed, the likeliest first."""
     found = [(m.get("url"), int(re.sub(r"\D", "", str(m.get("width") or "")) or 0)) for m in entry.get("media_content", [])
@@ -86,7 +104,11 @@ def parse(body):
         summary = entry.get("summary") or ""
         content = max([c.get("value") or "" for c in entry.get("content", [])] + [summary], key=len)
         items.append({"title": title, "url": url, "at": min(calendar.timegm(when), NOW),
-                      "_blurb": prose(summary), "_text": prose(content), "_pictures": pictures(entry, content + summary)})
+                      "_blurb": body_of(prose(summary), title), "_text": body_of(prose(content), title), "_pictures": pictures(entry, content + summary)})
+    counts = Counter(part for item in items for part in set(sentences(item["_blurb"]) + sentences(item["_text"])))
+    stock = {part for part, count in counts.items() if count >= 3 and part}
+    for item in items:
+        item.update(_blurb=without(item["_blurb"], stock), _text=without(item["_text"], stock), _stock=stock)
     items.sort(key=lambda item: -item["at"])
     fresh = NOW - MAX_AGE_DAYS * 86400
     return [item for n, item in enumerate(items) if n < 2 or item["at"] > fresh][:PER_SOURCE]
@@ -166,6 +188,7 @@ def enrich(item):
                 page = load(address, 5_000_000)
                 about = trafilatura.extract_metadata(page)
                 body = clean(trafilatura.extract(page, include_comments=False, include_tables=False) or "")
+                body = without(body_of(body, item["title"]), item["_stock"])
                 if len(body) > len(text):
                     text = body
                 if about and len(blurb) < 40:
@@ -200,7 +223,8 @@ def main():
     for name in ("img", "text"):
         (DATA / name).mkdir(parents=True, exist_ok=True)
     path = DATA / "feed.json"
-    old = json.loads(path.read_text())["items"] if path.exists() else []
+    last = json.loads(path.read_text()) if path.exists() else {"items": []}
+    old = last["items"]
     with ThreadPoolExecutor(8) as pool:
         results = list(pool.map(read, sources))
 
@@ -221,7 +245,7 @@ def main():
     if not unique:
         raise SystemExit("No source answered, so nothing was written")
 
-    known = {item["key"]: item for item in old if "key" in item}
+    known = {item["key"]: item for item in old if last.get("version") == VERSION}
     groups = {}
     for item in unique:
         item["key"] = hashlib.sha1(item["url"].encode()).hexdigest()[:12]
@@ -236,7 +260,7 @@ def main():
                 file.unlink()
 
     lookup = {source["id"]: {"name": source["name"], "topic": source["topic"]} for source in sources}
-    path.write_text(json.dumps({"at": NOW, "topics": config["topics"], "sources": lookup, "items": unique}, ensure_ascii=False, separators=(",", ":")))
+    path.write_text(json.dumps({"version": VERSION, "at": NOW, "topics": config["topics"], "sources": lookup, "items": unique}, ensure_ascii=False, separators=(",", ":")))
     for n, source in enumerate(sources):
         mine = [item for item in unique if item["source"] == source["id"]]
         rows[n] += f" {sum(item['pic'] for item in mine)} | {sum(item['text'] for item in mine)} |"
