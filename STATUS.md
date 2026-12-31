@@ -1,13 +1,13 @@
 # Status
 
-Last run: 2026-12-31 08:48 UTC, 373 headlines.
+Last run: 2026-12-31 08:50 UTC, 374 headlines.
 
 | Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts |
 |---|---|---|---|---|---|---|---|---|
 | ArchDaily | architecture | ok | 10 | 2026-12-31 | https://feeds.feedburner.com/Archdaily |  | 10 | 10 |
 | Dezeen | architecture | ok | 10 | 2026-12-30 | https://www.dezeen.com/architecture/feed/ |  | 10 | 10 |
 | Designboom | architecture | ok | 10 | 2026-12-30 | https://www.designboom.com/architecture/feed/ |  | 10 | 10 |
-| Architectural Review | architecture | old headlines | 10 | 2026-12-18 |  | https://www.architectural-review.com/feed answered 403; https://www.architectural-review.com/rss answered 403 | 10 | 10 |
+| Architectural Review | architecture | ok | 10 | 2026-12-18 | https://www.architectural-review.com/feed |  | 10 | 10 |
 | Natural Building Blog | architecture | ok | 10 | 2026-12-30 | https://naturalbuildingblog.com/feed/ |  | 10 | 10 |
 | Colossal | architecture | ok | 10 | 2026-12-30 | https://www.thisiscolossal.com/feed/ |  | 10 | 10 |
 | Permaculture Magazine | land | ok | 2 | 2026-12-23 | https://www.permaculture.co.uk/feed/ |  | 2 | 2 |
@@ -18,7 +18,7 @@ Last run: 2026-12-31 08:48 UTC, 373 headlines.
 | bioGraphic | land | ok | 9 | 2026-12-22 | https://www.biographic.com/feed/ |  | 9 | 9 |
 | Mongabay Agroforestry | land | ok | 7 | 2026-12-29 | https://news.mongabay.com/feed/?post_type=post&topic=agroforestry |  | 7 | 7 |
 | Regeneration International | land | ok | 10 | 2026-12-28 | https://regenerationinternational.org/feed/ |  | 10 | 10 |
-| Our Permaculture Life | land | ok | 2 | 2026-12-02 | https://ourpermaculturelife.com/feed/ |  | 2 | 2 |
+| Our Permaculture Life | land | old headlines | 2 | 2026-12-02 |  | https://ourpermaculturelife.com/feed/ answered 403 | 2 | 2 |
 | Agenda Gotsch | land | ok | 2 | 2026-11-02 | https://agendagotsch.com/en/feed/ |  | 2 | 2 |
 | Nautilus | land | ok | 10 | 2026-12-30 | https://nautil.us/feed/ |  | 10 | 10 |
 | Low-tech Magazine | tech | ok | 2 | 2026-09-24 | https://solar.lowtechmagazine.com/posts/index.xml |  | 2 | 2 |
@@ -39,7 +39,7 @@ Last run: 2026-12-31 08:48 UTC, 373 headlines.
 | The Diplomat | world | ok | 10 | 2026-12-30 | https://thediplomat.com/feed/ |  | 10 | 10 |
 | Crisis Group | world | ok | 10 | 2026-12-26 | https://www.crisisgroup.org/rss.xml |  | 9 | 10 |
 | Global Voices | world | ok | 10 | 2026-12-31 | https://globalvoices.org/feed/ |  | 10 | 10 |
-| BBC World | world | ok | 9 | 2026-12-31 | https://feeds.bbci.co.uk/news/world/rss.xml |  | 9 | 9 |
+| BBC World | world | ok | 10 | 2026-12-31 | https://feeds.bbci.co.uk/news/world/rss.xml |  | 10 | 10 |
 | The Guardian | world | ok | 10 | 2026-12-31 | https://www.theguardian.com/world/rss |  | 10 | 10 |
 | DW | world | ok | 8 | 2026-12-30 | https://rss.dw.com/rdf/rss-en-world |  | 7 | 8 |
 | France 24 | world | ok | 10 | 2026-12-31 | https://www.france24.com/en/rss |  | 10 | 10 |
