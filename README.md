@@ -1,6 +1,6 @@
 # feed
 
-Collects headlines and links from a hand-picked list of publications, for the Good Reads Home screen widget.
+Collects headlines and links from a hand-picked list of publications, for the Feed Home screen widget.
 
 `sources.json` → `build.py` (every 4 hours, on GitHub Actions) → `feed.json` → widget
 
