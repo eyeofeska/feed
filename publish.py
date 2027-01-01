@@ -71,8 +71,10 @@ for entry in draft["items"]:
         }
         if item.get("full"):
             pick["full"] = item["full"]
+        if item.get("from"):  # the year of a hand-picked older article
+            pick["from"] = item["from"]
     elif before:  # it has left feed.json since it was picked
-        pick = {k: before[k] for k in ("url", "title", "source", "topic", "published", "key", "visual", "full") if k in before}
+        pick = {k: before[k] for k in ("url", "title", "source", "topic", "published", "key", "visual", "full", "from") if k in before}
     else:
         wrong.append(f"{key}: not in feed.json")
         continue
