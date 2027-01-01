@@ -39,6 +39,9 @@ class FeedWidget : AppWidgetProvider() {
 /** The world briefing. Not a topic: its stories come from picks.json alone. */
 const val TODAY = "today"
 
+/** The stories that were saved on this phone. Its button is the bookmark beside refresh. */
+const val SAVED = "saved"
+
 class Tab(val id: String, val view: Int, val list: Int, val title: Int, val icon: Int)
 
 object Render {
@@ -51,6 +54,9 @@ object Render {
         Tab("hopeful", R.id.tab_hopeful, R.id.list_hopeful, R.string.hopeful, R.drawable.sun),
         Tab("world", R.id.tab_world, R.id.list_world, R.string.world, R.drawable.globe),
     )
+    val TOPICS = TABS.drop(2)
+    private val BOOKMARK = Tab(SAVED, R.id.saved, R.id.list_saved, R.string.saved, R.drawable.globe)
+    private const val MOST = 100   // rows: more could be too much for one message to the Home screen
     private val thumbs = LruCache<String, Bitmap>(60)
     private var chart: Pair<String, Bitmap>? = null
 
@@ -71,7 +77,7 @@ object Render {
 
     private fun views(ctx: Context, s: State, top: Boolean, show: String?): RemoteViews {
         val v = RemoteViews(ctx.packageName, R.layout.widget)
-        val tab = TABS.find { it.id == s.tab } ?: TABS[1]
+        val tab = (TABS + BOOKMARK).find { it.id == s.tab } ?: TABS[1]
         v.setInt(R.id.ground, "setImageAlpha", s.ground * 255 / 100)
         for (t in TABS) {
             val on = t === tab
@@ -79,6 +85,10 @@ object Render {
             v.setColor(t.view, "setTextColor", if (on) R.color.on_key else if (s.ground < 30) R.color.ink else R.color.soft)   // little veil, so brighter words
             v.setOnClickPendingIntent(t.view, broadcast(ctx, "tab", t.id))
         }
+        val kept = tab === BOOKMARK
+        v.setImageViewResource(R.id.saved, if (kept) R.drawable.bookmark_on else R.drawable.bookmark)
+        v.setColor(R.id.saved, "setColorFilter", if (kept) R.color.accent else R.color.soft)
+        v.setOnClickPendingIntent(R.id.saved, broadcast(ctx, "tab", if (kept) "" else SAVED))   // a second tap leads back
         v.setTextViewText(R.id.title, ctx.getString(tab.title))
         v.setTextViewText(R.id.time, when {
             s.trouble != "" -> trouble(ctx, s.trouble)
@@ -92,10 +102,10 @@ object Render {
 
         val now = System.currentTimeMillis() / 1000
         val briefing = if (tab.id == TODAY) Store.picks(ctx)?.today.orEmpty() else emptyList()
-        val list = if (tab.id == TODAY) emptyList() else if (tab.id == "") Logic.forYou(s.day, s.votes, s.undo) else Logic.tab(tab.id, s.day, Store.feed(ctx), s.votes, s.undo, now)
-        v.setTextViewText(R.id.empty, ctx.getString(when { s.loading -> R.string.finding; tab.id == TODAY -> R.string.no_briefing; s.day.isEmpty() -> R.string.none; else -> R.string.all_read }))
+        val list = if (tab.id == TODAY) emptyList() else if (kept) s.saved.take(MOST) else if (tab.id == "") Logic.forYou(s.day, s.votes, s.undo) else Logic.tab(tab.id, s.day, Store.feed(ctx), s.votes, s.undo, now)
+        v.setTextViewText(R.id.empty, ctx.getString(when { kept -> R.string.none_saved; s.loading -> R.string.finding; tab.id == TODAY -> R.string.no_briefing; s.day.isEmpty() -> R.string.none; else -> R.string.all_read }))
         v.setViewVisibility(R.id.empty, if (list.isEmpty() && briefing.isEmpty()) View.VISIBLE else View.GONE)
-        for (t in TABS) v.setViewVisibility(t.list, if (t === tab) View.VISIBLE else View.GONE)   // a list for each, so that each keeps its place
+        for (t in TABS + BOOKMARK) v.setViewVisibility(t.list, if (t === tab) View.VISIBLE else View.GONE)   // a list for each, so that each keeps its place
         val template = Intent(ctx, if (s.viaActivity) TapActivity::class.java else TapReceiver::class.java).addFlags(Intent.FLAG_RECEIVER_FOREGROUND.takeIf { !s.viaActivity } ?: Intent.FLAG_ACTIVITY_NEW_TASK)
         val flags = PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT   // mutable, so that each row can say which story it is
         v.setPendingIntentTemplate(tab.list, if (s.viaActivity) PendingIntent.getActivity(ctx, 0, template, flags) else PendingIntent.getBroadcast(ctx, 0, template, flags))
@@ -106,9 +116,10 @@ object Render {
         val rows = RemoteViews.RemoteCollectionItems.Builder().setHasStableIds(true).setViewTypeCount(5)
         for (x in briefing) rows.addItem(x.title.hashCode().toLong(), brief(ctx, x))
         for (x in list) {
-            val picked = s.day.any { it.url == x.url }
+            val picked = kept || s.day.any { it.url == x.url }
             val row = when {
-                s.votes.any { it.url == x.url && it.v < 0 } -> hidden(ctx)
+                kept && s.leaving == x.url -> hidden(ctx, R.string.removed)
+                !kept && s.votes.any { it.url == x.url && it.v < 0 } -> hidden(ctx, R.string.hidden)
                 s.open == x.url -> unfolded(ctx, x, s) { room -= it; room > 0 }
                 else -> RemoteViews(ctx.packageName, if (picked) R.layout.row else R.layout.row_small)
             }
@@ -157,6 +168,12 @@ object Render {
         row.setContentDescription(R.id.up, ctx.getString(if (up) R.string.voted_up else R.string.more_like))
         row.setOnClickFillInIntent(R.id.up, tap("up", x.url))
         row.setOnClickFillInIntent(R.id.down, tap("down", x.url))
+        row.setViewVisibility(R.id.down, if (s.tab == SAVED) View.GONE else View.VISIBLE)   // there, the bookmark takes a story away
+        val saved = s.saved.any { it.url == x.url }
+        row.setImageViewResource(R.id.save, if (saved) R.drawable.bookmark_on else R.drawable.bookmark)
+        row.setColor(R.id.save, "setColorFilter", if (saved) R.color.accent else R.color.soft)
+        row.setContentDescription(R.id.save, ctx.getString(if (saved) R.string.is_saved else R.string.save))
+        row.setOnClickFillInIntent(R.id.save, tap("save", x.url))
         return row
     }
 
@@ -198,7 +215,10 @@ object Render {
         append(" ").append(text)
     }
 
-    private fun hidden(ctx: Context) = RemoteViews(ctx.packageName, R.layout.row_hidden).apply { setOnClickFillInIntent(R.id.undo, tap("undo", "")) }
+    private fun hidden(ctx: Context, what: Int) = RemoteViews(ctx.packageName, R.layout.row_hidden).apply {
+        setTextViewText(R.id.what, ctx.getString(what))
+        setOnClickFillInIntent(R.id.undo, tap("undo", ""))
+    }
 
     private fun tap(what: String, which: String) = Intent().putExtra(Taps.WHAT, what).putExtra(Taps.WHICH, which)
 

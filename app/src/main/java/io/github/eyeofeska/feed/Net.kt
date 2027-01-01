@@ -17,8 +17,19 @@ object Net {
     private const val MOST = 8_000_000
 
     fun file(ctx: Context, name: String) = File(ctx.filesDir, name)
-    fun thumb(ctx: Context, x: Story) = File(ctx.cacheDir, "img-${x.key}.jpg")
-    fun chart(ctx: Context, key: String) = File(ctx.cacheDir, "full-$key.jpg")
+    fun thumb(ctx: Context, x: Story) = picture(ctx, "img-${x.key}.jpg")
+    fun chart(ctx: Context, key: String) = picture(ctx, "full-$key.jpg")
+
+    private fun kept(ctx: Context) = File(ctx.filesDir, "saved").apply { mkdirs() }
+    private fun picture(ctx: Context, name: String) = File(kept(ctx), name).takeIf { it.exists() } ?: File(ctx.cacheDir, name)
+
+    /** Pictures of saved stories move where Android clears nothing, since GitHub keeps them for some days only. Others move back. */
+    @Synchronized
+    fun keep(ctx: Context, saved: List<Story>) {
+        val names = saved.filter { it.key != "" }.flatMap { listOf("img-${it.key}.jpg", "full-${it.key}.jpg") }.toSet()
+        kept(ctx).listFiles()?.filter { it.name !in names }?.forEach { if (!it.renameTo(File(ctx.cacheDir, it.name))) it.delete() }
+        for (name in names) File(ctx.cacheDir, name).takeIf { it.exists() }?.renameTo(File(kept(ctx), name))
+    }
 
     /** Loads a file if it has changed. True if it is new. */
     fun sync(ctx: Context, url: String, name: String): Boolean {

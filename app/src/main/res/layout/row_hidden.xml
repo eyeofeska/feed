@@ -1,4 +1,4 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingStart="20dp" android:paddingTop="8dp" android:paddingEnd="20dp" android:paddingBottom="8dp">
-    <TextView style="@style/Text.Soft" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/hidden" />
+    <TextView android:id="@+id/what" style="@style/Text.Soft" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/hidden" />
     <TextView android:id="@+id/undo" style="@style/Text.Title" android:layout_width="wrap_content" android:layout_height="36dp" android:background="@drawable/plate" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:text="@string/undo" android:textSize="13sp" />
 </LinearLayout>

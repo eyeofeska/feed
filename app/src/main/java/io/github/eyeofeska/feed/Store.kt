@@ -20,16 +20,26 @@ class State(
     var ground: Int = 35,                   // percent
     var viaActivity: Boolean = false,       // see TapReceiver
     var version: Int = 0,                   // of the app that last refreshed
+    var saved: List<Story> = emptyList(),   // newest first, whole, since the lists forget them
+    var leaving: String? = null,            // taken off the Saved list, but still there with its Undo
 ) {
+    /** What was taken off the Saved list goes for good. */
+    fun settle() {
+        saved = saved.filter { it.url != leaving }
+        leaving = null
+    }
+
     @Transient var loading = false          // not kept: a killed refresh must not spin for ever
 
     fun json(): JSONObject = JSONObject().put("plan", plan).put("day", JSONArray(day.map { it.json() })).put("past", JSONArray(past)).put("votes", JSONArray(votes.map { it.json() }))
         .put("undo", undo).put("tab", tab).put("open", open).put("updated", updated).put("picksAt", picksAt).put("trouble", trouble).put("ground", ground).put("viaActivity", viaActivity).put("version", version)
+        .put("saved", JSONArray(saved.map { it.json() })).put("leaving", leaving)
 
     companion object {
         fun of(o: JSONObject) = State(o.optString("plan"), o.getJSONArray("day").objects().map(Story::of), o.getJSONArray("past").let { a -> (0 until a.length()).map(a::getString) },
             o.getJSONArray("votes").objects().map(Vote::of), o.optString("undo").ifEmpty { null }, o.optString("tab"), o.optString("open").ifEmpty { null },
-            o.optLong("updated"), o.optLong("picksAt"), o.optString("trouble"), o.optInt("ground", 35), o.optBoolean("viaActivity"), o.optInt("version"))
+            o.optLong("updated"), o.optLong("picksAt"), o.optString("trouble"), o.optInt("ground", 35), o.optBoolean("viaActivity"), o.optInt("version"),
+            o.optJSONArray("saved")?.objects().orEmpty().map(Story::of), o.optString("leaving").ifEmpty { null })
     }
 }
 
