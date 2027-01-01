@@ -3,6 +3,7 @@
 python3 prep.py            the candidate headlines, one line each
 python3 prep.py KEY KEY..  the openings of those articles
 """
+import hashlib
 import json
 import subprocess
 import sys
@@ -51,14 +52,21 @@ def main():
     feed, now = json.loads(raw), time.time()
     first = load("history.json", {})
     last = load("picks.json", {"items": []})
-    have, star = {i["url"] for i in last["items"]}, "=" if last.get("preview") else "*"
+    have = {i["url"] for i in last["items"]}
     try:
         lessons = json.loads(git("show", f"{ref}:lessons.json"))
     except subprocess.CalledProcessError:
         lessons = {}
-    print(f"Collected {(now - feed['at']) / 3600:.1f} hours ago. * = in the current list (its copy can be reused), d = days since first picked, LESSON = hand-picked older article, its age is unknown unless the blurb names the year.")
+    print(f"Collected {(now - feed['at']) / 3600:.1f} hours ago. dN = first picked N days ago, LESSON = hand-picked older article, its age is unknown unless the blurb names the year.")
     if last.get("preview"):
-        print("The current list was an early preview. Its stories are marked = and count as new unless they also have a d. Pick them again wherever they are still among the best: an entry with only the key reuses their copy. Its briefing does not count as yesterday's: update it freely.")
+        print("The current list was an early preview, made by day. Treat it as any current list. Its briefing does not count as yesterday's: update it freely.")
+    print("\n== CURRENT LIST (key | days in the list | topic | publication | title | teaser)")
+    for item in last["items"]:
+        days = (now - first.get(item["url"], last["at"])) / 86400
+        kind = "infographic" if item["visual"] else item["topic"]
+        full = "" if item.get("points") else " | summary only"
+        print(f"{hashlib.sha1(item['url'].encode()).hexdigest()[:12]} | {days:.0f}d | {kind} | {feed['sources'].get(item['source'], {}).get('name', item['source'])} | {item['title']} | {item['teaser']}{full}")
+    print("\nCANDIDATES (none is in the current list; one with a dN has been in an earlier list)")
     for topic in feed["topics"]:
         print(f"\n== {topic}")
         count, news, charts = {}, [], []
@@ -66,7 +74,7 @@ def main():
             source = feed["sources"][item["source"]]
             age = (now - item["at"]) / 86400
             visual = bool(source.get("visual"))
-            if source["topic"] != topic or item["filler"]:
+            if source["topic"] != topic or item["filler"] or item["url"] in have:
                 continue
             most = 30 if visual else 3 if item["source"] in WIRES else MAX_AGE[topic]
             if age > most and not source.get("place"):
@@ -78,7 +86,7 @@ def main():
         shown = sorted(news, key=lambda n: n[:3])[:MOST[topic]] + sorted(charts, key=lambda n: n[:3])[:10]
         for plain, _, age, item in sorted(shown, key=lambda n: n[2]):
             source = feed["sources"][item["source"]]
-            marks = (star if item["url"] in have else "") + (f" d{int((now - first[item['url']]) / 86400)}" if item["url"] in first else "")
+            marks = f" d{int((now - first[item['url']]) / 86400)}" if item["url"] in first else ""
             old = "LESSON" if not plain else f"{age * 24:.0f}h" if age < 2 else f"{age:.0f}d"
             print(f"{item['key']}{marks} | {source['name']}{' INFOGRAPHIC' if source.get('visual') else ''} | {old} | {item['title']} | {item['blurb'][:110]}")
 

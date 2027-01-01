@@ -17,6 +17,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).parent
+STAY = 5.5  # days that a story may stay in the list
 LEAST = {"world": 6, "land": 4, "architecture": 4, "tech": 3, "hopeful": 3}
 
 
@@ -61,6 +62,7 @@ old = {key_of(i["url"]): i for i in last["items"]}
 draft = load("work/draft.json", None)
 now = last["at"] if "--same-list" in sys.argv else int(time.time())
 items, today, wrong = [], [], []
+first = load("history.json", {})
 for entry in draft["items"]:
     key, item = entry["key"], known.get(entry["key"])
     before = old.get(key, {})
@@ -107,11 +109,12 @@ if sum("trump" in s["title"].lower() for s in today) > 1:
 news = Counter(i["topic"] for i in items if not i["visual"])
 wrong += [f"{topic}: {news[topic]} stories, wanted at least {n}" for topic, n in LEAST.items() if news[topic] < n]
 if not 22 <= len(items) <= 45:
-    wrong.append(f"{len(items)} stories, wanted about 26")
+    wrong.append(f"{len(items)} stories, wanted about 25")
 if sum(i["visual"] for i in items) > 3:
     wrong.append("more than 3 infographics")
 if sum("trump" in (i["title"] + i["teaser"] + i["summary"]).lower() for i in items) > 1:
     wrong.append("more than 1 Trump story")
+wrong += [f"{key_of(i['url'])}: in the list for over 5 days, or back from an earlier list" for i in items if now - first.get(i["url"], now) > STAY * 86400]
 if len({i["url"] for i in items}) < len(items):
     wrong.append("a story is in twice")
 if wrong:
@@ -123,7 +126,7 @@ history = {u: t for u, t in load("history.json", {}).items() if t > now - 60 * 8
 for item in [] if preview else items:
     history.setdefault(item["url"], now)
 (ROOT / "history.json").write_text(json.dumps(history, indent=0) + "\n")
-print(len(items), "stories:", dict(news), "+", sum(i["visual"] for i in items), "infographics,", sum("points" in i for i in items), "with points,", len(today), "in today")
+print(len(items), "stories,", sum(key_of(i["url"]) not in old for i in items), "new:", dict(news), "+", sum(i["visual"] for i in items), "infographics,", sum("points" in i for i in items), "with points,", len(today), "in today")
 if "--check" not in sys.argv:
     git("add", "picks.json", "history.json")
     git("commit", "-q", "-m", "Daily picks")
