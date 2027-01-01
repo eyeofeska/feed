@@ -1,0 +1,78 @@
+ok ArchDaily 10 2026-12-31 https://feeds.feedburner.com/Archdaily https://www.archdaily.com/tag/earth-construction.xml https://www.archdaily.com/tag/bamboo.xml https://www.archdaily.com/tag/vernacular-architecture.xml https://www.archdaily.com/tag/traditional-materials.xml https://www.archdaily.com/tag/materials.xml https://www.archdaily.com/tag/sustainability.xml https://www.archdaily.com/tag/circular-economy.xml https://www.archdaily.com/tag/community-architecture.xml https://www.archdaily.com/tag/3d-printing.xml []
+ok Dezeen 9 2026-12-26 https://www.dezeen.com/architecture/feed/ https://www.dezeen.com/tag/self-build/feed/ https://www.dezeen.com/tag/rammed-earth/feed/ https://www.dezeen.com/tag/bamboo/feed/ https://www.dezeen.com/tag/sustainable-architecture/feed/ []
+ok Natural Building Blog 10 2026-12-30 https://naturalbuildingblog.com/feed/ []
+ok Bamboo U 4 2026-12-18 https://bamboou.com/feed/ []
+ok HempBuild Mag 3 2026-12-17 https://www.hempbuildmag.com/home?format=rss []
+ok Rural Studio 4 2026-12-07 https://ruralstudio.org/feed/ []
+ok Forests News 10 2026-12-23 https://forestsnews.cifor.org/feed []
+ok Resilience 1 2026-12-22 https://www.resilience.org/feed/ []
+ok Mongabay 3 2027-01-01 https://news.mongabay.com/feed/ []
+ok Yale E360 10 2026-12-30 https://e360.yale.edu/feed.xml []
+ok bioGraphic 9 2026-12-22 https://www.biographic.com/feed/ []
+ok Mongabay Agroforestry 7 2026-12-29 https://news.mongabay.com/feed/?post_type=post&topic=agroforestry []
+ok Regeneration International 8 2026-12-31 https://regenerationinternational.org/feed/ []
+old headlines Our Permaculture Life 2 2026-12-02  ['https://ourpermaculturelife.com/feed/ answered 403']
+ok Agenda Gotsch 2 2026-11-02 https://agendagotsch.com/en/feed/ []
+ok Deep Green Permaculture 5 2026-12-25 https://deepgreenpermaculture.com/feed/ []
+ok Agricology 7 2026-12-27 https://agricology.co.uk/feed/ []
+ok Cornell Small Farms 2 2026-12-15 https://smallfarms.cornell.edu/feed/ []
+ok Savanna Institute 2 2026-12-01 https://www.savannainstitute.org/feed/ []
+ok Appalachian Forest Farmers 3 2026-12-24 https://www.appalachianforestfarmers.org/blog-feed.xml []
+ok Shades of Green Permaculture 2 2026-11-09 https://shadesofgreenpermaculture.com/feed/ []
+ok Tenth Acre Farm 2 2026-11-10 https://www.tenthacrefarm.com/feed/ []
+old headlines Milkwood 2 2026-10-14  ['https://www.milkwood.net/feed/ answered 403']
+ok Bioneers 3 2026-12-20 https://bioneers.org/feed/ []
+ok Low-tech Magazine 2 2026-09-24 https://solar.lowtechmagazine.com/posts/index.xml []
+ok IEEE Spectrum 10 2026-12-31 https://spectrum.ieee.org/feeds/feed.rss []
+ok Hackaday 7 2027-01-01 https://hackaday.com/blog/feed/ []
+ok Canary Media 10 2026-12-31 https://www.canarymedia.com/rss.rss []
+ok New Atlas 10 2027-01-01 https://newatlas.com/index.rss []
+ok Anthropocene Magazine 10 2026-12-24 https://www.anthropocenemagazine.org/feed/ []
+ok Reasons to be Cheerful 10 2026-12-31 https://reasonstobecheerful.world/feed/ []
+ok Fix the News 7 2026-12-30 https://fixthenews.com/feed []
+ok The Optimist Daily 10 2026-12-31 https://www.optimistdaily.com/feed/ []
+ok Good News Network 10 2026-12-31 https://www.goodnewsnetwork.org/feed/ []
+ok Solarpunk Magazine 2 2026-11-07 https://solarpunkmagazine.com/feed []
+ok SOLARPUNKS 2 2026-10-19 https://solarpunks.net/rss []
+ok Rest of World 10 2026-12-30 https://restofworld.org/feed/latest/ []
+ok The Conversation 10 2026-12-30 https://theconversation.com/global/articles.atom []
+ok Al Jazeera 10 2027-01-01 https://www.aljazeera.com/xml/rss/all.xml []
+ok The Diplomat 10 2027-01-01 https://thediplomat.com/feed/ []
+ok Crisis Group 10 2026-12-26 https://www.crisisgroup.org/rss.xml []
+ok Global Voices 6 2026-12-31 https://globalvoices.org/feed/ []
+ok BBC World 10 2026-12-31 https://feeds.bbci.co.uk/news/world/rss.xml []
+ok The Guardian 10 2027-01-01 https://www.theguardian.com/world/rss []
+ok DW 6 2026-12-31 https://rss.dw.com/rdf/rss-en-world []
+ok France 24 10 2026-12-31 https://www.france24.com/en/rss []
+ok Geopolitical Monitor 10 2026-12-31 https://www.geopoliticalmonitor.com/feed/ []
+ok Responsible Statecraft 10 2026-12-31 https://responsiblestatecraft.org/feeds/feed.rss []
+ok Atlantic Council 10 2026-12-31 https://www.atlanticcouncil.org/feed/ []
+ok Lowy Interpreter 10 2026-12-18 https://www.lowyinstitute.org/the-interpreter/rss.xml []
+ok African Arguments 10 2026-12-31 https://africanarguments.org/feed/ []
+ok UN News 10 2026-12-31 https://news.un.org/feed/subscribe/en/news/all/rss.xml []
+ok Our World in Data 10 2026-12-19 https://ourworldindata.org/atom-data-insights.xml []
+ok FlowingData 9 2026-12-31 https://flowingdata.com/feed []
+ok The Pudding 2 2026-12-07 https://pudding.cool/feed/index.xml []
+ok Visual Capitalist 3 2026-12-31 https://www.visualcapitalist.com/feed/ []
+page HTTPError https://www.crisisgroup.org/opd/middle-east-north-africa/iran/us-and-iran-are-stalemate-heres-solution
+page HTTPError https://www.crisisgroup.org/how-we-work/events/event-10-conflicts-watch-2027
+page HTTPError https://www.dezeen.com/2026/12/26/best-hotels-2026-review/
+page HTTPError https://www.crisisgroup.org/rpt/asia-pacific/australia-china-united-states/361-australias-evolving-strategic-personality
+page HTTPError https://www.dezeen.com/2026/12/24/kas-residence-dado-castello-branco-sao-paulo-home/
+page HTTPError https://www.crisisgroup.org/pod/europe/european-union/what-europes-far-right-shift-means-ukraine-eu-and-collective-security
+page HTTPError https://www.dezeen.com/2026/12/23/riba-house-year-2026-rammed-earth/
+page HTTPError https://www.crisisgroup.org/sco/asia-pacific/china-united-states/asias-military-modernisation-special-series
+page HTTPError https://www.dezeen.com/2026/12/23/wood-house-sebastian-ferrao/
+page HTTPError https://www.crisisgroup.org/pod/middle-east-north-africa/israelpalestine/will-israels-new-government-change-course-palestine
+page HTTPError https://www.dezeen.com/2026/12/23/build-to-bond-bamboo-bicycle-club/
+page HTTPError https://www.crisisgroup.org/cmt/middle-east-north-africa/yemen-saudi-arabia/yemen-war-houthis-tighten-their-siege-taiz
+page HTTPError https://www.dezeen.com/2026/12/18/pup-architects-hq-london/
+page HTTPError https://www.dezeen.com/2026/12/18/madeleine-blanchfield-seafarm-house-australia/
+page HTTPError https://www.crisisgroup.org/qna/africa/sudan-united-arab-emirates/after-quad-whats-next-peace-efforts-sudan
+page HTTPError https://www.dezeen.com/2026/12/12/hadley-road-community-hub-studio-dera/
+page HTTPError https://www.crisisgroup.org/vid/africa/uganda/whats-stake-uganda-expands-its-mission-dr-congo
+page HTTPError https://www.dezeen.com/2026/12/07/chunan-distillery-pra/
+page HTTPError https://www.crisisgroup.org/rpt/africa/uganda-democratic-republic-congo/324-curbing-risk-ugandan-mission-creep-dr-congo
+page HTTPError https://news.mongabay.com/2026/12/latin-american-communities-food-without-harming-soil/
+page HTTPError https://news.mongabay.com/2026/12/kichwa-farmers-agrochemicals-ecuadorian-amazon/
+page HTTPError https://news.un.org/feed/view/en/story/2026/12/1169087
