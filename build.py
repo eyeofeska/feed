@@ -5,6 +5,7 @@ data/img/KEY.jpg  a small square of the article's lead picture
 data/full/KEY.jpg the whole picture, only for a source with "full": true, whose licence allows copies
 data/sheet/TOPIC-HASH.jpg  the pictures of a topic's likeliest articles in one file, so that the phone loads 1 and not 30
 data/text/KEY.txt the opening of the article, from which the widget's summary is written
+data/locked.json  articles behind a paywall, which stay off the list
 data/seen.json    when each article was last in the list, so that its files outlast the day
 
 sources.json is the only file to edit. A source that fails keeps its last headlines.
@@ -41,7 +42,7 @@ OPENING = 1500           # characters of an article kept for its summary
 KEEP_DAYS = 3            # pictures and texts stay this long after an article leaves the list
 RETRY_DAYS = 2           # an article with no picture or text is tried again for this long
 BUDGET = 420             # seconds for all articles together. The rest wait for the next run
-VERSION = 6              # raise it to have every article read anew
+VERSION = 7              # raise it to have every article read anew
 SHEET = (6, 4)           # columns and rows of a topic's sheet of pictures. feed.json tells the widget the rows; the columns stand in its code
 CELL = 168               # side of a picture on it, in pixels
 VISUALS = 5              # places on a sheet kept for infographics and rare publications ("visual" or "place": true in sources.json), which others would push out
@@ -259,29 +260,41 @@ def whole_picture(url, path):
         return 0
 
 
+def is_locked(page):
+    """Whether the page says that only subscribers can read it. Publications say so in the page for search engines, under schema.org's name."""
+    said = [value.lower() for value in re.findall(rb'isAccessibleForFree"?\s*:\s*"?(?:https?://schema.org/)?(true|false)', page, re.I)]
+    return bool(said) and b"true" not in said
+
+
 def enrich(item, full):
-    """Adds blurb, pic and text to a new article. The page is opened only for what the feed lacks."""
-    key, address = item["key"], item["url"]
+    """Adds blurb, pic and text to a new article. The page is opened for what the feed lacks, and to see whether it is locked."""
+    key, address, page = item["key"], item["url"], b""
+    try:
+        if allowed(address):
+            page = load(address, 5_000_000)
+            if is_locked(page):
+                item["locked"] = 1
+                return
+    except Exception as error:  # blocked, gone or odd: the feed's own words stay
+        print("page", type(error).__name__, address)
     blurb, text, found = item["_blurb"], item["_text"], item["_pictures"]
     path = DATA / "img" / f"{key}.jpg"
     pic = any(thumbnail(urljoin(address, url), path) for url in found[:3])
     if full:  # the feed's own pictures only: the page's lead picture can be a cut of the chart
         item["full"] = next((size for url in found[:3] if (size := whole_picture(urljoin(address, url), DATA / "full" / f"{key}.jpg"))), 0)
-    if not pic or len(text) < 700 or len(blurb) < 40:
+    if page and (not pic or len(text) < 700 or len(blurb) < 40):
         try:
-            if allowed(address):
-                page = load(address, 5_000_000)
-                about = trafilatura.extract_metadata(page)
-                body = clean(trafilatura.extract(page, include_comments=False, include_tables=False) or "")
-                body = without(body_of(body, item["title"]), item["_stock"])
-                if len(body) > len(text):
-                    text = body
-                if about and len(blurb) < 40:
-                    blurb = clean(about.description) or blurb
-                if about and about.image and not pic:
-                    pic = thumbnail(urljoin(address, about.image), path)
-        except Exception as error:  # blocked, gone or odd: the feed's own words stay
-            print("page", type(error).__name__, address)
+            about = trafilatura.extract_metadata(page)
+            body = clean(trafilatura.extract(page, include_comments=False, include_tables=False) or "")
+            body = without(body_of(body, item["title"]), item["_stock"])
+            if len(body) > len(text):
+                text = body
+            if about and len(blurb) < 40:
+                blurb = clean(about.description) or blurb
+            if about and about.image and not pic:
+                pic = thumbnail(urljoin(address, about.image), path)
+        except Exception as error:  # a page that cannot be read: the feed's own words stay
+            print("read", type(error).__name__, address)
     blurb = re.sub(r"\s*\bTags: .*$", "", blurb)
     if len(blurb) < 40 or (blurb.endswith(("…", "...")) and text[:30] == blurb[:30]):  # an excerpt that breaks off is finished from the article
         blurb = text or blurb
@@ -369,10 +382,19 @@ def main():
     groups = {}
     for item in unique:
         item["key"] = hashlib.sha1(item["url"].encode()).hexdigest()[:12]
+    shut = DATA / "locked.json"
+    was_locked = set(json.loads(shut.read_text())) if shut.exists() else set()
+    for item in unique:
+        if item["key"] in was_locked:  # not opened again
+            item["locked"] = 1
+            continue
         groups.setdefault(item["source"], []).append(item)
     full = {source["id"] for source in sources if source.get("full")}
     with ThreadPoolExecutor(10) as pool:
         list(pool.map(lambda pair: enrich_source(pair[1], known, pair[0] in full), groups.items()))
+    locked = Counter(item["source"] for item in unique if item.get("locked"))
+    shut.write_text(json.dumps(sorted(item["key"] for item in unique if item.get("locked"))))
+    unique = [item for item in unique if not item.get("locked")]
     unique = [{name: value for name, value in item.items() if not name.startswith("_")} for item in unique]
     for item in unique:
         item["filler"] = int(bool(FILLER_TITLE.search(item["title"])))
@@ -391,10 +413,10 @@ def main():
     path.write_text(json.dumps({"version": VERSION, "at": NOW, "topics": config["topics"], "sources": lookup, "sheets": sheets, "rows": SHEET[1], "items": unique}, ensure_ascii=False, separators=(",", ":")))
     for n, source in enumerate(sources):
         mine = [item for item in unique if item["source"] == source["id"]]
-        rows[n] += f" {sum(item['pic'] for item in mine)} | {sum(item['text'] for item in mine)} |"
+        rows[n] += f" {sum(item['pic'] for item in mine)} | {sum(item['text'] for item in mine)} | {locked[source['id']] or ''} |"
     (ROOT / "STATUS.md").write_text(
         f"# Status\n\nLast run: {time.strftime('%Y-%m-%d %H:%M', time.gmtime(NOW))} UTC, {len(unique)} headlines.\n\n"
-        "| Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts |\n|---|---|---|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
+        "| Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts | Locked |\n|---|---|---|---|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
 
 
 if __name__ == "__main__":
