@@ -1,6 +1,6 @@
 # Status
 
-Last run: 2027-01-01 03:51 UTC, 435 headlines.
+Last run: 2027-01-01 03:58 UTC, 435 headlines.
 
 | Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts | Locked |
 |---|---|---|---|---|---|---|---|---|---|
@@ -56,7 +56,7 @@ Last run: 2027-01-01 03:51 UTC, 435 headlines.
 | Al Jazeera | world | ok | 2 | 2027-01-01 | https://www.aljazeera.com/xml/rss/all.xml |  | 2 | 2 |  |
 | The Diplomat | world | ok | 10 | 2027-01-01 | https://thediplomat.com/feed/ |  | 10 | 10 |  |
 | Crisis Group | world | ok | 10 | 2026-12-26 | https://www.crisisgroup.org/rss.xml |  | 9 | 10 |  |
-| Global Voices | world | old headlines | 6 | 2026-12-31 |  | https://globalvoices.org/feed/: ConnectTimeout | 6 | 6 |  |
+| Global Voices | world | ok | 6 | 2026-12-31 | https://globalvoices.org/feed/ |  | 6 | 6 |  |
 | BBC World | world | ok | 2 | 2026-12-31 | https://feeds.bbci.co.uk/news/world/rss.xml |  | 2 | 2 |  |
 | The Guardian | world | ok | 2 | 2027-01-01 | https://www.theguardian.com/world/rss |  | 2 | 2 |  |
 | Geopolitical Monitor | world | ok | 10 | 2026-12-31 | https://www.geopoliticalmonitor.com/feed/ |  | 8 | 8 | 2 |
