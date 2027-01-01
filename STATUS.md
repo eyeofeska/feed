@@ -1,6 +1,6 @@
 # Status
 
-Last run: 2027-01-01 16:50 UTC, 434 headlines.
+Last run: 2027-01-01 21:50 UTC, 432 headlines.
 
 | Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts | Locked |
 |---|---|---|---|---|---|---|---|---|---|
@@ -25,7 +25,7 @@ Last run: 2027-01-01 16:50 UTC, 434 headlines.
 | Balkan Ecology Project | land | only lessons | 0 |  |  | https://balkanecologyproject.blogspot.com/feeds/posts/default?alt=rss has no usable items | 1 | 1 |  |
 | Propagate | land | only lessons | 0 |  |  | https://www.propagateag.com/blog?format=rss has no usable items | 1 | 1 |  |
 | Perennial Solutions | land | only lessons | 0 |  |  | https://www.perennialsolutions.org/feed/ has no usable items | 0 | 0 |  |
-| Agricology | land | ok | 7 | 2026-12-27 | https://agricology.co.uk/feed/ |  | 7 | 7 |  |
+| Agricology | land | ok | 6 | 2026-12-27 | https://agricology.co.uk/feed/ |  | 6 | 6 |  |
 | Cornell Small Farms | land | ok | 2 | 2026-12-15 | https://smallfarms.cornell.edu/feed/ |  | 2 | 2 |  |
 | Savanna Institute | land | ok | 1 | 2026-12-01 | https://www.savannainstitute.org/feed/ |  | 1 | 1 |  |
 | Appalachian Forest Farmers | land | ok | 2 | 2026-12-24 | https://www.appalachianforestfarmers.org/blog-feed.xml |  | 2 | 2 |  |
@@ -33,7 +33,7 @@ Last run: 2027-01-01 16:50 UTC, 434 headlines.
 | Bioneers | land | ok | 3 | 2026-12-20 | https://bioneers.org/feed/ |  | 3 | 3 |  |
 | Low-tech Magazine | tech | only lessons | 2 | 2026-09-24 |  | https://solar.lowtechmagazine.com/posts/index.xml has no usable items | 3 | 3 |  |
 | Home Assistant | tech | ok | 10 | 2026-12-23 | https://www.home-assistant.io/atom.xml |  | 10 | 10 |  |
-| Home Assistant community | tech | ok | 8 | 2026-12-31 | https://community.home-assistant.io/tag/mcp.rss https://community.home-assistant.io/tag/llm.rss |  | 8 | 8 |  |
+| Home Assistant community | tech | ok | 7 | 2026-12-31 | https://community.home-assistant.io/tag/mcp.rss https://community.home-assistant.io/tag/llm.rss |  | 7 | 7 |  |
 | Frenck | tech | only lessons | 0 |  |  | https://frenck.dev/rss/ has no usable items | 0 | 0 |  |
 | SmartHomeScene | tech | ok | 3 | 2026-12-21 | https://smarthomescene.com/feed/ |  | 3 | 3 |  |
 | Simon Willison | tech | ok | 7 | 2026-12-29 | https://simonwillison.net/atom/entries/ |  | 7 | 7 |  |
