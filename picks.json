@@ -1,762 +1,578 @@
 {
  "version": 1,
- "at": 1798740851,
+ "at": 1798776036,
+ "preview": true,
  "today": [
   {
-   "title": "The US and Iran drift back towards open war",
+   "title": "Xi softens the tone on Taiwan as US support looks shakier",
    "points": [
-    "Washington is discussing new strikes, US media report, frustrated by stalled talks and Iranian attacks on shipping near Hormuz.",
-    "Tehran says it is ready for war and warns that the whole region would feel it. Qatar is pushing for peace.",
-    "A June deal to end the war and reopen the strait collapsed within weeks. Brent crude rose above $89 on the latest reports.",
-    "Bigger picture: the war that began in February spread across the Middle East and disrupted Gulf oil and gas exports."
+    "In his New Year address Xi Jinping asked more people in Taiwan to back reunification, stressing shared ties and giving no timeline.",
+    "A year earlier he had called reunification unstoppable. The gentler line comes days after Trump suggested that Taiwan is part of China.",
+    "Responsible Statecraft expects Beijing to prefer a gradual economic pull, since using force would remain extremely risky.",
+    "Bigger picture: the Atlantic Council argues that US words on Taiwan may shift China's approach more than the US strikes on Cuba."
    ],
-   "watch": "Washington's decision, and whether Qatar can revive the talks.",
+   "watch": "Taiwan's 2028 presidential election, which Responsible Statecraft names as a factor in Beijing's choices.",
+   "sources": [
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/31/chinas-xi-urges-taiwanese-to-support-reunification-in-new-year-address?traffic_source=rss"
+    },
+    {
+     "name": "Responsible Statecraft",
+     "url": "https://responsiblestatecraft.org/china-taiwan-cuba/"
+    },
+    {
+     "name": "Atlantic Council",
+     "url": "https://www.atlanticcouncil.org/dispatches/the-cuba-strikes-wont-change-chinas-approach-to-taiwan-but-trumps-words-might/"
+    }
+   ]
+  },
+  {
+   "title": "Cuba hardens its line while Washington speaks of good talks",
+   "points": [
+    "President Díaz-Canel says the US strike on Havana has united Cubans, hours after Trump spoke of extremely good talks with Cuban figures.",
+    "Russia, China, North Korea and the UN chief condemned the strike. Germany questions whether it was legal.",
+    "Cuba's economy was already shrinking under US sanctions. The Atlantic Council expects Cubans to move savings out of the peso.",
+    "Bigger picture: Engelsberg Ideas sees a campaign for regime change that runs from Caracas to Tehran and now Havana."
+   ],
+   "watch": "Whether the talks Trump describes become official, or the US build-up around Cuba leads to a wider attack.",
    "sources": [
     {
      "name": "BBC World",
-     "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss"
+     "url": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "name": "Atlantic Council",
+     "url": "https://www.atlanticcouncil.org/dispatches/the-long-economic-tail-of-precision-military-strikes-against-cuba/"
+    },
+    {
+     "name": "Engelsberg Ideas",
+     "url": "https://engelsbergideas.com/notebook/how-far-will-trump-go-in-cuba/"
     },
     {
      "name": "Al Jazeera",
-     "url": "https://www.aljazeera.com/news/2027/1/1/iranian-foreign-minister-says-tehran-ready-for-war-as-us-mulls-next-steps?traffic_source=rss"
+     "url": "https://www.aljazeera.com/news/2027/1/1/kim-jong-un-urges-cuba-to-safeguard-its-sovereignty-following-us-strikes?traffic_source=rss"
     }
    ]
   },
   {
-   "title": "Washington tightens its hold on Latin America",
+   "title": "Lebanon loses its UN buffer as Hezbollah loses an ally",
    "points": [
-    "After US strikes on Havana, Cuba suspended diplomatic ties, yet its president calls for respectful dialogue.",
-    "Cuba was already cut off: it lost Venezuela's oil after the US seized Maduro, and Mexico reduced its shipments under US pressure.",
-    "Argentina's and Colombia's leaders applauded the strikes. The African Union and several African states objected.",
-    "Bigger picture: most of Latin America's elected governments are now right-wing, and many are friendly to Washington, Foreign Affairs notes."
+    "The Security Council voted to withdraw its peacekeepers from Lebanon in phases, starting in January 2027.",
+    "Nabih Berri, parliament speaker and Hezbollah's partner for decades, now sides with a government that wants the group disarmed.",
+    "The break came in March 2026, when Hezbollah joined the US-Israeli war with Iran and Berri's ministers voted to declare its arms illegal.",
+    "Claude's reading: Hezbollah is losing political cover at home just as the outside force between it and Israel departs."
    ],
-   "watch": "Whether Cuba and the US start talking, or the US strikes again.",
+   "watch": "The first phase of the withdrawal in January. It is due to be complete by the end of 2027.",
    "sources": [
     {
-     "name": "Foreign Affairs",
-     "url": "https://www.foreignaffairs.com/cuba/how-lose-latin-america"
+     "name": "Responsible Statecraft",
+     "url": "https://responsiblestatecraft.org/us-israel-lebanon-agreement/"
     },
     {
-     "name": "France 24",
-     "url": "https://www.france24.com/en/americas/20261231-cuba-calls-for-respectful-dialogue-with-us-deploys-anti-aircraft-guns-in-havana"
-    },
-    {
-     "name": "DW",
-     "url": "https://www.dw.com/en/african-states-condemn-us-strikes-on-cuba/a-80319339?maca=en-rss-en-world-4025-rdf"
+     "name": "New Lines",
+     "url": "https://newlinesmag.com/argument/nabih-berris-break-with-hezbollah/"
     }
    ]
   },
   {
-   "title": "What the Cuba strikes mean for Taiwan divides analysts",
+   "title": "Russia's pressure on Europe moves into data and information",
    "points": [
-    "One view in The Diplomat: Beijing gains most, as the US risks another long conflict and deeper division at home.",
-    "The Atlantic Council argues that the strikes won't change China's approach to Taiwan, but softer US words might.",
-    "The US and Chinese leaders met four times in 2026, a record. Washington has held back a $14 billion arms sale to Taiwan.",
-    "Bigger picture: some commentators fear that repeated US shows of force make it easier for other great powers to do the same."
+    "A fake transcript of a talk between the French and British leaders is the latest sign of a growing information war, the Atlantic Council says.",
+    "Russia budgeted $1.8 billion for state media and propaganda in 2026, and that is only the visible part.",
+    "A second analysis warns that software with Kremlin links can enter company supply chains unnoticed and supply data for attacks.",
+    "Bigger picture: the author sees a story being built that could justify military action, as before the 2022 invasion of Ukraine."
+   ],
+   "watch": "Whether Europe starts to check software suppliers for Kremlin links as closely as it protects power and telecoms.",
+   "sources": [
+    {
+     "name": "Atlantic Council",
+     "url": "https://www.atlanticcouncil.org/blogs/ukrainealert/europe-must-act-to-defend-against-russias-escalating-information-war/"
+    }
+   ]
+  },
+  {
+   "title": "Civic freedom shrinks worldwide as Nigeria nears its election",
+   "points": [
+    "The CIVICUS Monitor downgraded 12 countries in its 2026 report. For the first time in nine years, none improved.",
+    "Nigeria scores 40 out of 100 and stays in the repressed group for the eighth year running.",
+    "Organising there has moved online, which gives activists some shelter and also exposes them to digital repression.",
+    "Bigger picture: the report counts 3,888 documented violations of civic freedoms across 194 countries and territories in a year."
+   ],
+   "watch": "Nigeria's general election in January 2027, and how free campaigning online remains until then.",
+   "sources": [
+    {
+     "name": "Global Voices",
+     "url": "https://globalvoices.org/2026/12/29/in-nigerias-repressed-civic-space-online-organizing-offers-both-refuge-and-risk-ahead-of-elections/"
+    }
+   ]
+  },
+  {
+   "title": "Europe ends 2026 rich in trade and short of influence",
+   "points": [
+    "Responsible Statecraft argues that the EU stayed a spectator in the year's biggest conflicts.",
+    "It blames more than weak armies and 27 disagreeing members: leaders let ideology take the place of diplomacy.",
+    "Its main example is the war on Iran, where Germany's chancellor declined to lecture allies on international law.",
+    "Bigger picture: the author sees a widening gap between Europe's economic weight and its say in war and peace."
    ],
    "watch": null,
    "sources": [
     {
-     "name": "Atlantic Council",
-     "url": "https://www.atlanticcouncil.org/dispatches/the-cuba-strikes-wont-change-chinas-approach-to-taiwan-but-trumps-words-might/"
-    },
-    {
-     "name": "The Diplomat",
-     "url": "https://thediplomat.com/2027/01/what-the-us-strike-on-cuba-means-for-taiwan/"
-    }
-   ]
-  },
-  {
-   "title": "Ukraine's truce largely holds while the war spreads outward",
-   "points": [
-    "The 48-hour truce is largely holding, though each side accuses the other of violations. A third is due in early January.",
-    "Both sides freed 350 more prisoners each, part of the largest exchange of the war.",
-    "The front line barely moves, but the war has reached Poland, Finland, Romanian waters and a Libyan port in two months.",
-    "Bigger picture: Geopolitical Monitor argues that this stalemate is unstable, because the war widens faster than diplomacy can follow."
-   ],
-   "watch": "Possible peace talks in January.",
-   "sources": [
-    {
-     "name": "Geopolitical Monitor",
-     "url": "https://www.geopoliticalmonitor.com/the-ukraine-war-is-spreading-faster-than-diplomacy-can-follow/"
-    },
-    {
-     "name": "France 24",
-     "url": "https://www.france24.com/en/europe/20261231-russia-and-ukraine-swap-hundreds-more-prisoners-on-first-day-of-new-year-ceasefire"
-    }
-   ]
-  },
-  {
-   "title": "US trade walls rise against Canada and China alike",
-   "points": [
-    "US tariffs on Canadian cars and core parts go from 25% to 35% within about a week, after trade talks failed.",
-    "A new US law bans Chinese cars until at least 2042, and copper imports now face a 15% tariff.",
-    "Canada, the US and Mexico share one of the world's most integrated car industries, so disruption and job losses are feared.",
-    "Claude's reading: Washington now uses national security to justify trade barriers against an ally and a rival at once."
-   ],
-   "watch": "How Ottawa and Beijing respond.",
-   "sources": [
-    {
-     "name": "The Guardian",
-     "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts"
-    },
-    {
-     "name": "BBC World",
-     "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss"
-    }
-   ]
-  },
-  {
-   "title": "The UN shrinks as its missions and aid are cut back",
-   "points": [
-    "The General Assembly passed a trimmed budget of $3.39 billion for 2027. The choice of a new Secretary-General is still open.",
-    "Its peacekeepers are leaving southern Lebanon after nearly 50 years, with no clear plan for what follows.",
-    "In Kenya, a funding gap could disrupt food aid for more than 625,000 refugees from March 2027.",
-    "Claude's reading: these are separate decisions, but together they show a UN with less money and less presence on the ground."
-   ],
-   "watch": "Who the Security Council's permanent members choose to lead the UN.",
-   "sources": [
-    {
-     "name": "UN News",
-     "url": "https://news.un.org/feed/view/en/story/2026/12/1169093"
-    },
-    {
-     "name": "Al Jazeera",
-     "url": "https://www.aljazeera.com/news/2027/1/1/kenya-aid-cuts-deepen-refugee-hunger?traffic_source=rss"
-    }
-   ]
-  },
-  {
-   "title": "Big powers settle into Madagascar after its uprising",
-   "points": [
-    "Youth protests over water and power cuts brought down the president in 2025, and an army colonel took over.",
-    "Russia, the US, France, China and the IMF have since all found a place on the island.",
-    "The young people who started the change have not, African Arguments writes.",
-    "Bigger picture: the author argues that domestic politics, more than foreign policy, explains how the outside powers got in."
-   ],
-   "watch": "The elections promised within two years of October 2025.",
-   "sources": [
-    {
-     "name": "African Arguments",
-     "url": "https://africanarguments.org/2026/12/madagascar-the-new-crossroads/?utm_source=rss&utm_medium=rss&utm_campaign=madagascar-the-new-crossroads"
+     "name": "Responsible Statecraft",
+     "url": "https://responsiblestatecraft.org/european-foreign-policy-2026/"
     }
    ]
   }
  ],
  "items": [
   {
-   "url": "https://news.un.org/feed/view/en/story/2026/12/1169092",
-   "title": "Refugee and migrant deaths at sea rise despite fewer crossings",
-   "source": "unnews",
-   "topic": "world",
-   "published": 1798718400,
-   "key": "1e55cb7ff3b3",
+   "url": "https://solar.lowtechmagazine.com/2015/12/fruit-walls-urban-farming-in-the-1600s/",
+   "title": "Fruit Walls: Urban Farming in the 1600s",
+   "source": "lowtech",
+   "topic": "tech",
+   "published": 1798775467,
+   "key": "07a41a65d759",
    "visual": false,
+   "from": "2015",
    "rank": 1,
-   "teaser": "At least 4,400 people were reported dead or missing on six sea routes in 2026.",
-   "summary": "The UN refugee agency counted at least 4,400 refugees and migrants dead or missing on six major maritime routes in 2026, almost 90 a week. It says the real toll is probably higher. Arrivals fell on many routes, yet deaths rose in the Mediterranean, the Western Africa Atlantic and South and Southeast Asia. UNHCR points to unseaworthy boats, smugglers, gaps in search and rescue, and border measures that push people onto longer routes."
+   "teaser": "From 2015: how thick walls ripened peaches in cold climates without any fuel",
+   "summary": "A thick, south-facing wall stores the sun's heat by day and releases it at night, which lets Mediterranean fruit ripen further north. The peach walls of Montreuil near Paris were reportedly 8 to 12°C warmer than their surroundings. By the 1870s they ran for over 600 km. Costly upkeep and fruit brought by rail from the south ended the practice in the late 1800s. The contrast: heated greenhouse tomatoes and peppers take about 40 MJ per kg, and glass loses heat far faster than a wall.",
+   "points": [
+    "A thick, south-facing wall stores the sun's heat by day and releases it at night, which lets Mediterranean fruit ripen further north.",
+    "The peach walls of Montreuil near Paris were reportedly 8 to 12°C warmer than their surroundings. By the 1870s they ran for over 600 km.",
+    "Costly upkeep and fruit brought by rail from the south ended the practice in the late 1800s.",
+    "The contrast: heated greenhouse tomatoes and peppers take about 40 MJ per kg, and glass loses heat far faster than a wall."
+   ],
+   "watch": null
   },
   {
-   "url": "https://www.archdaily.com/1190532/bangladeshs-floating-schools-from-prototype-to-social-infrastructure",
-   "title": "Bangladesh's Floating Schools: From Prototype to Social Infrastructure",
-   "source": "archdaily",
-   "topic": "architecture",
-   "published": 1798529400,
-   "key": "8d4bd32e6dab",
+   "url": "https://www.rusi.org/explore-our-research/publications/commentary/can-mauritania-stay-neutral",
+   "title": "Can Mauritania Stay Neutral?",
+   "source": "rusi",
+   "topic": "world",
+   "published": 1797897600,
+   "key": "b63657559877",
    "visual": false,
    "rank": 2,
-   "teaser": "In flooded Bangladesh, the school is a boat that comes to the children.",
-   "summary": "The non-profit Shidhulai Swanirvar Sangstha, founded by architect Mohammed Rezwan, moved schools onto boats when floods kept children away. The idea has grown into a network of mobile community services. The approach accepts rising water and lets essential services travel with it. ArchDaily returns to a project it first covered in 2012."
+   "teaser": "How the last Sahel state on good terms with everyone could stay that way",
+   "summary": "Mauritania still works with all sides in the Sahel, while Mali's war next door brings civilian deaths and Russian forces close. It is exposed: about 290,000 refugees live in its east, and about 70% of its livestock graze in Mali. The author's advice is to turn neutrality into a service, with Nouakchott as a venue for talks that every side needs. Narrow security deals and a charter across parties would make the balance last beyond one president.",
+   "points": [
+    "Mauritania still works with all sides in the Sahel, while Mali's war next door brings civilian deaths and Russian forces close.",
+    "It is exposed: about 290,000 refugees live in its east, and about 70% of its livestock graze in Mali.",
+    "The author's advice is to turn neutrality into a service, with Nouakchott as a venue for talks that every side needs.",
+    "Narrow security deals and a charter across parties would make the balance last beyond one president."
+   ],
+   "watch": "The succession in 2029, when President Ghazouani reaches the limit of two terms."
   },
   {
-   "url": "https://www.optimistdaily.com/2026/12/scotland-becomes-first-uk-nation-to-mandate-swift-bricks-in-all-new-homes-2/",
-   "title": "Scotland becomes first UK nation to mandate swift bricks in all new homes",
-   "source": "optimist",
-   "topic": "hopeful",
-   "published": 1798675248,
-   "key": "f191103814ba",
+   "url": "https://bamboou.com/handcrafting-a-bamboo-lamp-inspired-by-the-magnolia-flower/",
+   "title": "Handcrafting a Bamboo Lamp Inspired by the Magnolia Flower",
+   "source": "bamboou",
+   "topic": "architecture",
+   "published": 1798775467,
+   "key": "007637acb738",
    "visual": false,
+   "from": "2025",
    "rank": 3,
-   "teaser": "A hollow brick in the wall gives swifts a safe nest that lasts as long as the house.",
-   "summary": "Members of the Scottish Parliament voted to require swift bricks in all new dwellings where reasonably practical and appropriate. The hollow bricks are built into walls and look almost identical to ordinary facing bricks, with a small entrance hole for nesting birds. They need no regular maintenance and can last as long as the building. The amendment came from Scottish Green MSP Mark Ruskell, who says swifts are becoming rarer everywhere."
+   "teaser": "From 2025: what a lighting designer learned from petals that would not open",
+   "summary": "The first bamboo petals were thin with rounded edges. They looked flat and did not open naturally. The advice that fixed it: copy the structure underneath a magnolia petal, and the look follows. She used two light, smooth bamboos that bend well, Gigantochloa pruriens and Gigantochloa atroviolacea, shaped over styrofoam and cardboard. Rushing the bending caused failures. With more time she would add further petals and layers.",
+   "points": [
+    "The first bamboo petals were thin with rounded edges. They looked flat and did not open naturally.",
+    "The advice that fixed it: copy the structure underneath a magnolia petal, and the look follows.",
+    "She used two light, smooth bamboos that bend well, Gigantochloa pruriens and Gigantochloa atroviolacea, shaped over styrofoam and cardboard.",
+    "Rushing the bending caused failures. With more time she would add further petals and layers."
+   ],
+   "watch": null
   },
   {
-   "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-   "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
-   "source": "bbc",
-   "topic": "world",
-   "published": 1798748131,
-   "key": "201de138a446",
+   "url": "https://www.anthropocenemagazine.org/2026/12/farming-cacao-with-birds-bats-and-bugs-could-save-the-amazon/?utm_source=rss&utm_medium=rss&utm_campaign=farming-cacao-with-birds-bats-and-bugs-could-save-the-amazon",
+   "title": "Scientists just found a sweet spot between chocolate and rainforests",
+   "source": "anthropocene",
+   "topic": "tech",
+   "published": 1797598817,
+   "key": "b4e666af16f4",
    "visual": false,
    "rank": 4,
-   "teaser": "Kyiv had a night without sirens as a 48-hour truce held into New Year's Eve.",
-   "summary": "The ceasefire between Russia and Ukraine appeared to hold overnight, with no air raid sirens or reported frontline clashes. It runs until the evening of 1 January and is the second of three 48-hour holiday truces, with the third due in early January. A swap of 1,400 prisoners over two days, described as the largest exchange so far, is under way. Deadly strikes by both sides came just before the truce."
+   "teaser": "How much shade cacao needs, measured on 28 farms in the Peruvian Amazon",
+   "summary": "Birds and bats eat cacao pests, and more trees bring more of them. In some cases this doubled the yield. Going from 15% to 80% tree cover quadrupled fruit set, tripled soil potassium and lowered peak heat in soil and air. On the farm itself, yields began to fall above about 30% cover, because the crop lacked light. Best balance: trees of varied height on the farm, within a landscape about 80% wooded, over half of it managed orchards or timber. The study covers Peru only. Its authors expect the pattern to hold for coffee, rubber and vanilla.",
+   "points": [
+    "Birds and bats eat cacao pests, and more trees bring more of them. In some cases this doubled the yield.",
+    "Going from 15% to 80% tree cover quadrupled fruit set, tripled soil potassium and lowered peak heat in soil and air.",
+    "On the farm itself, yields began to fall above about 30% cover, because the crop lacked light.",
+    "Best balance: trees of varied height on the farm, within a landscape about 80% wooded, over half of it managed orchards or timber.",
+    "The study covers Peru only. Its authors expect the pattern to hold for coffee, rubber and vanilla."
+   ],
+   "watch": null
   },
   {
-   "url": "https://news.mongabay.com/2026/12/this-is-indigenous-sovereignty-at-work-a-new-model-for-conservation-in-canadas-north/",
-   "title": "‘This is Indigenous sovereignty at work’: A new model for conservation in Canada’s North",
-   "source": "mongabay",
-   "topic": "land",
-   "published": 1798720111,
-   "key": "aae03bab2128",
+   "url": "https://ecfr.eu/article/staying-on-track-how-the-eu-can-make-the-lobito-corridor-outlast-angolas-succession/",
+   "title": "Staying on track: How the EU can make the Lobito Corridor outlast Angola’s succession",
+   "source": "ecfr",
+   "topic": "world",
+   "published": 1797863008,
+   "key": "9bcd94cbb8a2",
    "visual": false,
    "rank": 5,
-   "teaser": "Twenty-one Indigenous governments share a 10-year deal in place of short grants.",
-   "summary": "The Northwest Territories is trying project finance for permanence, which pools long-term public and private money for community-led and Indigenous-led conservation. The 10-year agreement was signed in November 2024 by 21 Indigenous governments, the federal and territorial governments, and private philanthropies led by the Pew Charitable Trusts. Dahti Tsetso, who is Tłı̨chǫ Dene, heads the trust that runs it. The model aims to replace small grants that expire every few years.",
+   "teaser": "Why a change of leader in Angola matters for copper, rail and Europe",
+   "summary": "Angola's ruling party chose interior minister Manuel Homem as its candidate. President Lourenço must go but keeps the party leadership. Such a split in power last came in 2017, and Lourenço then quickly dismantled his predecessor's influence. At stake is the Lobito Corridor through Angola, DR Congo and Zambia, for which Europe has mobilised over €2 billion. The author urges the EU to build ties beyond the presidency and to prepare for a disputed vote.",
    "points": [
-    "21 Indigenous governments share C$375 million over 10 years: C$300 million federal, C$75 million from donors.",
-    "Indigenous partners control the decisions. Drafting the deal together took about two years.",
-    "Year one: C$18.4 million spent, and 22,000 sq km of protected area from the Tłı̨chǫ government.",
-    "No ecological results are reported yet, and one person interviewed says caribou are at their lowest numbers ever."
+    "Angola's ruling party chose interior minister Manuel Homem as its candidate. President Lourenço must go but keeps the party leadership.",
+    "Such a split in power last came in 2017, and Lourenço then quickly dismantled his predecessor's influence.",
+    "At stake is the Lobito Corridor through Angola, DR Congo and Zambia, for which Europe has mobilised over €2 billion.",
+    "The author urges the EU to build ties beyond the presidency and to prepare for a disputed vote."
    ],
-   "watch": null
+   "watch": "Angola's general election, expected in August 2027, and what Homem says about the corridor."
   },
   {
-   "url": "https://spectrum.ieee.org/engineering-milestones-in-2027",
-   "title": "11 Engineering Milestones to Expect in 2027",
-   "source": "spectrum",
+   "url": "https://smarthomescene.com/guides/home-assistant-helpers-explained-what-each-does-how-to-use-it/",
+   "title": "Home Assistant Helpers Explained: What Each Does & How to Use It",
+   "source": "smarthomescene",
    "topic": "tech",
-   "published": 1798642803,
-   "key": "1d9594aaa21e",
+   "published": 1797842878,
+   "key": "e42850725ad7",
    "visual": false,
    "rank": 6,
-   "teaser": "Two fusion reactors may pass a long-sought test, and the leap second is on its way out.",
-   "summary": "IEEE Spectrum lists engineering milestones to watch in 2027. Commonwealth Fusion Systems plans to switch on its Sparc test reactor in Massachusetts, which could be the first from a commercial company to show net energy. The Chinese Academy of Sciences expects self-sustaining ignition at its EAST reactor. The list also covers the end of the leap second, added 27 times since 1972, as each addition risks crashing electronic systems."
-  },
-  {
-   "url": "https://www.geopoliticalmonitor.com/sea-lion-oil-project-rekindles-the-falklands-dispute/",
-   "title": "Sea Lion Oil Project Rekindles the Falklands Dispute",
-   "source": "geomonitor",
-   "topic": "world",
-   "published": 1798552474,
-   "key": "d4040a155f64",
-   "visual": false,
-   "rank": 7,
-   "teaser": "Drilling could begin in March 2027, and Argentina is fighting it in the courts.",
-   "summary": "The Sea Lion project would be the first commercial oil development in Falklands waters, and drilling could begin in March 2027. Argentina is contesting it through courts, economic penalties and regional diplomacy. On 4 December 2026 the presidents of the Mercosur bloc backed its sovereignty claim. Britain's position rests on self-determination: in a 2013 referendum, 99.8 per cent of voters chose to remain a British Overseas Territory.",
+   "teaser": "A map of all 39 helpers, with the few that do most of the work",
+   "summary": "Helpers either store a value, such as toggles, numbers and timers, or calculate one from other sensors, such as trends and averages. The most useful: the toggle, the dropdown for house modes, the timer and the template helper. History stats only look back as far as the recorder keeps data, which is 10 days by default. A sum turns unknown if one source is unknown, and min/max needs sensors with matching units. A timer that runs out while Home Assistant is off does not fire its finished event at the next start.",
    "points": [
-    "The field holds an estimated 1.7 billion barrels in place. Israel's Navitas owns 65% and Britain's Rockhopper 35%.",
-    "On 28 November the sea tribunal in Hamburg refused, 18 to 3, to halt the project.",
-    "Argentina is turning to sanctions instead: over 65 companies and funds face proceedings. Halliburton and SLB have ruled out working on it.",
-    "The author expects more pressure, short of force, before Argentina's 2027 election."
-   ],
-   "watch": "21 March 2027, the earliest date for drilling."
-  },
-  {
-   "url": "https://www.archdaily.com/1042422/shamballa-opens-in-italy-as-a-3d-printed-research-site-exploring-self-sufficient-sustainable-living",
-   "title": "Shamballa Research Site Explores Self-Sufficient Living and Large Scale 3D Printing in Italy",
-   "source": "archdaily",
-   "topic": "architecture",
-   "published": 1798176600,
-   "key": "3f049d66e732",
-   "visual": false,
-   "rank": 8,
-   "teaser": "A farm printed on site is the centrepiece of an open-air laboratory for living.",
-   "summary": "Shamballa is an 8-hectare research site in the hills of Emilia-Romagna, opened in June 2026 by the 3D printing company WASP and the botanical perfumery Olfattiva. Its centrepiece is Itaca, a self-sufficient farm built with 3D printing and designed as a replicable model. The site also has a makers' laboratory, a medicinal garden, automated gardens and rainwater harvesting. WASP develops printers that can build full-sized homes from local materials such as raw earth and clay.",
-   "points": [
-    "The walls are printed from natural lime and a low-carbon binder, with rice husk and natural insulation added.",
-    "Wiring and radiant heating go in during printing, which saves time and cost.",
-    "Around it grow about 500 old-variety fruit trees and 50,000 aromatic and medicinal plants.",
-    "The makers claim a \"near-zero\" cost. The article gives no figures to check that."
+    "Helpers either store a value, such as toggles, numbers and timers, or calculate one from other sensors, such as trends and averages.",
+    "The most useful: the toggle, the dropdown for house modes, the timer and the template helper.",
+    "History stats only look back as far as the recorder keeps data, which is 10 days by default.",
+    "A sum turns unknown if one source is unknown, and min/max needs sensors with matching units.",
+    "A timer that runs out while Home Assistant is off does not fire its finished event at the next start."
    ],
    "watch": null
   },
   {
-   "url": "https://www.theguardian.com/world/2026/dec/31/30-years-anc-domination-south-african-politics-fading",
-   "title": "After 30 years, is the ANC’s domination of South African politics fading?",
-   "source": "guardian",
-   "topic": "world",
-   "published": 1798696844,
-   "key": "20ed6ef775f0",
-   "visual": false,
-   "rank": 9,
-   "teaser": "The party of Mandela is losing its grip after three decades in power.",
-   "summary": "The African National Congress did badly again in South Africa's local elections in November. Voters were fed up with water and power cuts, potholes and uncollected rubbish, on top of crime, unemployment and corruption allegations. The party chooses a new leader in 2027. So far it has been unable to make the changes needed to recover."
-  },
-  {
-   "url": "https://www.optimistdaily.com/2026/12/from-past-due-to-forgiven-inside-north-carolinas-massive-medical-debt-reset-2/",
-   "title": "From past-due to forgiven: inside North Carolina’s massive medical debt reset",
-   "source": "optimist",
-   "topic": "hopeful",
-   "published": 1798675254,
-   "key": "cb08538b8de0",
-   "visual": false,
-   "rank": 10,
-   "teaser": "All 99 hospitals signed up, and they also agreed to stop new debts building up.",
-   "summary": "About 2.5 million people in North Carolina have had medical debt erased under an agreement between the state and its hospitals. All 99 hospitals agreed to stop collecting certain debts going back to 2014. They also committed to discounting care automatically for patients who qualify for financial assistance. One of those helped, Dawn Daly-Mack, was a nurse at the same hospital that was trying to collect a $459 bill from her."
-  },
-  {
-   "url": "https://news.mongabay.com/short-article/2026/12/rohingya-refugees-in-bangladesh-use-traditional-agroforestry-to-restore-degraded-landscapes/",
-   "title": "Rohingya refugees in Bangladesh use traditional agroforestry to restore degraded landscapes",
-   "source": "mongabayaf",
-   "topic": "land",
-   "published": 1797566214,
-   "key": "32039eec8f1b",
-   "visual": false,
-   "rank": 11,
-   "teaser": "Refugee farmers are rebuilding stripped hillsides with their ancestors' tree gardens.",
-   "summary": "More than 1,500 hectares of protected forest in Cox's Bazar were cleared after the Rohingya influx of 2017, which led to landslides. Refugee families are now planting layered agroforestry plots that combine fast-growing species, deep-rooted native trees and fruit crops. The plots fight erosion and add food as international aid is cut. UN agencies are working with this traditional Rohingya knowledge."
-  },
-  {
-   "url": "https://www.visualcapitalist.com/ranked-fastest-growing-and-shrinking-jobs-by-2032/",
-   "title": "Ranked: The Fastest-Growing and Shrinking Jobs by 2032",
-   "source": "visualcapitalist",
-   "topic": "world",
-   "published": 1798714919,
-   "key": "72da87f61a9b",
-   "visual": true,
-   "rank": 12,
-   "teaser": "Security and automation roles lead, while web developers join the shrinking list.",
-   "summary": "This chart ranks the 20 fastest-growing and 20 fastest-shrinking jobs from 2027 to 2032, using World Economic Forum data. Security management specialists lead projected growth at 44 per cent, followed by process automation at 43 per cent. Postal workers face the steepest fall, at 30 per cent, and web developers fall 22 per cent. The projections rest on a 2026 survey of more than 1,500 large employers."
-  },
-  {
-   "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
-   "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
-   "source": "bbc",
-   "topic": "world",
-   "published": 1798714357,
-   "key": "1e6b3f29fffb",
-   "visual": false,
-   "rank": 13,
-   "teaser": "The strike hit a hotel in Gedaref where Al Jazeera staff were staying.",
-   "summary": "Al Jazeera says its cameraman Al-Tayeb Hassan was killed in a drone attack on the Al-Rabwa hotel in Gedaref, near Sudan's border with Ethiopia. A colleague in Khartoum said one drone hit Hassan's room and a second struck as others tried to evacuate him. Al Jazeera, citing Sudanese military sources, said the drone belonged to the paramilitary Rapid Support Forces, which had not commented. The civil war has killed at least 150,000 people since April 2023."
-  },
-  {
-   "url": "https://restofworld.org/2026/ai-glacier-disaster-warning-himalayas/?utm_source=rss&utm_medium=rss&utm_campaign=feeds",
-   "title": "When glaciers collapse, minutes matter. Can AI improve disaster warnings?",
-   "source": "restofworld",
-   "topic": "tech",
-   "published": 1798628400,
-   "key": "a67c3bfa9401",
-   "visual": false,
-   "rank": 14,
-   "teaser": "Sensors, AI forecasts and local knowledge could buy Himalayan villages precious time.",
-   "summary": "Floods in Nepal and Tibet killed nearly 1,500 people in 2026, with more than 5,000 reported missing. The Himalayas hold over 90,000 glaciers, and mountain weather is hard for conventional models to forecast. This piece looks at whether better sensors and AI forecasting, combined with traditional knowledge, can improve warnings for the communities below.",
-   "points": [
-    "In the 2026 Nepal disaster, text alerts came 38 minutes after the glacier fell.",
-    "One station reports daily snow or rain above 4,000 m, for a river headwater region of 566,000 sq km.",
-    "The author, a mountain climate scientist, proposes pressure sensors on lake beds, which weigh snowfall and could flag avalanches.",
-    "AI forecasts already gave up to four weeks' monsoon notice to about 38 million farmers in India.",
-    "Limits: AI trained on past events may fail in a warmer climate. This is an opinion piece."
-   ],
-   "watch": null
-  },
-  {
-   "url": "https://www.archdaily.com/1017261/why-architects-keep-returning-to-lime",
-   "title": "Why Architects Keep Returning to Lime",
-   "source": "archdaily",
-   "topic": "architecture",
-   "published": 1798097400,
-   "key": "6b43ff5031c6",
-   "visual": false,
-   "rank": 15,
-   "teaser": "The binder behind Roman aqueducts still earns its place in walls and plasters.",
-   "summary": "ArchDaily traces the use of lime in building over thousands of years and across many cultures. Ancient Egyptians mixed quicklime with water for their pyramids around 4000 BC, according to the article, and lime mortars were used in the Great Wall of China. The Pont du Gard aqueduct in southern France used a mortar based on hydraulic lime. Architects value the material for its workability, adhesion, waterproofing and durability in mortars and plasters."
-  },
-  {
-   "url": "https://news.un.org/feed/view/en/story/2026/12/1169088",
-   "title": "UN upholds commitment to Lebanon as peacekeeping force prepares to withdraw",
-   "source": "unnews",
-   "topic": "world",
-   "published": 1798632000,
-   "key": "150a274c4578",
-   "visual": false,
-   "rank": 16,
-   "teaser": "Almost 50 years of peacekeeping is ending with no clear plan for what follows.",
-   "summary": "The UN says it will keep supporting Lebanon after its peacekeeping force, UNIFIL, departs. The mission was set up nearly 50 years ago and is deployed in the south, along the border with Israel. Jean Arnault, temporary head of the UN political office in Lebanon, said its mandate is ending \"without a clear vision of what will follow\". Part of southern Lebanon remains occupied and hundreds of thousands of people are still displaced."
-  },
-  {
-   "url": "https://news.mongabay.com/2026/12/study-in-rwanda-and-tanzania-develops-a-more-equitable-way-to-count-trees/",
-   "title": "Study in Rwanda and Tanzania develops a ‘more equitable’ way to count trees",
-   "source": "mongabayaf",
-   "topic": "land",
-   "published": 1798512824,
-   "key": "69a5c8dd06db",
-   "visual": false,
-   "rank": 17,
-   "teaser": "Machine learning on satellite images picks out single trees, even on small farms.",
-   "summary": "Rwanda and Tanzania both want more trees to restore deforested land and fight climate change, but first need to know how many they have. A study in the Journal of Remote Sensing used machine learning on satellite images to count individual trees, a hard task because canopies blur together. The authors say earlier satellite inventories were closer to educated guesses. Better counts could direct planting to the areas where trees would help most.",
-   "points": [
-    "The model counted about 5.25 billion trees: 213 million in Rwanda and 5 billion in Tanzania.",
-    "About 51% stand outside land classed as forest, which matters for farms with trees.",
-    "Free Sentinel satellite images did nearly as well as paid ones.",
-    "An outside expert notes that the method estimates trees per patch and does not count each one."
-   ],
-   "watch": null
-  },
-  {
-   "url": "https://www.optimistdaily.com/2026/12/climate-attribution-science-just-changed-the-rules-for-fossil-fuel-lawsuits-2/",
-   "title": "Climate attribution science just changed the rules for fossil fuel lawsuits",
-   "source": "optimist",
-   "topic": "hopeful",
-   "published": 1798675218,
-   "key": "52be0493177d",
-   "visual": false,
-   "rank": 18,
-   "teaser": "A new method ties the emissions of single firms to particular heat waves and floods.",
-   "summary": "A peer-reviewed study in Earth's Future links the emissions of individual fossil fuel companies to specific extreme weather events. Christopher Callahan of Indiana University ran more than 150 simulations across eight climate models. The work found that fossil fuel firms made the 2021 Pacific Northwest heat wave 31 per cent more likely, and Pakistan's extreme rainfall of 2022 seven per cent more likely. The industry has long argued in court that causation cannot be proved."
-  },
-  {
-   "url": "https://news.un.org/feed/view/en/story/2026/12/1169090",
-   "title": "Ebola outbreak surpasses 14,000 cases and 7,000 deaths in DR Congo",
-   "source": "unnews",
-   "topic": "world",
-   "published": 1798632000,
-   "key": "1627b754ec7f",
-   "visual": false,
-   "rank": 19,
-   "teaser": "DR Congo's Ebola outbreak has killed more than 7,000 people since April.",
-   "summary": "Congolese health authorities count over 14,000 confirmed cases and 7,184 deaths across eight provinces. About half of those infected die, and 297 frontline health workers have caught the Bundibugyo strain. Insecurity, displacement, strikes by health workers and resistance to treatment centres hamper the response. The latest report adds a new affected zone, Kamango in North Kivu."
-  },
-  {
-   "url": "https://naturalbuildingblog.com/a-natural-family-home-in-vietnam/",
-   "title": "A Natural Family Home in Vietnam",
-   "source": "naturalbuilding",
-   "topic": "architecture",
-   "published": 1798141940,
-   "key": "cb28aba3de16",
-   "visual": false,
-   "rank": 20,
-   "teaser": "A Vietnamese couple left the city and built a lakeside home of old wood and clay.",
-   "summary": "Le Tuan Kiet and his wife built their house among black acacia trees beside a lake. Walls of straw-mixed clay on bamboo frames kept materials cheap and close to hand. The main structure took a year, and they spent three more making the interiors by hand. The clay kitchen also warms the whole house."
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/31/turkiye-expects-return-to-f-35-programme-after-removal-of-s-400s?traffic_source=rss",
-   "title": "Turkiye expects return to F-35 programme after removal of S-400s",
-   "source": "aljazeera",
-   "topic": "world",
-   "published": 1798716544,
-   "key": "7f907e6a871e",
-   "visual": false,
-   "rank": 21,
-   "teaser": "The Russian missiles have left, which could end a long dispute between NATO allies.",
-   "summary": "Turkiye's defence ministry says its Russian-made S-400 air defence systems have left the country, in a transfer that began on 24 December 2026. It expects the United States to lift sanctions and restrictions as soon as possible. Buying the S-400s led to Ankara's removal from the F-35 fighter programme, where it was both a buyer and a manufacturer. The ministry would not name the destination, citing security reasons."
-  },
-  {
-   "url": "https://www.canarymedia.com/articles/clean-energy/10-charts-us-energy-transition",
-   "title": "Where the US stands on clean energy, in 10 charts",
-   "source": "canary",
-   "topic": "tech",
-   "published": 1798619400,
-   "key": "beacf557741e",
-   "visual": false,
-   "rank": 22,
-   "teaser": "For a whole month, American solar panels made more power than coal plants did.",
-   "summary": "Canary Media sums up the US energy transition in 2026 with 10 charts. In March, renewables generated more electricity than natural gas plants over a month for the first time. In May, solar alone passed coal over a month, also a first. The charts cover setbacks too, including a slump in electric vehicles after federal incentives were ended.",
-   "points": [
-    "Renewables beat gas over a whole month for the first time in March. Solar alone beat coal in May.",
-    "Wind, solar and batteries made up over 90% of recently added capacity.",
-    "Data centres have set off a wave of proposed gas plants, though not all will be built.",
-    "Home solar faces its worst year since 2020 after its tax credit ended. Heat pump shipments stayed strong without theirs."
-   ],
-   "watch": null
-  },
-  {
-   "url": "https://smallfarms.cornell.edu/2026/12/dont-just-plant-trees/",
-   "title": "Don’t Just Plant Trees",
-   "source": "cornell",
-   "topic": "land",
-   "published": 1797346859,
-   "key": "1f76de80c9ef",
-   "visual": false,
-   "rank": 23,
-   "teaser": "A tree-planting advocate explains how good intentions turn into failed plantings.",
-   "summary": "Trees on farms can improve soil, shade, water quality and habitat, and the author promotes them for a living. This Cornell Small Farms piece warns about plantings that fail to thrive, create unforeseen work or yield crops the grower cannot sell. Such failures also give agroforestry a bad name. The advice is aimed at anyone tempted to order more trees than they can care for.",
-   "points": [
-    "Plan for 3 to 5 years of watering, weeding, mulching and tube checks, several times a season.",
-    "Garden scale works and machine scale works. The middle, too big for hand tools and too small for machines, is where growers get overwhelmed.",
-    "Find the buyer before planting. Chestnuts at $9 to 10 a pound sell in 50 to 100 lb orders, and that price won't hold for 50,000 lb.",
-    "Trees take 5 years or more to yield well. Grow hay, vegetables or berries between the rows meanwhile.",
-    "Before buying, ask a friend to question you on where each tree goes and who will tend it."
-   ],
-   "watch": null
-  },
-  {
-   "url": "https://thediplomat.com/2026/12/myanmar-concludes-regional-peace-conferences-major-armed-groups-stay-away/",
-   "title": "Myanmar Concludes Regional Peace Conferences, Major Armed Groups Stay Away",
-   "source": "diplomat",
-   "topic": "world",
-   "published": 1798675440,
-   "key": "3ff96007b810",
-   "visual": false,
-   "rank": 24,
-   "teaser": "A national conference is set for February, but the main armed groups are absent.",
-   "summary": "Myanmar's military-backed administration held three days of regional peace talks from 28 to 30 December 2026, in nine states and regions. Major armed groups stayed away, which The Diplomat says suggests the effort will be limited in scope. The meetings were meant to prepare for a Union Peace Conference in Naypyidaw from 5 to 9 February 2027. Min Aung Hlaing, the coup leader who is now president, has pushed the talks since taking office in April."
-  },
-  {
-   "url": "https://bamboou.com/aronnyok-bamboo-guest-house-sundarbans/",
-   "title": "Aronnyok: A Cyclone-Resilient Bamboo Guest House in India",
-   "source": "bamboou",
-   "topic": "architecture",
-   "published": 1797479201,
-   "key": "d815457173ff",
-   "visual": false,
-   "rank": 25,
-   "teaser": "A bamboo guest house raised above the floods in the cyclone-hit Sundarbans.",
-   "summary": "QX Design of Kolkata built Aronnyok for the NGO Mukti on a two-acre site beside a tidal creek, about ninety kilometres south of the city. Cyclones Amphan and Yaas had both passed through, so resilience was a condition of the commission. The design lifts a village house above flood level under a big curved thatch roof. The architects tell the story in their own words.",
-   "points": [
-    "Rooms sit on splayed concrete stilts above flood level. The open ground floor is a community space.",
-    "The bamboo roof follows a Bengali curved form and is engineered for winds of 180 km/h. Lashings are fishing-net rope.",
-    "The upper floor is a shallow brick dome slab, at about a third of the cost of a normal concrete slab.",
-    "It is reported to have come through four cyclones without structural damage or leaks.",
-    "The catch: with no experienced contractor, the architects had to be on site for weeks at a time."
-   ],
-   "watch": null
-  },
-  {
-   "url": "https://www.optimistdaily.com/2026/12/period-tax-scrapped-in-pakistan-what-the-ruling-means-for-women-2/",
-   "title": "Period tax scrapped in Pakistan: what the ruling means for women",
-   "source": "optimist",
-   "topic": "hopeful",
-   "published": 1798675243,
-   "key": "96729646a55d",
-   "visual": false,
-   "rank": 26,
-   "teaser": "A court case by two young lawyers and a petition helped end an 18 per cent tax.",
-   "summary": "Pakistan's finance minister, Muhammad Aurangzeb, has announced the end of the sales tax on sanitary products, calling them daily necessities. The move follows a legal challenge by Mahnoor Omer, 25, and Ahsan Jehangir Khan, 29, who argued the charges discriminated against women. Locally made products carry an 18 per cent sales tax, and imports a further 25 per cent customs charge. The article cautions that price and distance will still keep many women from buying them."
-  },
-  {
-   "url": "https://globalvoices.org/2026/12/31/an-uneasy-calm-inside-the-cuban-city-of-matanzas-after-us-attack/",
-   "title": "An uneasy calm inside the Cuban city of Matanzas after US attack",
-   "source": "globalvoices",
-   "topic": "world",
-   "published": 1798697373,
-   "key": "48e5ab8271a3",
-   "visual": false,
-   "rank": 27,
-   "teaser": "A local reporter walks through a city of hushed voices the day after the bombs.",
-   "summary": "A reporter from Periodismo de Barrio describes Matanzas, 102 km east of Havana, a day after the US bombed the Port of Havana on 28 December 2026. Traffic and pedestrians fill the streets, and people seem more worried about the bad weather than the bombs. Police cars surround Liberty Park, where the provincial government and Communist Party have their headquarters. Officers speak in hushed voices, and an apparent calm hangs over the city."
-  },
-  {
-   "url": "https://e360.yale.edu/digest/eskimo-curlew-extinct",
-   "title": "Eskimo Curlew the First Canadian Bird to Be Declared Extinct in 100 Years",
-   "source": "e360",
-   "topic": "land",
-   "published": 1797573840,
-   "key": "14de94526f53",
-   "visual": false,
-   "rank": 28,
-   "teaser": "Once numbered in the hundreds of thousands, it was last reliably seen in 1963.",
-   "summary": "Canada's committee on endangered wildlife has declared the Eskimo curlew extinct, the country's first confirmed bird extinction in more than a century. The species once numbered in the hundreds of thousands across western Canada and Alaska. The last known bird was mistakenly shot in Barbados in 1963, and more than 50 years of searching found no others. The previous such extinction in Canada was the passenger pigeon in 1914."
-  },
-  {
-   "url": "https://newatlas.com/materials/borate-assisted-fractionation-lignin-wood/",
-   "title": "New process unlocks more value out of wood waste",
-   "source": "newatlas",
-   "topic": "tech",
-   "published": 1798689366,
-   "key": "ca6b207a46c1",
-   "visual": false,
-   "rank": 29,
-   "teaser": "A new pulping process recovers over 90% of wood's main components.",
-   "summary": "Paper mills largely burn the parts of wood they cannot use. Researchers at EPFL in Switzerland and the University of British Columbia developed a process that turns more of it into valuable chemicals. They report no significant loss of paper strength. Lignin, the natural glue in wood, can become a starting point for adhesives and resins."
-  },
-  {
-   "url": "https://globalvoices.org/2026/12/30/a-community-fighting-over-lithium-mining-in-portugal-is-using-social-media-to-gain-new-allies/",
-   "title": "A community fighting over lithium mining in Portugal is using social media to gain new allies",
-   "source": "globalvoices",
-   "topic": "world",
-   "published": 1798661580,
-   "key": "9c9c35890f2c",
-   "visual": false,
-   "rank": 30,
-   "teaser": "A Portuguese village of under 200 people is taking a lithium mine to the nation.",
-   "summary": "Residents of Covas do Barroso in northern Portugal have opposed a lithium project since 2018. Operations are due to begin in 2027, and social media has brought their campaign national attention. A public consultation in December on enlarging the mining area drew a record 21,400 responses, with results still to come. A march in Lisbon is planned for 6 February.",
-   "points": [
-    "Covas do Barroso has fewer than 200 people. Its campaign account has over 60,000 followers.",
-    "Mining is due to start in 2027, with first production a year later. The EU calls the mine a strategic project, and opponents are challenging that label at its top court.",
-    "The movement says three projects could use up to 6 million litres of water a day.",
-    "The company, Savannah, says its critics' arguments are partly or totally wrong. The article mostly quotes the movement."
-   ],
-   "watch": "The march in Lisbon on 6 February."
-  },
-  {
-   "url": "https://naturalbuildingblog.com/the-benefits-of-earth-sheltered-homes/",
-   "title": "The Benefits of Earth-Sheltered Homes",
-   "source": "naturalbuilding",
-   "topic": "architecture",
-   "published": 1797798734,
-   "key": "aab66f1b3179",
-   "visual": false,
-   "rank": 31,
-   "teaser": "A few feet down, soil keeps a steady temperature that a house can borrow all year.",
-   "summary": "Earth-sheltered homes use the stable temperature of the soil to avoid swings between heating and cooling. The article looks at examples from Icelandic turf houses to Casa Organica in Mexico, which sits under a garden. In the Australian mining town of Coober Pedy, around half the population is estimated to live underground at 73 to 77 degrees Fahrenheit. Modern designs have better waterproofing and offer more protection from wildfire, high wind and extreme heat."
-  },
-  {
-   "url": "https://reasonstobecheerful.world/bogota-barrios-vitales/",
-   "title": "How Bogotá Took Back Its Streets With Paint and Plants",
-   "source": "cheerful",
-   "topic": "hopeful",
-   "published": 1797840020,
-   "key": "0ef6a5dde3b3",
-   "visual": false,
-   "rank": 32,
-   "teaser": "Bogotá tested safer streets with paint and planters before pouring any concrete.",
-   "summary": "A dangerous junction in the San Felipe neighbourhood was changed first with paint, plants and street furniture. Barriers redirected through traffic and kept local access, inspired by Barcelona's superblocks and London's low-traffic neighbourhoods. Work began in 2020, and organisers tested proposals at local cultural events. The city also gathered feedback from 765 people in 22 activities.",
-   "points": [
-    "The city tested with paint, planters and barriers first, then made changes permanent. 765 people took part in 22 activities.",
-    "Result: 1,745 sq m of pedestrian space and 30 redesigned junctions. Speeds on inner streets fell from 17.3 to 14.3 km/h.",
-    "The awkward part: injury or fatal crashes rose from 27 to 37 in the same period. One evaluator calls the results \"very far from conclusive\"."
-   ],
-   "watch": "33 such neighbourhoods planned by 2035."
-  },
-  {
-   "url": "https://thediplomat.com/2026/12/can-indonesia-learn-from-its-nickel-experience-as-it-enters-the-ai-era/",
-   "title": "Can Indonesia Learn From Its Nickel Experience as It Enters the AI Era?",
-   "source": "diplomat",
-   "topic": "world",
-   "published": 1798694220,
-   "key": "f9f29787d0bf",
-   "visual": false,
-   "rank": 33,
-   "teaser": "Billions in investment do not guarantee that a country gains the know-how.",
-   "summary": "Indonesia has restricted nickel ore exports since 2014, with a full ban back in force since January 2020, to capture more value at home. The policy drew large foreign investment in processing. The Diplomat says it remains unclear whether the country gained the technology and expertise to build competitive industries of its own. The article warns that data centres could follow the same path, bringing billions of dollars without creating a domestic AI industry."
-  },
-  {
-   "url": "https://biographic.com/the-hunt-for-red-algae/",
-   "title": "The Hunt for Red Algae",
-   "source": "biographic",
-   "topic": "land",
-   "published": 1797318300,
-   "key": "81b73f1b3e3e",
-   "visual": false,
-   "rank": 34,
-   "teaser": "Divers found mats the size of football fields, smothering coral on a remote atoll.",
-   "summary": "In 2019 the seaweed specialist Heather Spalding dived off Manawai, an uninhabited atoll in Papahānaumokuākea National Marine Sanctuary, and found a red alga they could not identify. It covered the reefs in dense mats, and the corals beneath had turned white. The alga breaks apart easily and sticks to whatever it touches. The survey ship quarantined for days to avoid spreading it, and bioGraphic follows the effort to solve the mystery.",
-   "points": [
-    "The mystery seaweed smothering Hawaiian reefs was named Chondria tumulosa in 2020. Its origin is still unknown.",
-    "It spreads mainly by fragments that drift and clone themselves, and it resists freezing, heat and bleach.",
-    "The only DNA relative found so far is in the Marshall Islands, and it isn't the source. Marine debris may have carried it.",
-    "Green turtles eat it, and could also spread it to the main islands."
-   ],
-   "watch": null
-  },
-  {
-   "url": "https://restofworld.org/2026/chinas-ai-data-center-boom-is-drawing-in-non-tech-companies-and-debt/?utm_source=rss&utm_medium=rss&utm_campaign=feeds",
-   "title": "China’s AI data center boom is drawing in non-tech companies — and debt",
-   "source": "restofworld",
-   "topic": "tech",
-   "published": 1798455606,
-   "key": "ef25e6886da3",
-   "visual": false,
-   "rank": 35,
-   "teaser": "A toymaker and a sanitation firm are among those borrowing to rent out AI chips.",
-   "summary": "Dozens of Chinese companies outside the tech sector have announced plans over the past year to buy AI chips and rent out computing power, often using debt. Rest of World reports cancelled hardware deals, underused computing clusters and mounting corporate debt. Maixinlin, an aerospace equipment company, cancelled an 890 million yuan server purchase in December because the supplier failed to deliver on time. A kitchen appliance company ended a $17 million computing deal."
-  },
-  {
-   "url": "https://www.france24.com/en/tv-shows/revisited/20261231-bulgaria-sees-battle-play-out-over-archives-of-communist-secret-police-comdos-radev",
-   "title": "Bulgaria sees battle play out over communist-era secret police archives",
-   "source": "france24",
-   "topic": "world",
-   "published": 1798714256,
-   "key": "d306f5cbde56",
-   "visual": false,
-   "rank": 36,
-   "teaser": "A plan to close the archive commission worries those who fear crimes will be forgotten.",
-   "summary": "Bulgaria's government has tabled a bill to close the commission that stores the communist-era secret police archives and reveals citizens' links to the service. The authorities say the body is no longer necessary. Pro-Europeans in Sofia fear that state crimes will be forgotten. The commission was set up around the time Bulgaria joined the EU in 2007, and the secret police are said to have been responsible for thousands of deaths."
-  },
-  {
-   "url": "https://bamboou.com/bamboo-grading-how-to-choose-bamboo-poles-for-construction/",
-   "title": "Bamboo Grading: How to Choose Bamboo Poles for Construction",
-   "source": "bamboou",
-   "topic": "architecture",
-   "published": 1796929380,
-   "key": "2ee6b1fa3327",
-   "visual": false,
-   "rank": 37,
-   "teaser": "Look, lift, whip and listen: simple checks sort strong poles from weak ones.",
-   "summary": "Bamboo poles vary naturally, so builders sort them into quality categories using standards such as ISO 19624. Bamboo U explains the first checks: look down each pole for bends, then note blemishes, cracks and insect damage. Colour can hint at age and dryness. Next, lift and rotate the pole to judge its taper and wall thickness, then whip it slightly to feel its flexibility.",
-   "points": [
-    "Sight down each pole. A slight curve may be fine, but extreme warping or a double bend can rule it out.",
-    "Turn it to judge taper and wall thickness, and whip the tip gently. A crisp sound suggests good curing, a dull thud decay or moisture.",
-    "Reject for structure: insect holes, tunnelling, surface rot, or cracks running across three or more adjacent sections.",
-    "Closer nodes help joints and shear strength. Irregular poles can still become furniture or decoration.",
-    "Before building, test a sample from each batch. Critical parts need proper bending and shear tests."
-   ],
-   "watch": null
-  },
-  {
-   "url": "https://reasonstobecheerful.world/traveling-museum-of-palestinian-nature/",
-   "title": "The Traveling Museum of Palestinian Nature",
-   "source": "cheerful",
-   "topic": "hopeful",
-   "published": 1797580827,
-   "key": "482becc90cac",
-   "visual": false,
-   "rank": 38,
-   "teaser": "A trailer full of beetles, birds and shells brings Palestinian nature to its children.",
-   "summary": "The Palestine Museum of Natural History in Bethlehem runs a mobile museum that visits communities across the West Bank. Its cabinets hold preserved reptiles, butterflies, shells and dried plants. Checkpoints and fragile cargo make each journey slow. Staff estimate that it travelled tens of thousands of kilometres between 2023 and 2025.",
-   "points": [
-    "The truck had visited 114 rural West Bank communities by November 2025. Visitors have since started school clubs and native plant gardens.",
-    "The team found a rare spadefoot toad in 2016. Its pond was then protected, and can no longer be reached.",
-    "Checkpoint gates rose from about 600 in 2023 to close to 900.",
-    "The mobile museum has now paused because of violence and land seizures. The museum in Bethlehem is still open."
-   ],
-   "watch": null
-  },
-  {
-   "url": "https://e360.yale.edu/digest/nasa-satellite-images-2026",
-   "title": "The Global Impact of El Niño, as Shown in NASA Imagery",
-   "source": "e360",
-   "topic": "land",
-   "published": 1798617600,
-   "key": "2f4697e81a26",
-   "visual": false,
-   "rank": 39,
-   "teaser": "Satellite pictures show the footprint of the strongest El Niño on record.",
-   "summary": "The El Niño now under way is the strongest on record, according to the World Meteorological Organization. Yale E360 shows its effects in images based on NASA satellite data. Warm water pooling in the eastern Pacific brings drought to some regions and heavier rain to others, and raises temperatures globally. Together with climate change, it is projected to make 2027 the hottest year on record, and millions more people may go short of food."
-  },
-  {
-   "url": "https://www.dw.com/en/african-states-condemn-us-strikes-on-cuba/a-80319339?maca=en-rss-en-world-4025-rdf",
-   "title": "African states condemn US strikes on Cuba",
-   "source": "dw",
-   "topic": "world",
-   "published": 1798637340,
-   "key": "1ac9d1eef79a",
-   "visual": false,
-   "rank": 40,
-   "teaser": "Old ties from the fight against apartheid shape the response across the continent.",
-   "summary": "The African Union, South Africa, Namibia, Angola, Kenya, Ghana and Nigeria have voiced concern or condemnation over the US strikes on Havana of 28 December 2026. Cuban soldiers once fought alongside African liberation forces. President Donald Trump alleged that Cuba was developing offensive weapons, which Havana denies. The AU Commission called for immediate de-escalation, and Cuba has suspended diplomatic relations with Washington."
-  },
-  {
-   "url": "https://www.hempbuildmag.com/home/ecobilda-relaunch",
-   "title": "Ecobilda Relaunch: Cousins Revive Free Natural Building Volunteer Platform",
-   "source": "hempbuild",
-   "topic": "architecture",
-   "published": 1797533345,
-   "key": "94d0f6efd204",
-   "visual": false,
-   "rank": 41,
-   "teaser": "A free site that matches natural builders with willing hands is back.",
-   "summary": "Two Belgian cousins, Mathias and Aurélien Lefebvre, have relaunched Ecobilda, which connects natural building and permaculture projects with volunteers. Hosts can now list individual workshops, from straw bale walls to clay renders. Helpers sign up by date, location and skill. Listings are still few, with events from Morocco to Oregon planned for 2027."
-  },
-  {
-   "url": "https://ourworldindata.org/data-insights/what-does-global-poverty-look-like-if-we-rely-on-the-poverty-line-used-in-rich-countries",
-   "title": "What does global poverty look like if we rely on the poverty line used in rich countries?",
+   "url": "https://ourworldindata.org/data-insights/in-ethiopia-most-young-adults-can-read-and-write-while-most-older-adults-cannot",
+   "title": "In Ethiopia, most young adults can read and write, while most older adults cannot",
    "source": "owid",
    "topic": "world",
-   "published": 1797638400,
-   "key": "8e172520fb9a",
+   "published": 1797465600,
+   "key": "422837c3efb5",
    "visual": true,
    "full": [
     1350,
     1350
    ],
-   "rank": 42,
-   "teaser": "At a rich country's poverty line, 80% of the world still counts as poor.",
-   "summary": "The World Bank's extreme poverty line is $3 a day. This chart uses $30 a day, based on the lines that high-income countries set for themselves. By that measure the share in poverty fell from 87% in 1990 to 80% in 2026, while the number of people rose from 4.6 to 6.6 billion. The authors argue that both lines are needed to see progress and the distance left."
+   "rank": 7,
+   "teaser": "Youth literacy rose from 34% to 85% within one generation",
+   "summary": "Between 1994 and 2022, the share of Ethiopians aged 15 to 24 who can read and write simple sentences rose from 34% to 85%. Among people over 65 it went from 11% to only 18%. Many older adults now rely on children or grandchildren to send money by phone or read a medicine label."
   },
   {
-   "url": "https://www.resilience.org/stories/2026-12-22/agrivoltaics-the-good-the-bad-and-the-ugly/",
-   "title": "Agrivoltaics: The good, the bad and the ugly",
-   "source": "resilience",
-   "topic": "land",
-   "published": 1797926401,
-   "key": "ba5ac996254e",
+   "url": "https://n-e-r-v-o-u-s.com/blog/?p=10176",
+   "title": "Printed Steel: Kinematics in Metal",
+   "source": "nervous",
+   "topic": "architecture",
+   "published": 1795537175,
+   "key": "852b281d042b",
    "visual": false,
-   "rank": 43,
-   "teaser": "A sceptic asks whether solar panels and crops truly share a field well.",
-   "summary": "Agrivoltaics combines farming and solar power on the same land, with high panels, vertical rows or sloping arrays. The author finds that much writing on it lacks clear facts and comes from its promoters. Each layout differs in cost, shade and how a farmer can work around it, and that last point is often neglected. This is an opinion piece, and the author openly gives no references."
+   "rank": 8,
+   "teaser": "How a fabric of 124 hinged steel parts is printed in one piece",
+   "summary": "The Kinematics necklace has 124 hinged triangles, printed fully assembled. It weighs 170 g and drapes like cloth. The printer binds steel powder without melting it, so moving parts need no supports. A furnace then fuses the piece into solid metal. Laser melting needed supports and hours of hand finishing, which made such designs far too expensive. The first run is limited to 10 pieces, and no price is given. The source is the design studio itself.",
+   "points": [
+    "The Kinematics necklace has 124 hinged triangles, printed fully assembled. It weighs 170 g and drapes like cloth.",
+    "The printer binds steel powder without melting it, so moving parts need no supports. A furnace then fuses the piece into solid metal.",
+    "Laser melting needed supports and hours of hand finishing, which made such designs far too expensive.",
+    "The first run is limited to 10 pieces, and no price is given. The source is the design studio itself."
+   ],
+   "watch": null
+  },
+  {
+   "url": "https://bioneers.org/restoring-natures-infrastructure-climate-emergency/",
+   "title": "Restoring Nature’s Infrastructure for the Climate Emergency",
+   "source": "bioneers",
+   "topic": "land",
+   "published": 1795566487,
+   "key": "93db492a7626",
+   "visual": false,
+   "rank": 9,
+   "teaser": "The case for healing land as climate work, with three places that tried it",
+   "summary": "Land expert Brett KenCairn calls degraded land a second driver of climate change, beside fossil fuels. On China's Loess Plateau, people were paid to hold back runoff and replant. Over half the land went back to nature, and incomes reportedly rose. In one Kansas county, about 70% of the farmland reportedly turned to regenerative methods. Boulder plans 12 paid community land stewards, at $25 to $30 an hour for 10 to 15 hours a month. These are the speaker's figures from a podcast. He says the change also needs new economics and politics.",
+   "points": [
+    "Land expert Brett KenCairn calls degraded land a second driver of climate change, beside fossil fuels.",
+    "On China's Loess Plateau, people were paid to hold back runoff and replant. Over half the land went back to nature, and incomes reportedly rose.",
+    "About 70% of one Kansas county reportedly turned to regenerative farming.",
+    "Boulder plans 12 paid community land stewards, at $25 to $30 an hour for 10 to 15 hours a month.",
+    "These are the speaker's figures from a podcast. KenCairn adds that the change needs new economics and politics."
+   ],
+   "watch": null
+  },
+  {
+   "url": "https://aeon.co/essays/to-flourish-you-need-the-right-theory-of-risk",
+   "title": "What is a non-foolish risk?",
+   "source": "aeon",
+   "topic": "hopeful",
+   "published": 1798110000,
+   "key": "0fec22598063",
+   "visual": false,
+   "rank": 10,
+   "teaser": "Why probability misleads, and what makes a big life choice a good risk",
+   "summary": "Philosopher Duncan Pritchard argues that risk is about how easily things could go wrong, which he calls fragility. Odds miss this. His example is Alex Honnold climbing El Capitan without a rope. The danger is always close, yet skill makes harm unlikely. So he separates level from depth: preparation cannot remove the level of a risk, but it does reduce its depth. Marriage, emigration or a new career are fragile by nature. Such risks are worth taking with care, for goals you truly value.",
+   "points": [
+    "Philosopher Duncan Pritchard argues that risk is about how easily things could go wrong, which he calls fragility. Odds miss this.",
+    "The main example is Alex Honnold climbing El Capitan without a rope. The danger is always close, yet skill makes harm unlikely.",
+    "So the essay separates level from depth: preparation cannot remove the level of a risk, but it does reduce its depth.",
+    "Marriage, emigration or a new career are fragile by nature. Such risks are worth taking with care, for goals you truly value."
+   ],
+   "watch": null
+  },
+  {
+   "url": "https://community.home-assistant.io/t/update-management-by-ai-agents-no-more-blind-update-all/1040842",
+   "title": "Update management by AI agents: no more blind \"Update all\"",
+   "source": "hacommunity",
+   "topic": "tech",
+   "published": 1797951357,
+   "key": "b6c243d171d9",
+   "visual": false,
+   "rank": 11,
+   "teaser": "One user's cautious way to let Claude judge smart home updates",
+   "summary": "Each evening a workflow holds new updates back for about 7 days, or 14 for HACS, and never proposes a first x.y.0 release. Plain code first gathers release notes, breaking changes and GitHub issues. Claude then answers install or wait. Code can only make that verdict stricter, and drops any source it cannot verify. A person always presses the button. It costs about $4 a month, and the six n8n workflows are open source. Known gaps: the model was sometimes wrong, a Core security fix was missed once, and virtual machines are untested.",
+   "points": [
+    "Each evening a workflow holds new updates back for about 7 days, or 14 for HACS, and never proposes a first x.y.0 release.",
+    "Plain code first gathers release notes, breaking changes and GitHub issues. Claude then answers install or wait.",
+    "Code can only make that verdict stricter, and drops any source it cannot verify. A person always presses the button.",
+    "It costs about $4 a month, and the six n8n workflows are open source.",
+    "Known gaps: the model was sometimes wrong, a Core security fix was missed once, and virtual machines are untested."
+   ],
+   "watch": "A semi-automatic install mode is planned, switched off by default."
+  },
+  {
+   "url": "https://phenomenalworld.org/interviews/timothy-minchin/",
+   "title": "The Trouble with Transplants",
+   "source": "phenomenal",
+   "topic": "world",
+   "published": 1797696732,
+   "key": "b88a30eaf5cd",
+   "visual": false,
+   "rank": 12,
+   "teaser": "How foreign car makers came to build half of America's cars",
+   "summary": "Foreign-owned plants made 49% of US light vehicles in 2024, ahead of the 45% from Detroit's big three. They came in waves from Japan, Germany and Korea, drawn by import quotas, state incentives and governors' personal deals, mostly to the South. The awkward side: research stayed abroad, older plants lost jobs, and unions lost vote after vote until Chattanooga in 2024. In December 2026 Congress closed the same path to Chinese makers by banning cars from firms China owns or controls.",
+   "points": [
+    "Foreign-owned plants made 49% of US light vehicles in 2024, ahead of the 45% from Detroit's big three.",
+    "They came in waves from Japan, Germany and Korea, drawn by import quotas, state incentives and governors' personal deals, mostly to the South.",
+    "The awkward side: research stayed abroad, jobs were lost elsewhere, and unions lost drives such as Nissan in 1989 before winning at VW in 2024.",
+    "In December 2026 Congress closed the same path to Chinese makers by banning cars from firms China owns or controls."
+   ],
+   "watch": "Whether Chinese firms still find a way to build in the US, where demand for cheap cars is strong."
+  },
+  {
+   "url": "https://architizer.com/blog/practice/details/studio-prototype-zenber-architects-ministry-rijkskantoor-b73/",
+   "title": "How a 1958 Dutch Ministry Became a Living Laboratory for Biobased Construction",
+   "source": "architizer",
+   "topic": "architecture",
+   "published": 1798030883,
+   "key": "29cc4b5a9df7",
+   "visual": false,
+   "rank": 13,
+   "teaser": "Mycelium, reed and brewery waste tried out in a working office",
+   "summary": "In a 1958 ministry building in The Hague, two meeting pods test mycelium panels, reed composites and brewery waste in daily use. Beside them, a greenhouse-like meeting place holds a vertical garden of over 3,500 plants, which also softens sound and helps the indoor climate."
+  },
+  {
+   "url": "https://ecfr.eu/article/factory-setting-how-the-eu-can-make-its-india-deal-work/",
+   "title": "Factory setting: How the EU can make its India deal work",
+   "source": "ecfr",
+   "topic": "world",
+   "published": 1797864582,
+   "key": "56b9ae6d6b65",
+   "visual": false,
+   "rank": 14,
+   "teaser": "Why lower tariffs alone will not bring European factories to India",
+   "summary": "The EU and India signed a free trade agreement on 16 December 2026 that cuts tariffs both ways. ECFR argues that much of the Indian market is easier to reach by producing there, and that firms hold back. Investment protection ends for up to five EU states in March 2027, and red tape worries companies more than tariffs."
+  },
+  {
+   "url": "https://regenerationinternational.org/2026/12/30/medieval-monks-were-early-ecologists-and-left-a-wealth-of-knowledge-for-later-generations-of-gardeners/",
+   "title": "Medieval Monks Were Early Ecologists and Left a Wealth of Knowledge for Later Generations of Gardeners",
+   "source": "regenint",
+   "topic": "land",
+   "published": 1798665597,
+   "key": "f6cfd93fdf20",
+   "visual": false,
+   "rank": 15,
+   "teaser": "A ninth-century garden poem that still works as a planting guide",
+   "summary": "The Hortulus, written by the monk Walahfrid Strabo on an island in Lake Constance, describes 29 garden plants and mixes practical advice with poetry. Most are medicinal, from nettle to pennyroyal, with notes on how to prepare them. It is among Europe's most important early garden texts."
+  },
+  {
+   "url": "https://www.geopoliticalmonitor.com/who-will-profit-from-the-middle-corridor/",
+   "title": "Beyond the Transit Race: Who Will Profit from the Middle Corridor?",
+   "source": "geomonitor",
+   "topic": "world",
+   "published": 1798641119,
+   "key": "a8e14d7dbd5d",
+   "visual": false,
+   "rank": 16,
+   "teaser": "What decides whether transit countries get rich or just watch trains pass",
+   "summary": "Six states including the US, Türkiye and Kazakhstan widened a trade route across the Caucasus and the Caspian on 15 December 2026. The author's point: shippers pay for reliability, so time, cost and customs differences matter more than extra capacity. Proposed: shared performance standards, an office for exporters' complaints, and digital papers that each government controls. Lasting gain comes from industry along the line, such as energy equipment around Azerbaijan's port of Alat.",
+   "points": [
+    "The US, Türkiye, Kazakhstan and three others agreed to widen a trade route across the Caucasus and the Caspian on 15 December 2026.",
+    "The author's point: shippers pay for reliability, so time, cost and customs differences matter more than extra capacity.",
+    "Proposed: shared performance standards, a complaints process for exporters, and digital papers that each government controls.",
+    "Lasting gain comes from industry along the line, such as energy equipment around Azerbaijan's port of Alat."
+   ],
+   "watch": "Whether pledges of over $350 million for rail become binding. The joint declaration leaves them out."
+  },
+  {
+   "url": "https://clotmag.com/interviews/ksawery-komputery-on-the-art-of-programming-the-unexpected",
+   "title": "KSAWERY KOMPUTERY, on the art of programming the unexpected",
+   "source": "clot",
+   "topic": "tech",
+   "published": 1797897660,
+   "key": "be46966e5b60",
+   "visual": false,
+   "rank": 17,
+   "teaser": "How an art studio designs rules so that the result surprises its makers",
+   "summary": "The Polish studio Ksawery Komputery writes rules and probabilities and lets the unexpected emerge from them. It joins code, custom electronics, light and sound in physical installations. In FLUX, the movements of visitors build a shared picture that keeps changing, which its founder compares to a bonfire."
+  },
+  {
+   "url": "https://bamboou.com/bamboo-stage-design-lucy-xtrakt-space/",
+   "title": "Bamboo Stage Design: Building LUCY",
+   "source": "bamboou",
+   "topic": "architecture",
+   "published": 1797572155,
+   "key": "a67cd25bc50c",
+   "visual": false,
+   "rank": 18,
+   "teaser": "A festival stage that puts the dancers inside the structure",
+   "summary": "For a festival crowd of about 400, the studio Xtrakt.Space began with the feeling it wanted, worked out in sculptural paintings and models. The result is a winged shelter around the dance floor in place of a backdrop behind the band. Bamboo was the material the team trusted to make such organic shapes possible."
+  },
+  {
+   "url": "https://regenerationinternational.org/2026/12/31/the-organic-state-in-northeastern-india-whose-longstanding-farming-traditions-are-enshrined-in-law/",
+   "title": "The Organic State in Northeastern India Whose Longstanding Farming Traditions Are Enshrined in Law",
+   "source": "regenint",
+   "topic": "land",
+   "published": 1798745471,
+   "key": "cc76a8187861",
+   "visual": false,
+   "rank": 19,
+   "teaser": "A family recipe for plant-based pest control, and the state behind it",
+   "summary": "Sikkim in northeastern India has written organic farming into law, building on old practice. One family shows its insect deterrent: tobacco, banmara, marigold and chilli, chopped, mixed with cow urine and left to stand for a month before it goes on the crops."
+  },
+  {
+   "url": "https://www.rusi.org/explore-our-research/publications/commentary/turkey-azerbaijan-rift-puts-two-states-one-nation-under-strain",
+   "title": "Turkey-Azerbaijan Rift Puts ‘Two States, One Nation’ Under Strain",
+   "source": "rusi",
+   "topic": "world",
+   "published": 1797811200,
+   "key": "6040b6af459c",
+   "visual": false,
+   "rank": 20,
+   "teaser": "What a school dress rule revealed about a close alliance",
+   "summary": "Azerbaijan's uniform rules in effect ban the hijab in state schools. Criticism from Turkish media and politicians grew into a row of several weeks. Baku declared 31 Turkish citizens unwelcome and sought the arrest of seven people over an alleged coup plot. President Aliyev skipped a summit of Turkic states in Ankara in October. Erdogan's visit in early November calmed things. The author thinks the rift is only papered over, since secular and religious ideas of the state still collide.",
+   "points": [
+    "Azerbaijan's uniform rules in effect ban the hijab in state schools. Criticism from Turkish media and politicians grew into a row of several weeks.",
+    "Baku declared 31 Turkish citizens unwelcome and sought the arrest of seven people over an alleged coup plot.",
+    "President Aliyev skipped a summit of Turkic states in Ankara in October. Erdogan's visit in early November calmed things.",
+    "The two sides have papered over the rift, the author writes, and the fault lines underneath remain."
+   ],
+   "watch": "Whether the same fault lines open again in 2027, as the author expects."
+  },
+  {
+   "url": "https://www.goodnewsnetwork.org/private-landowners-in-south-africas-flower-kingdom-volunteer-their-properties-to-conservation/",
+   "title": "Private Landowners in South Africa’s ‘Flower Kingdom’ Volunteer Their Properties to Conservation",
+   "source": "gnn",
+   "topic": "hopeful",
+   "published": 1798734619,
+   "key": "df34e7341832",
+   "visual": false,
+   "rank": 21,
+   "teaser": "Landowners add their own ground to one of the richest plant regions on Earth",
+   "summary": "Through a stewardship programme run by CapeNature, private landowners in South Africa's Western Cape committed their properties to new protected areas in 2026. The region has about 9,500 plant species, and 70% of them grow nowhere else."
+  },
+  {
+   "url": "https://smallfarms.cornell.edu/2026/11/in-the-news-our-agroforestry-specialist-on-mycelium-based-composites-in-construction/",
+   "title": "In The News: Our Agroforestry Specialist Collaborates on Mycelium in Construction",
+   "source": "cornell",
+   "topic": "land",
+   "published": 1795471267,
+   "key": "781a7d8fdfda",
+   "visual": false,
+   "rank": 22,
+   "teaser": "How fungus turns straw and sawdust into a building material",
+   "summary": "Mycelium, the root-like network of fungi, grows through straw or sawdust and binds it like glue. The mix can be moulded into building parts. Cornell's Regenerative Architecture Lab teaches students to work with it, as one answer to a construction sector that causes 36% of global carbon emissions."
+  },
+  {
+   "url": "https://www.crisisgroup.org/rpt/asia-pacific/australia-china-united-states/361-australias-evolving-strategic-personality",
+   "title": "Australia’s Evolving Strategic Personality",
+   "source": "crisisgroup",
+   "topic": "world",
+   "published": 1797953795,
+   "key": "eb658d746ec1",
+   "visual": false,
+   "rank": 23,
+   "teaser": "A US ally prepares for a future in which distance no longer protects it",
+   "summary": "Crisis Group describes how Australia is rethinking its security as China's forces grow and doubts about Washington spread. The alliance carries two risks: being drawn into a conflict it did not seek, or being left alone. The advice is to deter and reassure China, deepen ties in Asia and rely more on itself."
+  },
+  {
+   "url": "https://www.thisiscolossal.com/2026/12/dienke-dekker-weaving-paper-reeds-basket-sculptures/",
+   "title": "Dienke Dekker Meticulously Weaves Paper and Reeds into Supple Sculptures",
+   "source": "colossal",
+   "topic": "architecture",
+   "published": 1796138890,
+   "key": "30c0b97b340c",
+   "visual": false,
+   "rank": 24,
+   "teaser": "What simple weaving, repeated with patience, can do with paper and twigs",
+   "summary": "Dienke Dekker weaves paper and rattan into forms between basket and sculpture. Simple techniques and repeated gestures add up to surprisingly complex structures. Some pieces keep a solid base, while others follow found twigs and leave the bottom open, so that they only recall a vessel."
+  },
+  {
+   "url": "https://e360.yale.edu/digest/climate-models-heat-waves",
+   "title": "Climate Models Are Underestimating the Risk of Extreme Heat Waves",
+   "source": "e360",
+   "topic": "land",
+   "published": 1798444800,
+   "key": "779170931587",
+   "visual": false,
+   "rank": 25,
+   "teaser": "What one hot March in the US says about the limits of climate models",
+   "summary": "Michael Mann and Xueke Li studied a heat wave that brought summer weather to the southwestern US in March 2026. They conclude that warming shifts regional weather patterns in ways that make extremes longer, earlier and stronger than expected. The paper appeared in the Proceedings of the National Academy of Sciences."
+  },
+  {
+   "url": "https://engelsbergideas.com/essays/modern-america-made-in-austria-hungary/",
+   "title": "Modern America: made in Austria-Hungary",
+   "source": "engelsberg",
+   "topic": "world",
+   "published": 1798721072,
+   "key": "2e4b90093f0f",
+   "visual": false,
+   "rank": 26,
+   "teaser": "How migrants from a vanished empire shaped Hollywood and the atom bomb",
+   "summary": "About 3.5 million subjects of Austria-Hungary moved to the US between 1876 and 1910. This essay traces how much that seems purely American, from Hollywood to the Manhattan Project, goes back to people from that empire of many nations, which collapsed in 1918."
+  },
+  {
+   "url": "https://aeon.co/essays/how-whole-brain-models-map-our-turbulent-consciousness",
+   "title": "Mapping our dynamic minds",
+   "source": "aeon",
+   "topic": "hopeful",
+   "published": 1797937200,
+   "key": "05c0f5e237c2",
+   "visual": false,
+   "rank": 27,
+   "teaser": "What a working model of the whole brain could tell us about thought",
+   "summary": "This essay looks at whole-brain modelling, which tries to map the restless yet efficient patterns of activity behind emotion and thought. It sets out from John Steinbeck's 1940 voyage with the biologist Ed Ricketts, and from their talks about human contradictions."
+  },
+  {
+   "url": "https://www.visualcapitalist.com/cp/ranked-how-many-months-of-pay-it-takes-to-buy-tesla/",
+   "title": "Ranked: How Many Months of Pay It Takes to Buy a Tesla",
+   "source": "visualcapitalist",
+   "topic": "world",
+   "published": 1798571764,
+   "key": "dc103d50049d",
+   "visual": true,
+   "rank": 28,
+   "teaser": "The same car costs 6.5 months of pay in one country and 12 years in another",
+   "summary": "The chart ranks 41 markets by how many months of average pay after tax buy the cheapest Tesla. Switzerland needs 6.5 months, the US 8.6 and Canada 9.3, while India needs nearly 12 years. Germany and Romania share the same price, yet Romanians work over three times as long for it."
+  },
+  {
+   "url": "https://pudding.cool/2026/12/santa",
+   "title": "An analysis of 52,109 letters to Santa",
+   "source": "pudding",
+   "topic": "world",
+   "published": 1796619600,
+   "key": "27296943f8de",
+   "visual": true,
+   "rank": 29,
+   "teaser": "What children really ask for, drawn from a century-old post office scheme",
+   "summary": "The US postal service lets the public answer children's letters to Santa. The Pudding read all 52,109 letters posted online in 2025 and shows their patterns and oddities. Most follow a similar structure, and the piece walks through it with real examples."
   }
  ]
 }
