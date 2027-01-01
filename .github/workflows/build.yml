@@ -3,7 +3,7 @@ name: Collect headlines
 on:
   schedule:
     - cron: "23 */4 * * *" # every 4 hours
-    - cron: "41 16 * * *" # 01:41 in Japan, so that the daily picks at 03:12 have fresh headlines even if GitHub starts late
+    - cron: "47 15 * * *" # 00:47 in Japan: fresh headlines for the daily picks at 03:12, with room for GitHub starting up to 2 hours late
   push:
     branches: [main]
     paths: [sources.json, build.py, .github/workflows/build.yml]
