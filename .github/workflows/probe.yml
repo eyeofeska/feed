@@ -2,7 +2,7 @@ name: Try sources
 on:
   push:
     branches: [claude/project-thread-ct4yss]
-    paths: [test/probe.py, test/candidates.txt]
+    paths: [build.py, sources.json]
 permissions:
   contents: write
 jobs:
@@ -15,7 +15,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install feedparser==6.0.11 requests==2.32.3 trafilatura==2.0.0 pillow==11.0.0
-      - run: timeout 400 python test/probe.py
+      - run: git fetch --depth 1 origin data && git worktree add --detach data FETCH_HEAD && rm data/.git && git worktree prune
+      - run: mkdir -p test && timeout 540 python build.py > test/log.txt && cp data/feed.json data/locked.json STATUS.md test/ && git checkout STATUS.md
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

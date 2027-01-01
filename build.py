@@ -266,13 +266,13 @@ def is_locked(page):
     return bool(said) and b"true" not in said
 
 
-def enrich(item, full):
+def enrich(item, full, metered):
     """Adds blurb, pic and text to a new article. The page is opened for what the feed lacks, and to see whether it is locked."""
     key, address, page = item["key"], item["url"], b""
     try:
         if allowed(address):
             page = load(address, 5_000_000)
-            if is_locked(page):
+            if not metered and is_locked(page):
                 item["locked"] = 1
                 return
     except Exception as error:  # blocked, gone or odd: the feed's own words stay
@@ -303,7 +303,7 @@ def enrich(item, full):
     item.update(blurb=shorten(blurb, BLURB), pic=int(pic), text=int(len(text) >= 200))
 
 
-def enrich_source(items, known, full):
+def enrich_source(items, known, full, metered):
     """One article after the other, so that no site gets many requests at once."""
     names = ("blurb", "pic", "text", "full")
     for item in items:
@@ -314,7 +314,7 @@ def enrich_source(items, known, full):
         if whole or (time.monotonic() - START > BUDGET):
             item.update({name: old[name] for name in names if name in old} if old else {"blurb": shorten(item.get("_blurb", ""), BLURB), "pic": 0, "text": 0})
         elif "_text" in item:
-            enrich(item, full)
+            enrich(item, full, metered)
         elif old:
             item.update({name: old[name] for name in names if name in old})
 
@@ -390,8 +390,9 @@ def main():
             continue
         groups.setdefault(item["source"], []).append(item)
     full = {source["id"] for source in sources if source.get("full")}
+    metered = {source["id"] for source in sources if source.get("metered")}  # some free articles a month: kept, though its pages say locked
     with ThreadPoolExecutor(10) as pool:
-        list(pool.map(lambda pair: enrich_source(pair[1], known, pair[0] in full), groups.items()))
+        list(pool.map(lambda pair: enrich_source(pair[1], known, pair[0] in full, pair[0] in metered), groups.items()))
     locked = Counter(item["source"] for item in unique if item.get("locked"))
     shut.write_text(json.dumps(sorted(item["key"] for item in unique if item.get("locked"))))
     unique = [item for item in unique if not item.get("locked")]

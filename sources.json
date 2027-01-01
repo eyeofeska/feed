@@ -44,6 +44,7 @@
     {"id": "restofworld", "name": "Rest of World", "topic": "tech", "blurb": "page", "feeds": ["https://restofworld.org/feed/latest/", "https://restofworld.org/feed/"]},
     {"id": "conversation", "name": "The Conversation", "topic": "world", "only": "affairs", "feeds": ["https://theconversation.com/global/articles.atom", "https://theconversation.com/articles.atom"]},
     {"id": "aljazeera", "name": "Al Jazeera", "topic": "world", "only": "affairs", "feeds": ["https://www.aljazeera.com/xml/rss/all.xml"]},
+    {"id": "diplomat", "name": "The Diplomat", "topic": "world", "metered": true, "feeds": ["https://thediplomat.com/feed/"]},
     {"id": "crisisgroup", "name": "Crisis Group", "topic": "world", "feeds": ["https://www.crisisgroup.org/rss.xml"]},
     {"id": "globalvoices", "name": "Global Voices", "topic": "world", "only": "affairs", "feeds": ["https://globalvoices.org/feed/"]},
     {"id": "bbc", "name": "BBC World", "topic": "world", "order": "page", "only": "affairs", "feeds": ["https://feeds.bbci.co.uk/news/world/rss.xml"]},
