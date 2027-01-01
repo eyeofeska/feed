@@ -12,6 +12,7 @@
 </LinearLayout>
     <ImageView android:id="@+id/chart" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:adjustViewBounds="true" android:background="@drawable/chart_ground" android:clipToOutline="true" />
     <TextView android:id="@+id/summary" style="@style/Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:shadowRadius="0" />
+    <TextView android:id="@+id/watch" style="@style/Text.Soft" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:shadowRadius="0" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center_vertical">
         <LinearLayout android:id="@+id/read" android:layout_width="wrap_content" android:layout_height="36dp" android:background="@drawable/pill" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="12dp">
             <TextView style="@style/Text.Title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:shadowRadius="0" android:text="@string/read" android:textColor="@color/on_key" />

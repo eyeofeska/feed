@@ -19,22 +19,24 @@ class State(
     var offline: Boolean = false,
     var ground: Int = 35,                   // percent
     var viaActivity: Boolean = false,       // see TapReceiver
+    var version: Int = 0,                   // of the app that last refreshed
 ) {
     @Transient var loading = false          // not kept: a killed refresh must not spin for ever
 
     fun json(): JSONObject = JSONObject().put("plan", plan).put("day", JSONArray(day.map { it.json() })).put("past", JSONArray(past)).put("votes", JSONArray(votes.map { it.json() }))
-        .put("undo", undo).put("tab", tab).put("open", open).put("updated", updated).put("picksAt", picksAt).put("offline", offline).put("ground", ground).put("viaActivity", viaActivity)
+        .put("undo", undo).put("tab", tab).put("open", open).put("updated", updated).put("picksAt", picksAt).put("offline", offline).put("ground", ground).put("viaActivity", viaActivity).put("version", version)
 
     companion object {
         fun of(o: JSONObject) = State(o.optString("plan"), o.getJSONArray("day").objects().map(Story::of), o.getJSONArray("past").let { a -> (0 until a.length()).map(a::getString) },
             o.getJSONArray("votes").objects().map(Vote::of), o.optString("undo").ifEmpty { null }, o.optString("tab"), o.optString("open").ifEmpty { null },
-            o.optLong("updated"), o.optLong("picksAt"), o.optBoolean("offline"), o.optInt("ground", 35), o.optBoolean("viaActivity"))
+            o.optLong("updated"), o.optLong("picksAt"), o.optBoolean("offline"), o.optInt("ground", 35), o.optBoolean("viaActivity"), o.optInt("version"))
     }
 }
 
 object Store {
     private var state: State? = null
     private var feed: List<Story>? = null
+    private var picks: Picks? = null
 
     @Synchronized
     fun <T> edit(ctx: Context, change: (State) -> T): T {
@@ -53,8 +55,17 @@ object Store {
     @Synchronized
     fun feed(ctx: Context): List<Story> = feed ?: runCatching { Logic.feed(Net.file(ctx, "feed.json").readText()) }.getOrDefault(emptyList()).also { if (it.isNotEmpty()) feed = it }
 
+    /** Claude's list, as long as it is fresh enough to serve. */
     @Synchronized
-    fun forgetFeed() { feed = null }
+    fun picks(ctx: Context): Picks? {
+        val now = System.currentTimeMillis() / 1000
+        val file = Net.file(ctx, "picks.json")
+        if (picks == null && file.exists()) picks = runCatching { Logic.picks(file.readText(), feed(ctx), now) }.getOrNull()
+        return picks?.takeIf { it.at >= now - Logic.OLD }
+    }
+
+    @Synchronized
+    fun forget() { feed = null; picks = null }
 
     /** Whole or not at all, so that a phone that dies in between keeps the votes. */
     fun save(file: File, bytes: ByteArray) {

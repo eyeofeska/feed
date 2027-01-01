@@ -55,19 +55,21 @@ class RefreshJob : JobService() {
         @Synchronized
         fun refresh(ctx: Context) {
             val now = System.currentTimeMillis() / 1000
-            val online = runCatching { if (Net.sync(ctx, Net.FEED, "feed.json")) Store.forgetFeed() }.onFailure { Log.w("Feed", "feed.json", it) }.isSuccess
-            runCatching { Net.sync(ctx, Net.PICKS, "picks.json") }.onFailure { Log.w("Feed", "picks.json", it) }   // without it, votes and dates decide
+            val online = runCatching { if (Net.sync(ctx, Net.FEED, "feed.json")) Store.forget() }.onFailure { Log.w("Feed", "feed.json", it) }.isSuccess
+            runCatching { if (Net.sync(ctx, Net.PICKS, "picks.json")) Store.forget() }.onFailure { Log.w("Feed", "picks.json", it) }   // without it, votes and dates decide
             val feed = Store.feed(ctx)
-            val picks = runCatching { Logic.picks(Net.file(ctx, "picks.json").readText(), feed, now) }.getOrNull()
+            val picks = Store.picks(ctx)
             val before = Store.look(ctx) { it.plan }
             Store.edit(ctx) { s ->
                 s.offline = !online
                 if (online) s.updated = now
                 if (feed.isNotEmpty()) plan(s, feed, picks, now)
+                if ((s.plan != before || s.version != BuildConfig.VERSION_CODE) && picks != null && picks.today.isNotEmpty()) s.tab = TODAY   // a new list: the day starts with its briefing
+                if (online) s.version = BuildConfig.VERSION_CODE
             }
             Render.all(ctx, top = Store.look(ctx) { it.plan != before })   // a new day starts at its top
 
-            val shown = Store.look(ctx) { s -> (s.day + Render.TABS.drop(1).flatMap { Logic.tab(it.id, s.day, feed, s.votes, s.undo, now) }).filter { it.pic }.distinctBy { it.key } }
+            val shown = Store.look(ctx) { s -> (s.day + Render.TABS.drop(2).flatMap { Logic.tab(it.id, s.day, feed, s.votes, s.undo, now) }).filter { it.pic }.distinctBy { it.key } }
             val pool = Executors.newFixedThreadPool(6)
             shown.forEach { x -> pool.execute { Net.loadThumb(ctx, x) } }
             pool.shutdown()
@@ -81,7 +83,8 @@ class RefreshJob : JobService() {
         fun plan(s: State, feed: List<Story>, picks: Picks?, now: Long) {
             val plan = if (picks != null) "picks ${picks.at}" else "votes ${(now + java.util.TimeZone.getDefault().getOffset(now * 1000) / 1000 - 4 * 3600) / 86400}"   // a day starts at 4 in the morning
             val down = s.votes.filter { it.v < 0 }.map { it.url }.toSet()
-            val kept = if (plan == s.plan) s.day.filter { it.url !in down } else emptyList()
+            val news = picks?.stories.orEmpty().associateBy { it.url }
+            val kept = if (plan == s.plan) s.day.filter { it.url !in down }.map { news[it.url] ?: it } else emptyList()   // points may come later than the list
             if (plan != s.plan) {
                 s.past = (s.day.map { it.url } + s.past).distinct().take(120)
                 s.plan = plan

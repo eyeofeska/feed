@@ -1,8 +1,13 @@
 <resources>
     <string name="app">Feed</string>
     <string name="about">Stories worth your time, in place of Discover</string>
+    <string name="tab_today">Today</string>
+    <string name="briefing">The world today</string>
+    <string name="no_briefing">No briefing yet today. It comes with the morning list.</string>
+    <string name="watch">Watch:</string>
+    <string name="short_only">Short summary only</string>
     <string name="you">For you</string>
-    <string name="today">Today\'s picks</string>
+    <string name="today">Picked for you</string>
     <string name="architecture">Architecture and making</string>
     <string name="land">Land and nature</string>
     <string name="tech">Hopeful tech</string>

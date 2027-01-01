@@ -84,6 +84,34 @@ class LogicTest {
         assertEquals(s.day, t.day); assertEquals(s.votes, t.votes); assertEquals("o", t.open); assertNull(t.undo); assertEquals(0, t.ground); assertEquals(s.past, t.past)
     }
 
+    @Test fun `the briefing and points are read`() {
+        val text = """{"at":$now,"today":[
+            {"title":"T","points":["a","  b  c ",7,""],"watch":null,"sources":[{"name":"BBC","url":"https://b.org"},{"name":"X","url":"http://x.org"}]},
+            {"title":"No points","points":[],"sources":[]}],
+            "items":[{"url":"https://a.org/1","title":"One","source":"a","rank":1,"teaser":"W","summary":"S","points":["p"],"watch":"w"}]}"""
+        val p = Logic.picks(text, Logic.feed(feedText), now)!!
+        assertEquals(listOf(Brief("T", listOf("a", "b c"), "", listOf("BBC" to "https://b.org"))), p.today)
+        assertEquals(listOf("p"), p.stories[0].points); assertEquals("w", p.stories[0].watch)
+        assertEquals(p.stories[0], Story.of(org.json.JSONObject(p.stories[0].json().toString())))
+    }
+
+    @Test fun `points that come later reach the day's stories`() {
+        val list = (1..60).map { story(it, rank = it) }
+        val s = State()
+        RefreshJob.plan(s, list, Picks(now, list), now)
+        val order = s.day.map { it.url }
+        RefreshJob.plan(s, list, Picks(now, list.map { it.copy(points = listOf("p")) }), now)
+        assertEquals(order, s.day.map { it.url })
+        assertTrue(s.day.all { it.points == listOf("p") })
+    }
+
+    @Test fun `what version 1_0 saved is read, with its votes`() {
+        val old = """{"plan":"picks 5","day":[{"url":"https://a.org/1","title":"One","at":5,"source":"a","name":"A","topic":"land","visual":false,"rare":false,"filler":false,"key":"","pic":false,"full":false,"blurb":"b","teaser":"t","rank":1}],
+            "past":["p"],"votes":[{"url":"u","v":-1,"title":"t","source":"s","topic":"k"}],"tab":"land","updated":9,"picksAt":5,"offline":false,"ground":10,"viaActivity":true}"""
+        val s = State.of(org.json.JSONObject(old))
+        assertEquals(1, s.votes.size); assertEquals(1, s.day.size); assertEquals("land", s.tab); assertEquals(10, s.ground); assertTrue(s.viaActivity)
+    }
+
     private val feedText = """{"sources":{"a":{"name":"A","topic":"land"},"v":{"name":"V","topic":"world","visual":1}},"items":[
         {"source":"a","title":"One","url":"https://a.org/1","at":5,"key":"0123456789ab","blurb":"b","pic":1},
         {"source":"v","title":"Chart","url":"https://v.org/1","at":5,"key":"0123456789ac","blurb":"b","pic":1,"full":[10,10]},
@@ -111,7 +139,7 @@ class LogicTest {
         val feed = Logic.feed(File(dir, "feed.json").readText())
         val picks = File(dir, "picks.json").takeIf { it.exists() }?.let { Logic.picks(it.readText(), feed, at) }
         val day = Logic.choose(picks, feed, emptyList(), emptySet(), emptyList(), at)
-        println("From Claude's list: ${picks?.stories?.size}"); day.forEach { println("${it.topic} | ${it.name} | ${it.title} | ${it.teaser}") }
+        println("From Claude's list: ${picks?.stories?.size}, with points ${picks?.stories?.count { it.points.isNotEmpty() }}, briefing ${picks?.today?.size}"); day.forEach { println("${it.topic} | ${it.name} | ${it.title} | ${it.teaser}") }
         mixed(day)
         for (t in topics) assertNotNull(Logic.tab(t, day, feed, emptyList(), null, at).also { println("$t ${it.size}"); assertTrue(it.size >= 10) })
     }
