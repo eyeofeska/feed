@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 WORK = ROOT / "work"
-MOST = {"world": 60, "land": 32, "tech": 26, "architecture": 24, "hopeful": 20}  # headlines shown per topic
+MOST = {"world": 60, "land": 26, "tech": 20, "architecture": 22, "hopeful": 18}  # headlines shown per topic
 PER_SOURCE = 5
 MAX_AGE = {"world": 3, "tech": 10, "hopeful": 14}  # days; land and architecture keep
 
@@ -32,6 +32,9 @@ def main():
         items = {i["key"]: i for i in json.loads((WORK / "feed.json").read_text())["items"]}
         ref = (WORK / "ref").read_text()
         for key in sys.argv[1:]:
+            if key not in items:
+                print(f"### {key} | not in feed.json any more\n")
+                continue
             item = items[key]
             try:
                 text = git("show", f"{ref}:text/{key}.txt").strip()
@@ -65,7 +68,7 @@ def main():
             shown += not visual
             charts += visual
             marks = ("*" if item["url"] in have else "") + (f" d{int((now - first[item['url']]) / 86400)}" if item["url"] in first else "")
-            print(f"{item['key']}{marks} | {source['name']}{' INFOGRAPHIC' if visual else ''} | {age:.0f}d | {item['title']} | {item['blurb'][:110]}")
+            print(f"{item['key']}{marks} | {source['name']}{' INFOGRAPHIC' if visual else ''} | {f'{age * 24:.0f}h' if age < 2 else f'{age:.0f}d'} | {item['title']} | {item['blurb'][:110]}")
 
 
 main()

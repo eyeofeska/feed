@@ -1,9 +1,12 @@
 """Turns work/draft.json into picks.json, checks it and pushes it to branch picks.
 
-draft.json: [{"key": ..., "teaser": ..., "summary": ...}, ...], best first.
-An entry with only "key" reuses the teaser and summary of the current list.
-python3 publish.py --check stops before the push.
+draft.json: {"today": [...], "items": [...]}, both best first.
+today: {"title", "points": [3 to 5], "watch": text or null, "keys": [the stories it was written from]}
+items: {"key", "teaser", "summary"}, or {"key", "teaser", "points": [3 to 5], "watch"} where the full article was read:
+       its summary is then made from the points. An entry with only "key" reuses the copy of the current list.
+python3 publish.py --check stops before the push. --same-list keeps "at", for additions to the current list.
 """
+import hashlib
 import json
 import re
 import subprocess
@@ -13,7 +16,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-LEAST = {"world": 10, "land": 6, "architecture": 6, "tech": 4, "hopeful": 4}
+LEAST = {"world": 6, "land": 4, "architecture": 4, "tech": 3, "hopeful": 3}
 
 
 def git(*args):
@@ -25,37 +28,83 @@ def load(name, default):
     return json.loads(path.read_text()) if path.exists() else default
 
 
+def key_of(url):
+    return hashlib.sha1(url.encode()).hexdigest()[:12]
+
+
+def tidy(text):
+    return " ".join((text or "").split())
+
+
+def check(where, text, low, high):
+    if not low <= len(text) <= high:
+        wrong.append(f"{where}: {len(text)} characters, wanted {low} to {high}: {text[:50]}")
+    if re.search(r"\u2014|\s\u2013\s|\bnot (just|only|merely|simply)\b|\b(isn't|is not|aren't|are not)\b[^.]{0,60}, (it's|it is|they're|they are)\b", text, re.I):
+        wrong.append(f"{where}: an em dash or a 'not X, it's Y' phrase: {text[:50]}")
+
+
+def extras(where, entry):
+    """The points and the line to watch, checked."""
+    points, watch = [tidy(p) for p in entry.get("points") or []], tidy(entry.get("watch")) or None
+    if points and not 3 <= len(points) <= 5:
+        wrong.append(f"{where}: {len(points)} points, wanted 3 to 5")
+    for text in points + ([watch] if watch else []):
+        check(where, text, 15, 200)
+    return points, watch
+
+
 feed = load("work/feed.json", None)
 known = {i["key"]: i for i in feed["items"]}
-old = {i["url"]: i for i in load("picks.json", {"items": []})["items"]}
-now = int(time.time())
-items, wrong = [], []
-for entry in load("work/draft.json", None):
-    item = known.get(entry["key"])
-    if not item:
-        wrong.append(f"{entry['key']}: not in feed.json")
+last = load("picks.json", {"items": []})
+old = {key_of(i["url"]): i for i in last["items"]}
+draft = load("work/draft.json", None)
+now = last["at"] if "--same-list" in sys.argv else int(time.time())
+items, today, wrong = [], [], []
+for entry in draft["items"]:
+    key, item = entry["key"], known.get(entry["key"])
+    before = old.get(key, {})
+    if item:
+        source = feed["sources"][item["source"]]
+        pick = {
+            "url": item["url"], "title": item["title"], "source": item["source"], "topic": source["topic"],
+            "published": item["at"], "key": key if item["pic"] else None, "visual": bool(source.get("visual")),
+        }
+        if item.get("full"):
+            pick["full"] = item["full"]
+    elif before:  # it has left feed.json since it was picked
+        pick = {k: before[k] for k in ("url", "title", "source", "topic", "published", "key", "visual", "full") if k in before}
+    else:
+        wrong.append(f"{key}: not in feed.json")
         continue
-    source = feed["sources"][item["source"]]
-    copy = entry if entry.get("summary") else old.get(item["url"], {})
-    teaser, summary = (" ".join((copy.get(k) or "").split()) for k in ("teaser", "summary"))
-    pick = {
-        "url": item["url"], "title": item["title"], "source": item["source"], "topic": source["topic"],
-        "published": item["at"], "key": item["key"] if item["pic"] else None, "visual": bool(source.get("visual")),
-        "rank": len(items) + 1, "teaser": teaser, "summary": summary,
-    }
-    if item.get("full"):
-        pick["full"] = item["full"]
+    points, watch = extras(key, entry if entry.get("points") else before)
+    teaser = tidy(entry.get("teaser") or before.get("teaser"))
+    summary = tidy(entry.get("summary") or before.get("summary") or " ".join(p if p[-1] in ".!?" else p + "." for p in points))
+    check(f"{key} teaser", teaser, 20, 110)
+    check(f"{key} summary", summary, 80, 1100 if points else 700)
+    pick |= {"rank": len(items) + 1, "teaser": teaser, "summary": summary}
+    if points:
+        pick |= {"points": points, "watch": watch}
     items.append(pick)
-    for name, text, low, high in (("teaser", teaser, 20, 110), ("summary", summary, 80, 700)):
-        if not low <= len(text) <= high:
-            wrong.append(f"{entry['key']}: {name} has {len(text)} characters, wanted {low} to {high}")
-        if re.search(r"—|\s–\s|\bnot (just|only|merely|simply)\b|\b(isn't|is not|aren't|are not)\b[^.]{0,60}, (it's|it is|they're|they are)\b", text, re.I):
-            wrong.append(f"{entry['key']}: {name} has an em dash or a 'not X, it's Y' phrase")
+
+for story in draft.get("today") or []:
+    title = tidy(story["title"])
+    check("today title", title, 15, 100)
+    points, watch = extras(f"today '{title}'", story)
+    sources = [known.get(key) for key in story["keys"]]
+    if not points or not sources or None in sources:
+        wrong.append(f"today '{title}': needs points, and keys that are in feed.json")
+        continue
+    links = {feed["sources"][s["source"]]["name"]: s["url"] for s in reversed(sources)}  # one link per publication, the first one named
+    today.append({"title": title, "points": points, "watch": watch, "sources": [{"name": n, "url": links[n]} for n in reversed(links)]})
+if today and not 5 <= len(today) <= 8:
+    wrong.append(f"today: {len(today)} stories, wanted 5 to 8")
+if sum("trump" in s["title"].lower() for s in today) > 1:
+    wrong.append("today: more than 1 title about Trump")
 
 news = Counter(i["topic"] for i in items if not i["visual"])
 wrong += [f"{topic}: {news[topic]} stories, wanted at least {n}" for topic, n in LEAST.items() if news[topic] < n]
-if not 34 <= len(items) <= 45:
-    wrong.append(f"{len(items)} stories, wanted about 40")
+if not 22 <= len(items) <= 45:
+    wrong.append(f"{len(items)} stories, wanted about 26")
 if sum(i["visual"] for i in items) > 3:
     wrong.append("more than 3 infographics")
 if sum("trump" in (i["title"] + i["teaser"] + i["summary"]).lower() for i in items) > 1:
@@ -65,12 +114,12 @@ if len({i["url"] for i in items}) < len(items):
 if wrong:
     sys.exit("Not published:\n" + "\n".join(wrong))
 
-(ROOT / "picks.json").write_text(json.dumps({"version": 1, "at": now, "items": items}, ensure_ascii=False, indent=1) + "\n")
+(ROOT / "picks.json").write_text(json.dumps({"version": 1, "at": now, "today": today, "items": items}, ensure_ascii=False, indent=1) + "\n")
 history = {u: t for u, t in load("history.json", {}).items() if t > now - 60 * 86400}
 for item in items:
     history.setdefault(item["url"], now)
 (ROOT / "history.json").write_text(json.dumps(history, indent=0) + "\n")
-print(len(items), "stories:", dict(news), "+", sum(i["visual"] for i in items), "infographics")
+print(len(items), "stories:", dict(news), "+", sum(i["visual"] for i in items), "infographics,", sum("points" in i for i in items), "with points,", len(today), "in today")
 if "--check" not in sys.argv:
     git("add", "picks.json", "history.json")
     git("commit", "-q", "-m", "Daily picks")

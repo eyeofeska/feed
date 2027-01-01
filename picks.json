@@ -1,6 +1,141 @@
 {
  "version": 1,
  "at": 1798740851,
+ "today": [
+  {
+   "title": "Russia and Ukraine's New Year truce appears to hold",
+   "points": [
+    "Kyiv had a night without air raid sirens, and no frontline clashes were reported.",
+    "The US-brokered truce runs for 48 hours, until late on 1 January. It is the second of three over the holidays.",
+    "The two sides are swapping 1,400 prisoners over two days, in what the BBC calls the largest exchange so far.",
+    "Strikes just before the truce killed more than 20 people, and each side blames the other."
+   ],
+   "watch": "A third truce in early January, and possible peace talks later in the month.",
+   "sources": [
+    {
+     "name": "BBC World",
+     "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "name": "France 24",
+     "url": "https://www.france24.com/en/video/20261231-russia-ukraine-new-year-s-truce-appears-to-hold"
+    }
+   ]
+  },
+  {
+   "title": "Cuba cuts ties with Washington after US strikes on Havana",
+   "points": [
+    "US strikes on 28 December hit Havana's port. Washington says they destroyed military sites and drone production.",
+    "Cuba denies developing weapons to attack the US and has suspended diplomatic relations.",
+    "The African Union, South Africa, Nigeria and others voiced concern or condemnation, and the AU called for de-escalation.",
+    "Washington says it is in talks with Cuba's leaders, without saying whom. Analysts think it wants a change of leadership."
+   ],
+   "watch": "Whether Cuba responds. Washington has warned of more strikes if it retaliates.",
+   "sources": [
+    {
+     "name": "DW",
+     "url": "https://www.dw.com/en/african-states-condemn-us-strikes-on-cuba/a-80319339?maca=en-rss-en-world-4025-rdf"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/features/2026/12/31/from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba?traffic_source=rss"
+    }
+   ]
+  },
+  {
+   "title": "Washington weighs new strikes on Iran, and oil jumps",
+   "points": [
+    "Brent crude rose more than 4.5% on 31 December and topped $88 a barrel.",
+    "US media report that the president is seriously considering new strikes on Iran but has made no final decision.",
+    "Iran accuses Israel of killing its scientists in a truck explosion on 20 December. Israel has not claimed it.",
+    "If confirmed, it would be the first targeted killing in Iran since the April ceasefire."
+   ],
+   "watch": "Washington's decision, and whether the April ceasefire survives.",
+   "sources": [
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran?traffic_source=rss"
+    }
+   ]
+  },
+  {
+   "title": "Lebanon tenses as UN peacekeepers prepare to leave",
+   "points": [
+    "More than 7,500 UN peacekeepers will leave southern Lebanon over the next year, ending a mission of 48 years.",
+    "Israel killed a senior Hezbollah commander near Beirut, its first strike around the capital in six months.",
+    "Israel still occupies about 6% of Lebanon, and hundreds of thousands of people are displaced.",
+    "The EU will support the Lebanese army but won't replace the UN force."
+   ],
+   "watch": "Who monitors the June ceasefire once the peacekeepers go.",
+   "sources": [
+    {
+     "name": "Responsible Statecraft",
+     "url": "https://responsiblestatecraft.org/us-israel-lebanon-agreement/"
+    },
+    {
+     "name": "France 24",
+     "url": "https://www.france24.com/en/tv-shows/focus/20261231-what-next-after-unifil-un-peacekeepers-begin-withdrawing-from-southern-lebanon"
+    },
+    {
+     "name": "UN News",
+     "url": "https://news.un.org/feed/view/en/story/2026/12/1169088"
+    }
+   ]
+  },
+  {
+   "title": "The US bans Chinese cars until at least 2042",
+   "points": [
+    "The new law bans making, importing or selling Chinese vehicles and related technology in the US.",
+    "It had support from both parties, over national security and jobs. It can be extended indefinitely.",
+    "High tariffs already kept most Chinese cars out. Beijing reacted angrily, which raises the risk of a wider trade war.",
+    "Separate tariffs of 15% on refined copper start on 1 January and double to 30% a year later."
+   ],
+   "watch": "How Beijing responds.",
+   "sources": [
+    {
+     "name": "BBC World",
+     "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "name": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill"
+    }
+   ]
+  },
+  {
+   "title": "Drones kill a journalist as Sudan's war nears Ethiopia",
+   "points": [
+    "Al Jazeera cameraman Al-Tayeb Hassan died in a drone attack on a hotel in Gedaref, near the Ethiopian border.",
+    "A colleague says a second drone hit the room while others tried to evacuate him.",
+    "Sudanese military sources blame the paramilitary RSF, which has not commented.",
+    "The army says RSF fighters entered from Ethiopia, and Ethiopia denies allowing attacks from its territory.",
+    "The war has killed at least 150,000 people since April 2023."
+   ],
+   "watch": null,
+   "sources": [
+    {
+     "name": "BBC World",
+     "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss"
+    }
+   ]
+  },
+  {
+   "title": "DR Congo's Ebola outbreak passes 7,000 deaths",
+   "points": [
+    "Health authorities count more than 14,000 confirmed cases and 7,184 deaths in eight provinces since April.",
+    "About half of those infected die. 297 frontline health workers have also caught the virus.",
+    "All 55 new cases in the 28 December report were in Ituri and North Kivu, with one newly affected zone, Kamango.",
+    "Insecurity, displacement, health worker strikes and resistance to treatment centres slow the response."
+   ],
+   "watch": null,
+   "sources": [
+    {
+     "name": "UN News",
+     "url": "https://news.un.org/feed/view/en/story/2026/12/1169090"
+    }
+   ]
+  }
+ ],
  "items": [
   {
    "url": "https://news.un.org/feed/view/en/story/2026/12/1169092",
@@ -60,7 +195,14 @@
    "visual": false,
    "rank": 5,
    "teaser": "Twenty-one Indigenous governments share a 10-year deal in place of short grants.",
-   "summary": "The Northwest Territories is trying project finance for permanence, which pools long-term public and private money for community-led and Indigenous-led conservation. The 10-year agreement was signed in November 2024 by 21 Indigenous governments, the federal and territorial governments, and private philanthropies led by the Pew Charitable Trusts. Dahti Tsetso, who is Tłı̨chǫ Dene, heads the trust that runs it. The model aims to replace small grants that expire every few years."
+   "summary": "The Northwest Territories is trying project finance for permanence, which pools long-term public and private money for community-led and Indigenous-led conservation. The 10-year agreement was signed in November 2024 by 21 Indigenous governments, the federal and territorial governments, and private philanthropies led by the Pew Charitable Trusts. Dahti Tsetso, who is Tłı̨chǫ Dene, heads the trust that runs it. The model aims to replace small grants that expire every few years.",
+   "points": [
+    "21 Indigenous governments share C$375 million over 10 years: C$300 million federal, C$75 million from donors.",
+    "Indigenous partners control the decisions. Drafting the deal together took about two years.",
+    "Year one: C$18.4 million spent, and 22,000 sq km of protected area from the Tłı̨chǫ government.",
+    "No ecological results are reported yet, and one person interviewed says caribou are at their lowest numbers ever."
+   ],
+   "watch": null
   },
   {
    "url": "https://spectrum.ieee.org/engineering-milestones-in-2027",
@@ -84,7 +226,14 @@
    "visual": false,
    "rank": 7,
    "teaser": "Drilling could begin in March 2027, and Argentina is fighting it in the courts.",
-   "summary": "The Sea Lion project would be the first commercial oil development in Falklands waters, and drilling could begin in March 2027. Argentina is contesting it through courts, economic penalties and regional diplomacy. On 4 December 2026 the presidents of the Mercosur bloc backed its sovereignty claim. Britain's position rests on self-determination: in a 2013 referendum, 99.8 per cent of voters chose to remain a British Overseas Territory."
+   "summary": "The Sea Lion project would be the first commercial oil development in Falklands waters, and drilling could begin in March 2027. Argentina is contesting it through courts, economic penalties and regional diplomacy. On 4 December 2026 the presidents of the Mercosur bloc backed its sovereignty claim. Britain's position rests on self-determination: in a 2013 referendum, 99.8 per cent of voters chose to remain a British Overseas Territory.",
+   "points": [
+    "The field holds an estimated 1.7 billion barrels in place. Israel's Navitas owns 65% and Britain's Rockhopper 35%.",
+    "On 28 November the sea tribunal in Hamburg refused, 18 to 3, to halt the project.",
+    "Argentina is turning to sanctions instead: over 65 companies and funds face proceedings. Halliburton and SLB have ruled out working on it.",
+    "The author expects more pressure, short of force, before Argentina's 2027 election."
+   ],
+   "watch": "21 March 2027, the earliest date for drilling."
   },
   {
    "url": "https://www.archdaily.com/1042422/shamballa-opens-in-italy-as-a-3d-printed-research-site-exploring-self-sufficient-sustainable-living",
@@ -96,7 +245,14 @@
    "visual": false,
    "rank": 8,
    "teaser": "A farm printed on site is the centrepiece of an open-air laboratory for living.",
-   "summary": "Shamballa is an 8-hectare research site in the hills of Emilia-Romagna, opened in June 2026 by the 3D printing company WASP and the botanical perfumery Olfattiva. Its centrepiece is Itaca, a self-sufficient farm built with 3D printing and designed as a replicable model. The site also has a makers' laboratory, a medicinal garden, automated gardens and rainwater harvesting. WASP develops printers that can build full-sized homes from local materials such as raw earth and clay."
+   "summary": "Shamballa is an 8-hectare research site in the hills of Emilia-Romagna, opened in June 2026 by the 3D printing company WASP and the botanical perfumery Olfattiva. Its centrepiece is Itaca, a self-sufficient farm built with 3D printing and designed as a replicable model. The site also has a makers' laboratory, a medicinal garden, automated gardens and rainwater harvesting. WASP develops printers that can build full-sized homes from local materials such as raw earth and clay.",
+   "points": [
+    "The walls are printed from natural lime and a low-carbon binder, with rice husk and natural insulation added.",
+    "Wiring and radiant heating go in during printing, which saves time and cost.",
+    "Around it grow about 500 old-variety fruit trees and 50,000 aromatic and medicinal plants.",
+    "The makers claim a \"near-zero\" cost. The article gives no figures to check that."
+   ],
+   "watch": null
   },
   {
    "url": "https://www.theguardian.com/world/2026/dec/31/30-years-anc-domination-south-african-politics-fading",
@@ -168,7 +324,15 @@
    "visual": false,
    "rank": 14,
    "teaser": "Sensors, AI forecasts and local knowledge could buy Himalayan villages precious time.",
-   "summary": "Floods in Nepal and Tibet killed nearly 1,500 people in 2026, with more than 5,000 reported missing. The Himalayas hold over 90,000 glaciers, and mountain weather is hard for conventional models to forecast. This piece looks at whether better sensors and AI forecasting, combined with traditional knowledge, can improve warnings for the communities below."
+   "summary": "Floods in Nepal and Tibet killed nearly 1,500 people in 2026, with more than 5,000 reported missing. The Himalayas hold over 90,000 glaciers, and mountain weather is hard for conventional models to forecast. This piece looks at whether better sensors and AI forecasting, combined with traditional knowledge, can improve warnings for the communities below.",
+   "points": [
+    "In the 2026 Nepal disaster, text alerts came 38 minutes after the glacier fell.",
+    "One station reports daily snow or rain above 4,000 m, for a river headwater region of 566,000 sq km.",
+    "The author, a mountain climate scientist, proposes pressure sensors on lake beds, which weigh snowfall and could flag avalanches.",
+    "AI forecasts already gave up to four weeks' monsoon notice to about 38 million farmers in India.",
+    "Limits: AI trained on past events may fail in a warmer climate. This is an opinion piece."
+   ],
+   "watch": null
   },
   {
    "url": "https://www.archdaily.com/1017261/why-architects-keep-returning-to-lime",
@@ -204,7 +368,14 @@
    "visual": false,
    "rank": 17,
    "teaser": "Machine learning on satellite images picks out single trees, even on small farms.",
-   "summary": "Rwanda and Tanzania both want more trees to restore deforested land and fight climate change, but first need to know how many they have. A study in the Journal of Remote Sensing used machine learning on satellite images to count individual trees, a hard task because canopies blur together. The authors say earlier satellite inventories were closer to educated guesses. Better counts could direct planting to the areas where trees would help most."
+   "summary": "Rwanda and Tanzania both want more trees to restore deforested land and fight climate change, but first need to know how many they have. A study in the Journal of Remote Sensing used machine learning on satellite images to count individual trees, a hard task because canopies blur together. The authors say earlier satellite inventories were closer to educated guesses. Better counts could direct planting to the areas where trees would help most.",
+   "points": [
+    "The model counted about 5.25 billion trees: 213 million in Rwanda and 5 billion in Tanzania.",
+    "About 51% stand outside land classed as forest, which matters for farms with trees.",
+    "Free Sentinel satellite images did nearly as well as paid ones.",
+    "An outside expert notes that the method estimates trees per patch and does not count each one."
+   ],
+   "watch": null
   },
   {
    "url": "https://www.optimistdaily.com/2026/12/climate-attribution-science-just-changed-the-rules-for-fossil-fuel-lawsuits-2/",
@@ -264,7 +435,14 @@
    "visual": false,
    "rank": 22,
    "teaser": "For a whole month, American solar panels made more power than coal plants did.",
-   "summary": "Canary Media sums up the US energy transition in 2026 with 10 charts. In March, renewables generated more electricity than natural gas plants over a month for the first time. In May, solar alone passed coal over a month, also a first. The charts cover setbacks too, including a slump in electric vehicles after federal incentives were ended."
+   "summary": "Canary Media sums up the US energy transition in 2026 with 10 charts. In March, renewables generated more electricity than natural gas plants over a month for the first time. In May, solar alone passed coal over a month, also a first. The charts cover setbacks too, including a slump in electric vehicles after federal incentives were ended.",
+   "points": [
+    "Renewables beat gas over a whole month for the first time in March. Solar alone beat coal in May.",
+    "Wind, solar and batteries made up over 90% of recently added capacity.",
+    "Data centres have set off a wave of proposed gas plants, though not all will be built.",
+    "Home solar faces its worst year since 2020 after its tax credit ended. Heat pump shipments stayed strong without theirs."
+   ],
+   "watch": null
   },
   {
    "url": "https://smallfarms.cornell.edu/2026/12/dont-just-plant-trees/",
@@ -276,7 +454,15 @@
    "visual": false,
    "rank": 23,
    "teaser": "A tree-planting advocate explains how good intentions turn into failed plantings.",
-   "summary": "Trees on farms can improve soil, shade, water quality and habitat, and the author promotes them for a living. This Cornell Small Farms piece warns about plantings that fail to thrive, create unforeseen work or yield crops the grower cannot sell. Such failures also give agroforestry a bad name. The advice is aimed at anyone tempted to order more trees than they can care for."
+   "summary": "Trees on farms can improve soil, shade, water quality and habitat, and the author promotes them for a living. This Cornell Small Farms piece warns about plantings that fail to thrive, create unforeseen work or yield crops the grower cannot sell. Such failures also give agroforestry a bad name. The advice is aimed at anyone tempted to order more trees than they can care for.",
+   "points": [
+    "Plan for 3 to 5 years of watering, weeding, mulching and tube checks, several times a season.",
+    "Garden scale works and machine scale works. The middle, too big for hand tools and too small for machines, is where growers get overwhelmed.",
+    "Find the buyer before planting. Chestnuts at $9 to 10 a pound sell in 50 to 100 lb orders, and that price won't hold for 50,000 lb.",
+    "Trees take 5 years or more to yield well. Grow hay, vegetables or berries between the rows meanwhile.",
+    "Before buying, ask a friend to question you on where each tree goes and who will tend it."
+   ],
+   "watch": null
   },
   {
    "url": "https://thediplomat.com/2026/12/myanmar-concludes-regional-peace-conferences-major-armed-groups-stay-away/",
@@ -300,7 +486,15 @@
    "visual": false,
    "rank": 25,
    "teaser": "A bamboo guest house raised above the floods in the cyclone-hit Sundarbans.",
-   "summary": "QX Design of Kolkata built Aronnyok for the NGO Mukti on a two-acre site beside a tidal creek, about ninety kilometres south of the city. Cyclones Amphan and Yaas had both passed through, so resilience was a condition of the commission. The design lifts a village house above flood level under a big curved thatch roof. The architects tell the story in their own words."
+   "summary": "QX Design of Kolkata built Aronnyok for the NGO Mukti on a two-acre site beside a tidal creek, about ninety kilometres south of the city. Cyclones Amphan and Yaas had both passed through, so resilience was a condition of the commission. The design lifts a village house above flood level under a big curved thatch roof. The architects tell the story in their own words.",
+   "points": [
+    "Rooms sit on splayed concrete stilts above flood level. The open ground floor is a community space.",
+    "The bamboo roof follows a Bengali curved form and is engineered for winds of 180 km/h. Lashings are fishing-net rope.",
+    "The upper floor is a shallow brick dome slab, at about a third of the cost of a normal concrete slab.",
+    "It is reported to have come through four cyclones without structural damage or leaks.",
+    "The catch: with no experienced contractor, the architects had to be on site for weeks at a time."
+   ],
+   "watch": null
   },
   {
    "url": "https://www.optimistdaily.com/2026/12/period-tax-scrapped-in-pakistan-what-the-ruling-means-for-women-2/",
@@ -360,7 +554,14 @@
    "visual": false,
    "rank": 30,
    "teaser": "A Portuguese village of under 200 people is taking a lithium mine to the nation.",
-   "summary": "Residents of Covas do Barroso in northern Portugal have opposed a lithium project since 2018. Operations are due to begin in 2027, and social media has brought their campaign national attention. A public consultation in December on enlarging the mining area drew a record 21,400 responses, with results still to come. A march in Lisbon is planned for 6 February."
+   "summary": "Residents of Covas do Barroso in northern Portugal have opposed a lithium project since 2018. Operations are due to begin in 2027, and social media has brought their campaign national attention. A public consultation in December on enlarging the mining area drew a record 21,400 responses, with results still to come. A march in Lisbon is planned for 6 February.",
+   "points": [
+    "Covas do Barroso has fewer than 200 people. Its campaign account has over 60,000 followers.",
+    "Mining is due to start in 2027, with first production a year later. The EU calls the mine a strategic project, and opponents are challenging that label at its top court.",
+    "The movement says three projects could use up to 6 million litres of water a day.",
+    "The company, Savannah, says its critics' arguments are partly or totally wrong. The article mostly quotes the movement."
+   ],
+   "watch": "The march in Lisbon on 6 February."
   },
   {
    "url": "https://naturalbuildingblog.com/the-benefits-of-earth-sheltered-homes/",
@@ -384,7 +585,13 @@
    "visual": false,
    "rank": 32,
    "teaser": "Bogotá tested safer streets with paint and planters before pouring any concrete.",
-   "summary": "A dangerous junction in the San Felipe neighbourhood was changed first with paint, plants and street furniture. Barriers redirected through traffic and kept local access, inspired by Barcelona's superblocks and London's low-traffic neighbourhoods. Work began in 2020, and organisers tested proposals at local cultural events. The city also gathered feedback from 765 people in 22 activities."
+   "summary": "A dangerous junction in the San Felipe neighbourhood was changed first with paint, plants and street furniture. Barriers redirected through traffic and kept local access, inspired by Barcelona's superblocks and London's low-traffic neighbourhoods. Work began in 2020, and organisers tested proposals at local cultural events. The city also gathered feedback from 765 people in 22 activities.",
+   "points": [
+    "The city tested with paint, planters and barriers first, then made changes permanent. 765 people took part in 22 activities.",
+    "Result: 1,745 sq m of pedestrian space and 30 redesigned junctions. Speeds on inner streets fell from 17.3 to 14.3 km/h.",
+    "The awkward part: injury or fatal crashes rose from 27 to 37 in the same period. One evaluator calls the results \"very far from conclusive\"."
+   ],
+   "watch": "33 such neighbourhoods planned by 2035."
   },
   {
    "url": "https://thediplomat.com/2026/12/can-indonesia-learn-from-its-nickel-experience-as-it-enters-the-ai-era/",
@@ -408,7 +615,14 @@
    "visual": false,
    "rank": 34,
    "teaser": "Divers found mats the size of football fields, smothering coral on a remote atoll.",
-   "summary": "In 2019 the seaweed specialist Heather Spalding dived off Manawai, an uninhabited atoll in Papahānaumokuākea National Marine Sanctuary, and found a red alga they could not identify. It covered the reefs in dense mats, and the corals beneath had turned white. The alga breaks apart easily and sticks to whatever it touches. The survey ship quarantined for days to avoid spreading it, and bioGraphic follows the effort to solve the mystery."
+   "summary": "In 2019 the seaweed specialist Heather Spalding dived off Manawai, an uninhabited atoll in Papahānaumokuākea National Marine Sanctuary, and found a red alga they could not identify. It covered the reefs in dense mats, and the corals beneath had turned white. The alga breaks apart easily and sticks to whatever it touches. The survey ship quarantined for days to avoid spreading it, and bioGraphic follows the effort to solve the mystery.",
+   "points": [
+    "The mystery seaweed smothering Hawaiian reefs was named Chondria tumulosa in 2020. Its origin is still unknown.",
+    "It spreads mainly by fragments that drift and clone themselves, and it resists freezing, heat and bleach.",
+    "The only DNA relative found so far is in the Marshall Islands, and it isn't the source. Marine debris may have carried it.",
+    "Green turtles eat it, and could also spread it to the main islands."
+   ],
+   "watch": null
   },
   {
    "url": "https://restofworld.org/2026/chinas-ai-data-center-boom-is-drawing-in-non-tech-companies-and-debt/?utm_source=rss&utm_medium=rss&utm_campaign=feeds",
@@ -444,7 +658,15 @@
    "visual": false,
    "rank": 37,
    "teaser": "Look, lift, whip and listen: simple checks sort strong poles from weak ones.",
-   "summary": "Bamboo poles vary naturally, so builders sort them into quality categories using standards such as ISO 19624. Bamboo U explains the first checks: look down each pole for bends, then note blemishes, cracks and insect damage. Colour can hint at age and dryness. Next, lift and rotate the pole to judge its taper and wall thickness, then whip it slightly to feel its flexibility."
+   "summary": "Bamboo poles vary naturally, so builders sort them into quality categories using standards such as ISO 19624. Bamboo U explains the first checks: look down each pole for bends, then note blemishes, cracks and insect damage. Colour can hint at age and dryness. Next, lift and rotate the pole to judge its taper and wall thickness, then whip it slightly to feel its flexibility.",
+   "points": [
+    "Sight down each pole. A slight curve may be fine, but extreme warping or a double bend can rule it out.",
+    "Turn it to judge taper and wall thickness, and whip the tip gently. A crisp sound suggests good curing, a dull thud decay or moisture.",
+    "Reject for structure: insect holes, tunnelling, surface rot, or cracks running across three or more adjacent sections.",
+    "Closer nodes help joints and shear strength. Irregular poles can still become furniture or decoration.",
+    "Before building, test a sample from each batch. Critical parts need proper bending and shear tests."
+   ],
+   "watch": null
   },
   {
    "url": "https://reasonstobecheerful.world/traveling-museum-of-palestinian-nature/",
@@ -456,7 +678,14 @@
    "visual": false,
    "rank": 38,
    "teaser": "A trailer full of beetles, birds and shells brings Palestinian nature to its children.",
-   "summary": "The Palestine Museum of Natural History in Bethlehem runs a mobile museum that visits communities across the West Bank. Its cabinets hold preserved reptiles, butterflies, shells and dried plants. Checkpoints and fragile cargo make each journey slow. Staff estimate that it travelled tens of thousands of kilometres between 2023 and 2025."
+   "summary": "The Palestine Museum of Natural History in Bethlehem runs a mobile museum that visits communities across the West Bank. Its cabinets hold preserved reptiles, butterflies, shells and dried plants. Checkpoints and fragile cargo make each journey slow. Staff estimate that it travelled tens of thousands of kilometres between 2023 and 2025.",
+   "points": [
+    "The truck had visited 114 rural West Bank communities by November 2025. Visitors have since started school clubs and native plant gardens.",
+    "The team found a rare spadefoot toad in 2016. Its pond was then protected, and can no longer be reached.",
+    "Checkpoint gates rose from about 600 in 2023 to close to 900.",
+    "The mobile museum has now paused because of violence and land seizures. The museum in Bethlehem is still open."
+   ],
+   "watch": null
   },
   {
    "url": "https://e360.yale.edu/digest/nasa-satellite-images-2026",
@@ -502,13 +731,13 @@
    "published": 1797638400,
    "key": "8e172520fb9a",
    "visual": true,
-   "rank": 42,
-   "teaser": "At a rich country's poverty line, 80% of the world still counts as poor.",
-   "summary": "The World Bank's extreme poverty line is $3 a day. This chart uses $30 a day, based on the lines that high-income countries set for themselves. By that measure the share in poverty fell from 87% in 1990 to 80% in 2026, while the number of people rose from 4.6 to 6.6 billion. The authors argue that both lines are needed to see progress and the distance left.",
    "full": [
     1350,
     1350
-   ]
+   ],
+   "rank": 42,
+   "teaser": "At a rich country's poverty line, 80% of the world still counts as poor.",
+   "summary": "The World Bank's extreme poverty line is $3 a day. This chart uses $30 a day, based on the lines that high-income countries set for themselves. By that measure the share in poverty fell from 87% in 1990 to 80% in 2026, while the number of people rose from 4.6 to 6.6 billion. The authors argue that both lines are needed to see progress and the distance left."
   },
   {
    "url": "https://www.resilience.org/stories/2026-12-22/agrivoltaics-the-good-the-bad-and-the-ugly/",
