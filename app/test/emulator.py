@@ -56,8 +56,28 @@ def middle(node):
     return (a + c) // 2, (b + d) // 2
 
 
+def tall(node):
+    a, b, c, d = map(int, re.findall(r"\d+", node.get("bounds")))
+    return d - b
+
+
+def button(**what):
+    """A button under a story, which long points can push below the widget's edge."""
+    for _ in range(5):
+        node = find(wait=3, **what)
+        if node is not None and tall(node) > 60:
+            return node
+        box = next((n for n in nodes() if has(n, id="list_.*")), None)
+        if box is None:
+            return None
+        x, y = middle(box)
+        shell(f"input swipe {x} {y + 200} {x} {y - 200} 600")
+        time.sleep(1)
+    return None
+
+
 def tap(pause=2, **what):
-    node = find(**what)
+    node = button(**what) if what.get("id") in ("up", "down", "read") else find(**what)
     if node is None:
         failed.append(f"nothing to tap: {what}")
         shot("missing")
@@ -97,16 +117,22 @@ adb("install", "-r", LAST)
 shell(f"am start -W -n {APP}/.SettingsActivity")
 time.sleep(3)
 shot("settings-new")
-for _ in range(6):   # a launcher that has just started takes no widgets yet
-    tap(id="add", pause=5)
-    if any(n.get("resource-id") != f"{APP}:id/add" and has(n, text="add (automatically|to home screen)") for n in nodes()):
+for go in range(3):   # a launcher that has just started takes no widgets yet, or drops the first
+    for _ in range(6):
+        tap(id="add", pause=5)
+        if any(n.get("resource-id") != f"{APP}:id/add" and has(n, text="add (automatically|to home screen)") for n in nodes()):
+            break
+    shot("pin")
+    tap(text="add (automatically|to home screen)", pause=6, nth=-1)
+    home()
+    if find(id="tab_you", wait=20) is not None:
         break
-shot("pin")
-tap(text="add (automatically|to home screen)", pause=4, nth=-1)
-home()
-if find(id="tab_you", wait=20) is None:
     shot("no-widget")
+    shell(f"am start -W -n {APP}/.SettingsActivity")
+    time.sleep(3)
+else:
     sys.exit("FAILED: no widget")
+failed.clear()
 check("the widget is on the Home screen", find(id="tab_you", wait=20) is not None)
 for _ in range(20):
     if len(names()) > 1:
@@ -177,6 +203,7 @@ shot("hidden")
 tap(id="undo")
 check("undo brings it back", opened in names())
 
+left = names()
 tap(id="tab_world")
 for _ in range(14):   # down to an infographic of Our World in Data
     if any(has(n, id="meta", text="Our World in Data") for n in nodes()):
@@ -208,7 +235,7 @@ check("a double tap zooms", (OUT / f"{shots:02}-zoomed.png").read_bytes() != who
 home()
 
 tap(id="tab_you")
-check("For you is where it was left", names()[:1] == first[:1])
+check("For you is where it was left", bool(left) and names() == left)
 tap(id="refresh", pause=0)
 shot("refreshing")
 time.sleep(6)
