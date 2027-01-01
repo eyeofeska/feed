@@ -3,6 +3,7 @@ name: Collect headlines
 on:
   schedule:
     - cron: "23 */4 * * *" # every 4 hours
+    - cron: "47 15 * * *" # 00:47 in Japan: fresh headlines for the daily picks at 03:12, with room for GitHub starting up to 2 hours late
   push:
     branches: [main]
     paths: [sources.json, build.py, .github/workflows/build.yml]
@@ -17,7 +18,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 32
     steps:
       - uses: actions/checkout@v4
       - name: Get the last data
@@ -27,7 +28,18 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install feedparser==6.0.11 requests==2.32.3 trafilatura==2.0.0 pillow==11.0.0
-      - run: python build.py
+      - name: Collect (up to 3 tries, each from the last good data, because a library sometimes crashes)
+        run: |
+          mkdir -p data
+          cp -r data "$RUNNER_TEMP/before"
+          for try in 1 2 3; do
+            if timeout 540 python build.py; then exit 0; fi
+            echo "::warning::Try $try failed"
+            rm -rf data
+            cp -r "$RUNNER_TEMP/before" data
+            sleep 20
+          done
+          exit 1
       - name: Save the data (one commit on its own branch, so that old pictures do not pile up)
         run: |
           git config --global user.name "github-actions[bot]"
