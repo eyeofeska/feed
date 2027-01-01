@@ -1,0 +1,219 @@
+"""Puts the widget on an emulator's Home screen, taps through it and says what failed. Screenshots go to the folder named first."""
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+OUT, APK, APP = Path(sys.argv[1]), sys.argv[2], "io.github.eyeofeska.feed"
+OUT.mkdir(parents=True, exist_ok=True)
+failed, shots = [], 0
+
+
+def adb(*args, raw=False, timeout=90):
+    out = subprocess.run(["adb", *args], capture_output=True, timeout=timeout).stdout
+    return out if raw else out.decode(errors="replace")
+
+
+def shell(command):
+    return adb("shell", command)
+
+
+def shot(name):
+    global shots
+    shots += 1
+    (OUT / f"{shots:02}-{name}.png").write_bytes(adb("exec-out", "screencap", "-p", raw=True))
+
+
+def nodes():
+    for _ in range(4):
+        shell("rm -f /sdcard/w.xml; uiautomator dump /sdcard/w.xml")
+        text = shell("cat /sdcard/w.xml")
+        if text.startswith("<?xml"):
+            return list(ET.fromstring(text).iter("node"))
+        time.sleep(1)
+    return []
+
+
+def has(node, *, text=None, id=None, says=None):
+    return ((text is None or re.search(text, node.get("text", ""), re.I)) and (id is None or node.get("resource-id", "").endswith("id/" + id))
+            and (says is None or re.search(says, node.get("content-desc", ""), re.I)))
+
+
+def find(wait=15, nth=0, **what):   # nth -1 is the last
+    end = time.time() + wait
+    while True:
+        hits = [n for n in nodes() if has(n, **what)]
+        if len(hits) > nth:
+            return hits[nth]
+        if time.time() > end:
+            return None
+
+
+def middle(node):
+    a, b, c, d = map(int, re.findall(r"\d+", node.get("bounds")))
+    return (a + c) // 2, (b + d) // 2
+
+
+def tap(pause=2, **what):
+    node = find(**what)
+    if node is None:
+        failed.append(f"nothing to tap: {what}")
+        shot("missing")
+        return None
+    shell("input tap %d %d" % middle(node))
+    time.sleep(pause)
+    return node
+
+
+def check(name, good):
+    print("ok  " if good else "FAIL", name, flush=True)
+    if not good:
+        failed.append(name)
+        shot("FAIL")
+        seen(name)
+
+
+def front():
+    return " ".join(re.findall(r"(?:topResumedActivity|mResumedActivity)[=:].*", shell("dumpsys activity activities")))
+
+
+def home():
+    shell("input keyevent HOME")
+    time.sleep(2)
+
+
+def seen(what):
+    """What stands on the screen, for the log."""
+    print(what, [(n.get("resource-id", "").split("/")[-1], n.get("text") or n.get("content-desc")) for n in nodes() if n.get("text") or n.get("content-desc")][:40], flush=True)
+
+
+def names():
+    return [n.get("text") for n in nodes() if has(n, id="name")]
+
+
+adb("install", "-r", APK)
+shell(f"am start -W -n {APP}/.SettingsActivity")
+time.sleep(3)
+shot("settings-new")
+for _ in range(6):   # a launcher that has just started takes no widgets yet
+    tap(id="add", pause=5)
+    if any(n.get("resource-id") != f"{APP}:id/add" and has(n, text="add (automatically|to home screen)") for n in nodes()):
+        break
+shot("pin")
+tap(text="add (automatically|to home screen)", pause=4, nth=-1)
+home()
+if find(id="tab_you", wait=20) is None:
+    shot("no-widget")
+    sys.exit("FAILED: no widget")
+check("the widget is on the Home screen", find(id="tab_you", wait=20) is not None)
+for _ in range(20):
+    if len(names()) > 1:
+        break
+    time.sleep(2)
+time.sleep(12)   # pictures
+shot("for-you")
+first = names()
+check("stories show", len(first) > 1)
+
+for tab in ("architecture", "land", "tech", "hopeful", "world"):
+    tap(id="tab_" + tab)
+    shot("tab-" + tab)
+    check(f"tab {tab} has its own stories", names() and names() != first)
+tap(id="tab_you")
+
+tap(id="head", nth=1)
+shot("unfolded")
+check("a tap unfolds a summary", find(id="summary", wait=5) is not None)
+opened = first[1] if len(first) > 1 else ''
+tap(id="up")
+check("voted up", find(says="voted up", wait=5) is not None)
+shot("voted-up")
+
+tap(id="read", pause=1)
+time.sleep(5)
+where = front()
+print("in front after Read:", where)
+shot("read")
+check("Read opens a page", "launcher" not in where.lower() and APP not in where)
+print(shell("logcat -d -s Feed:*  ActivityTaskManager:W"))
+home()
+check("taps still go by the receiver", "by activity from now on" not in shell("logcat -d -s Feed:*"))
+
+tap(id="down")
+check("voted down, with an undo", find(id="undo", wait=5) is not None)
+shot("hidden")
+tap(id="undo")
+check("undo brings it back", opened in names())
+
+tap(id="tab_world")
+for _ in range(14):   # down to an infographic of Our World in Data
+    if any(has(n, id="meta", text="Our World in Data") for n in nodes()):
+        break
+    box = find(id="list_world")
+    x, y = middle(box)
+    shell(f"input swipe {x} {y + 250} {x} {y - 250} 500")
+    time.sleep(1)
+shot("scrolled")
+tap(id="meta", text="Our World in Data", pause=6)
+shot("chart")
+box = find(id="list_world")
+x, y = middle(box)
+shell(f"input swipe {x} {y + 300} {x} {y - 300} 600")
+time.sleep(1)
+shot("chart-lower")
+tap(says="infographic", pause=4)
+check("the chart opens on the full screen", "ZoomActivity" in front())
+shot("zoom")
+whole = (OUT / f"{shots:02}-zoom.png").read_bytes()
+def fingers(line):
+    shell(f"printf 'type= raw events\\ncount= 1\\nspeed= 1.0\\nstart data >>\\n{line}\\n' > /sdcard/m.txt; monkey -f /sdcard/m.txt 1")
+    time.sleep(1)
+
+
+fingers("Tap(500,1100,30)\\nUserWait(60)\\nTap(500,1100,30)")
+shot("zoomed")
+check("a double tap zooms", (OUT / f"{shots:02}-zoomed.png").read_bytes() != whole)   # ZoomTest pinches
+home()
+
+tap(id="tab_you")
+check("For you is where it was left", names()[:1] == first[:1])
+tap(id="refresh", pause=0)
+shot("refreshing")
+time.sleep(6)
+check("refresh ends", find(id="refresh", wait=20) is not None)
+
+shell(f"am start -W -n {APP}/.SettingsActivity")
+time.sleep(2)
+shot("settings")
+bar = find(id="ground")
+a, b, c, d = map(int, re.findall(r"\d+", bar.get("bounds")))
+shell(f"input swipe {(a + c) // 2} {(b + d) // 2} {a + 5} {(b + d) // 2} 500")
+time.sleep(1)
+print([n.get("text") for n in nodes() if has(n, id="percent") or has(n, id="status")])
+home()
+shot("transparent")
+
+# The other way for taps, for a phone that lets no receiver open pages
+adb("root")
+time.sleep(4)
+state = f"/data/data/{APP}/files/state.json"
+shell(f"sed -i 's/\"viaActivity\":false/\"viaActivity\":true/' {state}; kill $(pidof {APP})")
+time.sleep(2)
+print("by activity:", "viaActivity\":true" in shell(f"cat {state}"))
+tap(id="tab_land")
+tap(id="head", pause=3)
+check("by activity, a tap unfolds", find(id="read", wait=8) is not None)
+shot("by-activity")
+tap(id="read", pause=5)
+check("by activity, Read opens a page", "launcher" not in front().lower() and APP not in front())
+home()
+
+log = adb("logcat", "-d")
+(OUT / "log.txt").write_text(log)
+check("no crash", "FATAL EXCEPTION" not in log or APP not in log[log.find("FATAL EXCEPTION"):][:600])
+check("the Home screen accepts the widget", not re.search(r"Error inflating AppWidget|RemoteViews for widget update exceeds|Binary XML.*feed", log))
+print("\n".join(re.findall(r".*(?:AppWidgetHostView|RemoteViews|Feed  ).*", log)[-20:]))
+if failed:
+    sys.exit("FAILED: " + "; ".join(failed))

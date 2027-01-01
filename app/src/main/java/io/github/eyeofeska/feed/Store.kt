@@ -1,0 +1,65 @@
+package io.github.eyeofeska.feed
+
+import android.content.Context
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+
+/** All that the app remembers. Votes live only here, on the phone. */
+class State(
+    var plan: String = "",                  // which list the 12 came from
+    var day: List<Story> = emptyList(),
+    var past: List<String> = emptyList(),   // shown on earlier days
+    var votes: List<Vote> = emptyList(),    // newest first
+    var undo: String? = null,
+    var tab: String = "",                   // "" is For you
+    var open: String? = null,
+    var updated: Long = 0,                  // seconds
+    var picksAt: Long = 0,                  // of the list in use, 0 if votes and dates decide
+    var offline: Boolean = false,
+    var ground: Int = 35,                   // percent
+    var viaActivity: Boolean = false,       // see TapReceiver
+) {
+    @Transient var loading = false          // not kept: a killed refresh must not spin for ever
+
+    fun json(): JSONObject = JSONObject().put("plan", plan).put("day", JSONArray(day.map { it.json() })).put("past", JSONArray(past)).put("votes", JSONArray(votes.map { it.json() }))
+        .put("undo", undo).put("tab", tab).put("open", open).put("updated", updated).put("picksAt", picksAt).put("offline", offline).put("ground", ground).put("viaActivity", viaActivity)
+
+    companion object {
+        fun of(o: JSONObject) = State(o.optString("plan"), o.getJSONArray("day").objects().map(Story::of), o.getJSONArray("past").let { a -> (0 until a.length()).map(a::getString) },
+            o.getJSONArray("votes").objects().map(Vote::of), o.optString("undo").ifEmpty { null }, o.optString("tab"), o.optString("open").ifEmpty { null },
+            o.optLong("updated"), o.optLong("picksAt"), o.optBoolean("offline"), o.optInt("ground", 35), o.optBoolean("viaActivity"))
+    }
+}
+
+object Store {
+    private var state: State? = null
+    private var feed: List<Story>? = null
+
+    @Synchronized
+    fun <T> edit(ctx: Context, change: (State) -> T): T {
+        val s = read(ctx)
+        return change(s).also { save(File(ctx.filesDir, "state.json"), s.json().toString().toByteArray()) }
+    }
+
+    @Synchronized
+    fun <T> look(ctx: Context, see: (State) -> T): T = see(read(ctx))
+
+    private fun read(ctx: Context) = state ?: run {
+        val file = File(ctx.filesDir, "state.json")
+        (if (file.exists()) runCatching { State.of(JSONObject(file.readText())) }.getOrNull() else null) ?: State()
+    }.also { state = it }
+
+    @Synchronized
+    fun feed(ctx: Context): List<Story> = feed ?: runCatching { Logic.feed(Net.file(ctx, "feed.json").readText()) }.getOrDefault(emptyList()).also { if (it.isNotEmpty()) feed = it }
+
+    @Synchronized
+    fun forgetFeed() { feed = null }
+
+    /** Whole or not at all, so that a phone that dies in between keeps the votes. */
+    fun save(file: File, bytes: ByteArray) {
+        val part = File.createTempFile("part", null, file.parentFile)
+        part.writeBytes(bytes)
+        if (!part.renameTo(file)) part.delete()
+    }
+}
