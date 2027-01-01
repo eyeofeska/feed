@@ -1,6 +1,6 @@
 # Status
 
-Last run: 2027-01-01 03:58 UTC, 435 headlines.
+Last run: 2027-01-01 07:19 UTC, 436 headlines.
 
 | Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts | Locked |
 |---|---|---|---|---|---|---|---|---|---|
@@ -18,11 +18,11 @@ Last run: 2027-01-01 03:58 UTC, 435 headlines.
 | Resilience | land | ok | 1 | 2026-12-22 | https://www.resilience.org/feed/ |  | 1 | 1 |  |
 | Mongabay | land | ok | 3 | 2027-01-01 | https://news.mongabay.com/feed/ |  | 3 | 3 |  |
 | Yale E360 | land | ok | 10 | 2026-12-30 | https://e360.yale.edu/feed.xml |  | 10 | 10 |  |
-| bioGraphic | land | ok | 9 | 2026-12-22 | https://www.biographic.com/feed/ |  | 9 | 9 |  |
+| bioGraphic | land | ok | 8 | 2026-12-22 | https://www.biographic.com/feed/ |  | 8 | 8 |  |
 | Mongabay Agroforestry | land | ok | 7 | 2026-12-29 | https://news.mongabay.com/feed/?post_type=post&topic=agroforestry |  | 7 | 7 |  |
 | Regeneration International | land | ok | 8 | 2026-12-31 | https://regenerationinternational.org/feed/ |  | 8 | 8 |  |
 | Agenda Gotsch | land | only lessons | 1 | 2026-11-02 |  | https://agendagotsch.com/en/feed/ has no usable items | 1 | 1 |  |
-| Balkan Ecology Project | land | only lessons | 0 |  |  | https://balkanecologyproject.blogspot.com/feeds/posts/default?alt=rss has no usable items | 0 | 0 |  |
+| Balkan Ecology Project | land | only lessons | 0 |  |  | https://balkanecologyproject.blogspot.com/feeds/posts/default?alt=rss has no usable items | 1 | 1 |  |
 | Propagate | land | only lessons | 0 |  |  | https://www.propagateag.com/blog?format=rss has no usable items | 0 | 0 |  |
 | Perennial Solutions | land | only lessons | 0 |  |  | https://www.perennialsolutions.org/feed/ has no usable items | 0 | 0 |  |
 | Agricology | land | ok | 7 | 2026-12-27 | https://agricology.co.uk/feed/ |  | 7 | 7 |  |
@@ -57,7 +57,7 @@ Last run: 2027-01-01 03:58 UTC, 435 headlines.
 | The Diplomat | world | ok | 10 | 2027-01-01 | https://thediplomat.com/feed/ |  | 10 | 10 |  |
 | Crisis Group | world | ok | 10 | 2026-12-26 | https://www.crisisgroup.org/rss.xml |  | 9 | 10 |  |
 | Global Voices | world | ok | 6 | 2026-12-31 | https://globalvoices.org/feed/ |  | 6 | 6 |  |
-| BBC World | world | ok | 2 | 2026-12-31 | https://feeds.bbci.co.uk/news/world/rss.xml |  | 2 | 2 |  |
+| BBC World | world | ok | 3 | 2027-01-01 | https://feeds.bbci.co.uk/news/world/rss.xml |  | 3 | 3 |  |
 | The Guardian | world | ok | 2 | 2027-01-01 | https://www.theguardian.com/world/rss |  | 2 | 2 |  |
 | Geopolitical Monitor | world | ok | 10 | 2026-12-31 | https://www.geopoliticalmonitor.com/feed/ |  | 8 | 8 | 2 |
 | Engelsberg Ideas | world | ok | 10 | 2026-12-31 | https://engelsbergideas.com/feed/ |  | 10 | 10 |  |
@@ -66,7 +66,7 @@ Last run: 2027-01-01 03:58 UTC, 435 headlines.
 | War on the Rocks | world | ok | 10 | 2026-12-31 | https://warontherocks.com/feed/ |  | 9 | 9 | 1 |
 | New Lines | world | ok | 9 | 2026-12-29 | https://newlinesmag.com/feed/ |  | 9 | 9 |  |
 | Phenomenal World | world | ok | 10 | 2026-12-23 | https://www.phenomenalworld.org/feed/ |  | 10 | 10 |  |
-| Responsible Statecraft | world | ok | 10 | 2026-12-31 | https://responsiblestatecraft.org/feeds/feed.rss |  | 10 | 10 |  |
+| Responsible Statecraft | world | ok | 10 | 2027-01-01 | https://responsiblestatecraft.org/feeds/feed.rss |  | 10 | 10 |  |
 | Atlantic Council | world | ok | 10 | 2026-12-31 | https://www.atlanticcouncil.org/feed/ |  | 10 | 10 |  |
 | Lowy Interpreter | world | ok | 10 | 2026-12-18 | https://www.lowyinstitute.org/the-interpreter/rss.xml |  | 10 | 10 |  |
 | African Arguments | world | ok | 10 | 2026-12-31 | https://africanarguments.org/feed/ |  | 9 | 10 |  |
