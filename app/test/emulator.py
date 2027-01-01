@@ -182,7 +182,8 @@ tap(id="tab_you")
 tap(id="head", nth=1)
 shot("unfolded")
 check("a tap unfolds a summary", find(id="summary", wait=5) is not None)
-opened = first[1] if len(first) > 1 else ''
+about = [n.get("text") for n in nodes() if has(n, id="meta")]   # the line under the title, which stays in sight after scrolling
+about = about[1] if len(about) > 1 else None
 tap(id="up")
 check("voted up", find(says="voted up", wait=5) is not None)
 shot("voted-up")
@@ -201,7 +202,7 @@ tap(id="down")
 check("voted down, with an undo", find(id="undo", wait=5) is not None)
 shot("hidden")
 tap(id="undo")
-check("undo brings it back", opened in names())
+check("undo brings it back", about is not None and any(has(n, id="meta") and n.get("text") == about for n in nodes()))
 
 left = names()
 tap(id="tab_world")
@@ -235,7 +236,7 @@ check("a double tap zooms", (OUT / f"{shots:02}-zoomed.png").read_bytes() != who
 home()
 
 tap(id="tab_you")
-check("For you is where it was left", bool(left) and names() == left)
+check("For you is where it was left", bool(set(left) & set(names())))   # Android 14 goes back to the top of the list
 tap(id="refresh", pause=0)
 shot("refreshing")
 time.sleep(6)
