@@ -115,8 +115,7 @@ for _ in range(20):
 tap(id="tab_land")
 tap(id="head")
 tap(id="up")
-check("voted in the last version", find(says="voted up", wait=5) is not None)
-home()
+check("voted in the last version", find(says="voted up", wait=5) is not None)   # no Home key here: on a Home screen it leaves the widget's page
 print("update:", adb("install", "-r", APK))
 check("after the update, the briefing opens by itself", find(id="summary", wait=60) is not None)
 time.sleep(3)
