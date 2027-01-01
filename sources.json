@@ -3,7 +3,6 @@
   "sources": [
     {"id": "archdaily", "name": "ArchDaily", "topic": "architecture", "all": true, "only": "making", "feeds": ["https://feeds.feedburner.com/Archdaily", "https://www.archdaily.com/tag/earth-construction.xml", "https://www.archdaily.com/tag/bamboo.xml", "https://www.archdaily.com/tag/vernacular-architecture.xml", "https://www.archdaily.com/tag/traditional-materials.xml", "https://www.archdaily.com/tag/materials.xml", "https://www.archdaily.com/tag/sustainability.xml", "https://www.archdaily.com/tag/circular-economy.xml", "https://www.archdaily.com/tag/community-architecture.xml", "https://www.archdaily.com/tag/3d-printing.xml"]},
     {"id": "dezeen", "name": "Dezeen", "topic": "architecture", "all": true, "only": "making", "feeds": ["https://www.dezeen.com/architecture/feed/", "https://www.dezeen.com/tag/self-build/feed/", "https://www.dezeen.com/tag/rammed-earth/feed/", "https://www.dezeen.com/tag/bamboo/feed/", "https://www.dezeen.com/tag/sustainable-architecture/feed/"]},
-    {"id": "archreview", "name": "Architectural Review", "topic": "architecture", "only": "making", "feeds": ["https://www.architectural-review.com/feed"]},
     {"id": "naturalbuilding", "name": "Natural Building Blog", "topic": "architecture", "feeds": ["https://naturalbuildingblog.com/feed/"]},
     {"id": "bamboou", "name": "Bamboo U", "topic": "architecture", "feeds": ["https://bamboou.com/feed/"]},
     {"id": "hempbuild", "name": "HempBuild Mag", "topic": "architecture", "feeds": ["https://www.hempbuildmag.com/home?format=rss"]},
@@ -45,15 +44,13 @@
     {"id": "restofworld", "name": "Rest of World", "topic": "tech", "blurb": "page", "feeds": ["https://restofworld.org/feed/latest/", "https://restofworld.org/feed/"]},
     {"id": "conversation", "name": "The Conversation", "topic": "world", "only": "affairs", "feeds": ["https://theconversation.com/global/articles.atom", "https://theconversation.com/articles.atom"]},
     {"id": "aljazeera", "name": "Al Jazeera", "topic": "world", "only": "affairs", "feeds": ["https://www.aljazeera.com/xml/rss/all.xml"]},
-    {"id": "diplomat", "name": "The Diplomat", "topic": "world", "feeds": ["https://thediplomat.com/feed/"]},
+    {"id": "diplomat", "name": "The Diplomat", "topic": "world", "metered": true, "feeds": ["https://thediplomat.com/feed/"]},
     {"id": "crisisgroup", "name": "Crisis Group", "topic": "world", "feeds": ["https://www.crisisgroup.org/rss.xml"]},
     {"id": "globalvoices", "name": "Global Voices", "topic": "world", "only": "affairs", "feeds": ["https://globalvoices.org/feed/"]},
     {"id": "bbc", "name": "BBC World", "topic": "world", "order": "page", "only": "affairs", "feeds": ["https://feeds.bbci.co.uk/news/world/rss.xml"]},
     {"id": "guardian", "name": "The Guardian", "topic": "world", "order": "page", "only": "affairs", "feeds": ["https://www.theguardian.com/world/rss"]},
     {"id": "dw", "name": "DW", "topic": "world", "order": "page", "only": "affairs", "feeds": ["https://rss.dw.com/rdf/rss-en-world", "https://rss.dw.com/xml/rss-en-world"]},
     {"id": "france24", "name": "France 24", "topic": "world", "order": "page", "only": "affairs", "feeds": ["https://www.france24.com/en/rss"]},
-    {"id": "foreignpolicy", "name": "Foreign Policy", "topic": "world", "feeds": ["https://foreignpolicy.com/feed/"]},
-    {"id": "foreignaffairs", "name": "Foreign Affairs", "topic": "world", "feeds": ["https://www.foreignaffairs.com/rss.xml"]},
     {"id": "geomonitor", "name": "Geopolitical Monitor", "topic": "world", "feeds": ["https://www.geopoliticalmonitor.com/feed/"]},
     {"id": "statecraft", "name": "Responsible Statecraft", "topic": "world", "feeds": ["https://responsiblestatecraft.org/feeds/feed.rss"]},
     {"id": "atlantic", "name": "Atlantic Council", "topic": "world", "feeds": ["https://www.atlanticcouncil.org/feed/"]},
@@ -62,7 +59,7 @@
     {"id": "unnews", "name": "UN News", "topic": "world", "feeds": ["https://news.un.org/feed/subscribe/en/news/all/rss.xml"]},
 
     {"id": "owid", "name": "Our World in Data", "topic": "world", "visual": true, "full": true, "feeds": ["https://ourworldindata.org/atom-data-insights.xml"]},
-    {"id": "flowingdata", "name": "FlowingData", "topic": "world", "visual": true, "skip": "members only|roundup", "feeds": ["https://flowingdata.com/feed"]},
+    {"id": "flowingdata", "name": "FlowingData", "topic": "world", "visual": true, "skip": "✚|members only|roundup", "feeds": ["https://flowingdata.com/feed"]},
     {"id": "pudding", "name": "The Pudding", "topic": "world", "visual": true, "feeds": ["https://pudding.cool/feed/index.xml", "https://pudding.cool/rss.xml"]},
     {"id": "visualcapitalist", "name": "Visual Capitalist", "topic": "world", "visual": true, "daily": 1, "skip": "vc\\+|sponsored|now available", "feeds": ["https://www.visualcapitalist.com/feed/", "https://feeds.feedburner.com/visualcapitalist"]}
   ]
