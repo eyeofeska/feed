@@ -29,7 +29,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.14.3"
-      - run: gradle testReleaseUnitTest assembleRelease || gradle testReleaseUnitTest assembleRelease   # Maven Central sometimes drops a download
+      - run: gradle testReleaseUnitTest assembleRelease
+        env:   # Maven Central often refuses Robolectric's download of Android here; this is Google's mirror of it
+          JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2 -Drobolectric.dependency.repo.id=google-mirror
         working-directory: app
       - run: gradle assembleRelease
         working-directory: last/app
