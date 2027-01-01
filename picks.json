@@ -3,135 +3,142 @@
  "at": 1798740851,
  "today": [
   {
-   "title": "Russia and Ukraine's New Year truce appears to hold",
+   "title": "The US and Iran drift back towards open war",
    "points": [
-    "Kyiv had a night without air raid sirens, and no frontline clashes were reported.",
-    "The US-brokered truce runs for 48 hours, until late on 1 January. It is the second of three over the holidays.",
-    "The two sides are swapping 1,400 prisoners over two days, in what the BBC calls the largest exchange so far.",
-    "Strikes just before the truce killed more than 20 people, and each side blames the other."
+    "Washington is discussing new strikes, US media report, frustrated by stalled talks and Iranian attacks on shipping near Hormuz.",
+    "Tehran says it is ready for war and warns that the whole region would feel it. Qatar is pushing for peace.",
+    "A June deal to end the war and reopen the strait collapsed within weeks. Brent crude rose above $89 on the latest reports.",
+    "Bigger picture: the war that began in February spread across the Middle East and disrupted Gulf oil and gas exports."
    ],
-   "watch": "A third truce in early January, and possible peace talks later in the month.",
+   "watch": "Washington's decision, and whether Qatar can revive the talks.",
    "sources": [
     {
      "name": "BBC World",
-     "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
+     "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss"
     },
     {
-     "name": "France 24",
-     "url": "https://www.france24.com/en/video/20261231-russia-ukraine-new-year-s-truce-appears-to-hold"
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2027/1/1/iranian-foreign-minister-says-tehran-ready-for-war-as-us-mulls-next-steps?traffic_source=rss"
     }
    ]
   },
   {
-   "title": "Cuba cuts ties with Washington after US strikes on Havana",
+   "title": "Washington tightens its hold on Latin America",
    "points": [
-    "US strikes on 28 December hit Havana's port. Washington says they destroyed military sites and drone production.",
-    "Cuba denies developing weapons to attack the US and has suspended diplomatic relations.",
-    "The African Union, South Africa, Nigeria and others voiced concern or condemnation, and the AU called for de-escalation.",
-    "Washington says it is in talks with Cuba's leaders, without saying whom. Analysts think it wants a change of leadership."
+    "After US strikes on Havana, Cuba suspended diplomatic ties, yet its president calls for respectful dialogue.",
+    "Cuba was already cut off: it lost Venezuela's oil after the US seized Maduro, and Mexico reduced its shipments under US pressure.",
+    "Argentina's and Colombia's leaders applauded the strikes. The African Union and several African states objected.",
+    "Bigger picture: most of Latin America's elected governments are now right-wing, and many are friendly to Washington, Foreign Affairs notes."
    ],
-   "watch": "Whether Cuba responds. Washington has warned of more strikes if it retaliates.",
+   "watch": "Whether Cuba and the US start talking, or the US strikes again.",
    "sources": [
+    {
+     "name": "Foreign Affairs",
+     "url": "https://www.foreignaffairs.com/cuba/how-lose-latin-america"
+    },
+    {
+     "name": "France 24",
+     "url": "https://www.france24.com/en/americas/20261231-cuba-calls-for-respectful-dialogue-with-us-deploys-anti-aircraft-guns-in-havana"
+    },
     {
      "name": "DW",
      "url": "https://www.dw.com/en/african-states-condemn-us-strikes-on-cuba/a-80319339?maca=en-rss-en-world-4025-rdf"
+    }
+   ]
+  },
+  {
+   "title": "What the Cuba strikes mean for Taiwan divides analysts",
+   "points": [
+    "One view in The Diplomat: Beijing gains most, as the US risks another long conflict and deeper division at home.",
+    "The Atlantic Council argues that the strikes won't change China's approach to Taiwan, but softer US words might.",
+    "The US and Chinese leaders met four times in 2026, a record. Washington has held back a $14 billion arms sale to Taiwan.",
+    "Bigger picture: some commentators fear that repeated US shows of force make it easier for other great powers to do the same."
+   ],
+   "watch": null,
+   "sources": [
+    {
+     "name": "Atlantic Council",
+     "url": "https://www.atlanticcouncil.org/dispatches/the-cuba-strikes-wont-change-chinas-approach-to-taiwan-but-trumps-words-might/"
     },
     {
-     "name": "Al Jazeera",
-     "url": "https://www.aljazeera.com/features/2026/12/31/from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba?traffic_source=rss"
+     "name": "The Diplomat",
+     "url": "https://thediplomat.com/2027/01/what-the-us-strike-on-cuba-means-for-taiwan/"
     }
    ]
   },
   {
-   "title": "Washington weighs new strikes on Iran, and oil jumps",
+   "title": "Ukraine's truce largely holds while the war spreads outward",
    "points": [
-    "Brent crude rose more than 4.5% on 31 December and topped $88 a barrel.",
-    "US media report that the president is seriously considering new strikes on Iran but has made no final decision.",
-    "Iran accuses Israel of killing its scientists in a truck explosion on 20 December. Israel has not claimed it.",
-    "If confirmed, it would be the first targeted killing in Iran since the April ceasefire."
+    "The 48-hour truce is largely holding, though each side accuses the other of violations. A third is due in early January.",
+    "Both sides freed 350 more prisoners each, part of the largest exchange of the war.",
+    "The front line barely moves, but the war has reached Poland, Finland, Romanian waters and a Libyan port in two months.",
+    "Bigger picture: Geopolitical Monitor argues that this stalemate is unstable, because the war widens faster than diplomacy can follow."
    ],
-   "watch": "Washington's decision, and whether the April ceasefire survives.",
+   "watch": "Possible peace talks in January.",
    "sources": [
     {
-     "name": "Al Jazeera",
-     "url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran?traffic_source=rss"
-    }
-   ]
-  },
-  {
-   "title": "Lebanon tenses as UN peacekeepers prepare to leave",
-   "points": [
-    "More than 7,500 UN peacekeepers will leave southern Lebanon over the next year, ending a mission of 48 years.",
-    "Israel killed a senior Hezbollah commander near Beirut, its first strike around the capital in six months.",
-    "Israel still occupies about 6% of Lebanon, and hundreds of thousands of people are displaced.",
-    "The EU will support the Lebanese army but won't replace the UN force."
-   ],
-   "watch": "Who monitors the June ceasefire once the peacekeepers go.",
-   "sources": [
-    {
-     "name": "Responsible Statecraft",
-     "url": "https://responsiblestatecraft.org/us-israel-lebanon-agreement/"
+     "name": "Geopolitical Monitor",
+     "url": "https://www.geopoliticalmonitor.com/the-ukraine-war-is-spreading-faster-than-diplomacy-can-follow/"
     },
     {
      "name": "France 24",
-     "url": "https://www.france24.com/en/tv-shows/focus/20261231-what-next-after-unifil-un-peacekeepers-begin-withdrawing-from-southern-lebanon"
-    },
-    {
-     "name": "UN News",
-     "url": "https://news.un.org/feed/view/en/story/2026/12/1169088"
+     "url": "https://www.france24.com/en/europe/20261231-russia-and-ukraine-swap-hundreds-more-prisoners-on-first-day-of-new-year-ceasefire"
     }
    ]
   },
   {
-   "title": "The US bans Chinese cars until at least 2042",
+   "title": "US trade walls rise against Canada and China alike",
    "points": [
-    "The new law bans making, importing or selling Chinese vehicles and related technology in the US.",
-    "It had support from both parties, over national security and jobs. It can be extended indefinitely.",
-    "High tariffs already kept most Chinese cars out. Beijing reacted angrily, which raises the risk of a wider trade war.",
-    "Separate tariffs of 15% on refined copper start on 1 January and double to 30% a year later."
+    "US tariffs on Canadian cars and core parts go from 25% to 35% within about a week, after trade talks failed.",
+    "A new US law bans Chinese cars until at least 2042, and copper imports now face a 15% tariff.",
+    "Canada, the US and Mexico share one of the world's most integrated car industries, so disruption and job losses are feared.",
+    "Claude's reading: Washington now uses national security to justify trade barriers against an ally and a rival at once."
    ],
-   "watch": "How Beijing responds.",
+   "watch": "How Ottawa and Beijing respond.",
    "sources": [
-    {
-     "name": "BBC World",
-     "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss"
-    },
     {
      "name": "The Guardian",
-     "url": "https://www.theguardian.com/world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill"
-    }
-   ]
-  },
-  {
-   "title": "Drones kill a journalist as Sudan's war nears Ethiopia",
-   "points": [
-    "Al Jazeera cameraman Al-Tayeb Hassan died in a drone attack on a hotel in Gedaref, near the Ethiopian border.",
-    "A colleague says a second drone hit the room while others tried to evacuate him.",
-    "Sudanese military sources blame the paramilitary RSF, which has not commented.",
-    "The army says RSF fighters entered from Ethiopia, and Ethiopia denies allowing attacks from its territory.",
-    "The war has killed at least 150,000 people since April 2023."
-   ],
-   "watch": null,
-   "sources": [
+     "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts"
+    },
     {
      "name": "BBC World",
-     "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss"
+     "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss"
     }
    ]
   },
   {
-   "title": "DR Congo's Ebola outbreak passes 7,000 deaths",
+   "title": "The UN shrinks as its missions and aid are cut back",
    "points": [
-    "Health authorities count more than 14,000 confirmed cases and 7,184 deaths in eight provinces since April.",
-    "About half of those infected die. 297 frontline health workers have also caught the virus.",
-    "All 55 new cases in the 28 December report were in Ituri and North Kivu, with one newly affected zone, Kamango.",
-    "Insecurity, displacement, health worker strikes and resistance to treatment centres slow the response."
+    "The General Assembly passed a trimmed budget of $3.39 billion for 2027. The choice of a new Secretary-General is still open.",
+    "Its peacekeepers are leaving southern Lebanon after nearly 50 years, with no clear plan for what follows.",
+    "In Kenya, a funding gap could disrupt food aid for more than 625,000 refugees from March 2027.",
+    "Claude's reading: these are separate decisions, but together they show a UN with less money and less presence on the ground."
    ],
-   "watch": null,
+   "watch": "Who the Security Council's permanent members choose to lead the UN.",
    "sources": [
     {
      "name": "UN News",
-     "url": "https://news.un.org/feed/view/en/story/2026/12/1169090"
+     "url": "https://news.un.org/feed/view/en/story/2026/12/1169093"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2027/1/1/kenya-aid-cuts-deepen-refugee-hunger?traffic_source=rss"
+    }
+   ]
+  },
+  {
+   "title": "Big powers settle into Madagascar after its uprising",
+   "points": [
+    "Youth protests over water and power cuts brought down the president in 2025, and an army colonel took over.",
+    "Russia, the US, France, China and the IMF have since all found a place on the island.",
+    "The young people who started the change have not, African Arguments writes.",
+    "Bigger picture: the author argues that domestic politics, more than foreign policy, explains how the outside powers got in."
+   ],
+   "watch": "The elections promised within two years of October 2025.",
+   "sources": [
+    {
+     "name": "African Arguments",
+     "url": "https://africanarguments.org/2026/12/madagascar-the-new-crossroads/?utm_source=rss&utm_medium=rss&utm_campaign=madagascar-the-new-crossroads"
     }
    ]
   }
@@ -175,10 +182,10 @@
   },
   {
    "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-   "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire appears to hold",
+   "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
    "source": "bbc",
    "topic": "world",
-   "published": 1798716336,
+   "published": 1798748131,
    "key": "201de138a446",
    "visual": false,
    "rank": 4,
