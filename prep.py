@@ -50,12 +50,15 @@ def main():
     (WORK / "feed.json").write_text(raw)
     feed, now = json.loads(raw), time.time()
     first = load("history.json", {})
-    have = {i["url"] for i in load("picks.json", {"items": []})["items"]}
+    last = load("picks.json", {"items": []})
+    have, star = {i["url"] for i in last["items"]}, "=" if last.get("preview") else "*"
     try:
         lessons = json.loads(git("show", f"{ref}:lessons.json"))
     except subprocess.CalledProcessError:
         lessons = {}
     print(f"Collected {(now - feed['at']) / 3600:.1f} hours ago. * = in the current list (its copy can be reused), d = days since first picked, LESSON = hand-picked older article, its age is unknown unless the blurb names the year.")
+    if last.get("preview"):
+        print("The current list was an early preview. Its stories are marked = and count as new unless they also have a d. Pick them again wherever they are still among the best: an entry with only the key reuses their copy. Its briefing does not count as yesterday's: update it freely.")
     for topic in feed["topics"]:
         print(f"\n== {topic}")
         count, news, charts = {}, [], []
@@ -75,7 +78,7 @@ def main():
         shown = sorted(news, key=lambda n: n[:3])[:MOST[topic]] + sorted(charts, key=lambda n: n[:3])[:10]
         for plain, _, age, item in sorted(shown, key=lambda n: n[2]):
             source = feed["sources"][item["source"]]
-            marks = ("*" if item["url"] in have else "") + (f" d{int((now - first[item['url']]) / 86400)}" if item["url"] in first else "")
+            marks = (star if item["url"] in have else "") + (f" d{int((now - first[item['url']]) / 86400)}" if item["url"] in first else "")
             old = "LESSON" if not plain else f"{age * 24:.0f}h" if age < 2 else f"{age:.0f}d"
             print(f"{item['key']}{marks} | {source['name']}{' INFOGRAPHIC' if source.get('visual') else ''} | {old} | {item['title']} | {item['blurb'][:110]}")
 

@@ -5,6 +5,7 @@ today: {"title", "points": [3 to 5], "watch": text or null, "keys": [the stories
 items: {"key", "teaser", "summary"}, or {"key", "teaser", "points": [3 to 5], "watch"} where the full article was read:
        its summary is then made from the points. An entry with only "key" reuses the copy of the current list.
 python3 publish.py --check stops before the push. --same-list keeps "at", for additions to the current list.
+--preview publishes an early look at the next list: its stories stay unused for the next daily run.
 """
 import hashlib
 import json
@@ -116,9 +117,10 @@ if len({i["url"] for i in items}) < len(items):
 if wrong:
     sys.exit("Not published:\n" + "\n".join(wrong))
 
-(ROOT / "picks.json").write_text(json.dumps({"version": 1, "at": now, "today": today, "items": items}, ensure_ascii=False, indent=1) + "\n")
+preview = {"preview": True} if "--preview" in sys.argv else {}
+(ROOT / "picks.json").write_text(json.dumps({"version": 1, "at": now, **preview, "today": today, "items": items}, ensure_ascii=False, indent=1) + "\n")
 history = {u: t for u, t in load("history.json", {}).items() if t > now - 60 * 86400}
-for item in items:
+for item in [] if preview else items:
     history.setdefault(item["url"], now)
 (ROOT / "history.json").write_text(json.dumps(history, indent=0) + "\n")
 print(len(items), "stories:", dict(news), "+", sum(i["visual"] for i in items), "infographics,", sum("points" in i for i in items), "with points,", len(today), "in today")
