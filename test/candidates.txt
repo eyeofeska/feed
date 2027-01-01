@@ -1,0 +1,91 @@
+craft|Nervous System|https://n-e-r-v-o-u-s.com/blog/?feed=rss2
+craft|Dezeen lighting|https://www.dezeen.com/tag/lighting/feed/
+craft|Dezeen lamps|https://www.dezeen.com/tag/lamps/feed/
+craft|Designboom lamps|https://www.designboom.com/tag/lamp-design/feed/
+craft|Designboom lighting|https://www.designboom.com/tag/lighting-design/feed/
+craft|Design Milk lighting|https://design-milk.com/category/home-furnishings/lighting/feed/ https://design-milk.com/category/lighting/feed/
+craft|Design Milk|https://design-milk.com/feed/
+craft|DesignWanted|https://designwanted.com/feed/
+craft|Colossal light|https://www.thisiscolossal.com/tags/light/feed/
+craft|Colossal paper|https://www.thisiscolossal.com/tags/paper/feed/
+craft|Colossal wood|https://www.thisiscolossal.com/tags/wood/feed/
+craft|My Modern Met lamps|https://mymodernmet.com/tag/lamps/feed/ https://mymodernmet.com/category/design/feed/
+craft|Yanko lighting|https://www.yankodesign.com/tag/lamp/feed/ https://www.yankodesign.com/category/lighting/feed/
+craft|Fine Woodworking|https://www.finewoodworking.com/feed
+craft|Lost Art Press|https://blog.lostartpress.com/feed/
+craft|Craft Council|https://craftcouncil.org/feed/ https://www.craftcouncil.org/rss.xml
+craft|Core77|https://www.core77.com/rss https://feeds.feedburner.com/core77/blog
+craft|Moss and Fog|https://mossandfog.com/feed/
+craft|Hackaday lamps|https://hackaday.com/tag/lamp/feed/
+craft|Instructables lamps|https://www.instructables.com/tag/type-id/category-workshop/channel-lighting/rss.xml
+craft|Life of an Architect|https://www.lifeofanarchitect.com/feed/
+craft|First In Architecture|https://www.firstinarchitecture.co.uk/feed/
+craft|Archisoup|https://www.archisoup.com/feed
+craft|Build LLC|https://blog.buildllc.com/feed/
+craft|Architecture Courses|https://architecturecourses.org/rss.xml
+craft|Architizer|https://architizer.com/blog/feed/
+craft|Building Beauty|https://www.buildingbeauty.org/blog?format=rss https://www.buildingbeauty.org/feed
+craft|Fine Homebuilding|https://www.finehomebuilding.com/feed
+craft|AD design tips|https://www.archdaily.com/tag/design-process.xml
+craft|AD lighting|https://www.archdaily.com/tag/lighting.xml
+ha|Home Assistant|https://www.home-assistant.io/atom.xml
+ha|SmartHomeScene|https://smarthomescene.com/feed/
+ha|HA community mcp|https://community.home-assistant.io/tag/mcp.rss
+ha|HA community llm|https://community.home-assistant.io/tag/llm.rss
+ha|HA community projects|https://community.home-assistant.io/c/projects/9.rss https://community.home-assistant.io/c/share-your-projects/9.rss
+ha|HA community top|https://community.home-assistant.io/top.rss?period=weekly
+ha|ha-mcp releases|https://github.com/homeassistant-ai/ha-mcp/releases.atom
+ha|Simon Willison|https://simonwillison.net/atom/entries/
+ha|Derek Seaman|https://www.derekseaman.com/feed
+ha|Kleypot|https://www.kleypot.com/feed/
+ha|Frenck|https://frenck.dev/rss/
+ha|Hackaday HA|https://hackaday.com/tag/home-assistant/feed/
+ha|ESPHome|https://esphome.io/feed.xml https://esphome.io/changelog/index.xml
+ha|Raspberry tips|https://raspberry.tips/en/feed/
+perma|Balkan Ecology|https://balkanecologyproject.blogspot.com/feeds/posts/default?alt=rss
+perma|Permaculture Research Institute|https://www.permaculturenews.org/feed/
+perma|Druid's Garden|https://thedruidsgarden.com/feed/
+perma|SkillCult|https://skillcult.com/blog?format=rss https://skillcult.com/blog/?format=rss
+perma|Perennial Solutions|https://www.perennialsolutions.org/feed/
+perma|Twisted Tree|https://www.twisted-tree.net/blog?format=rss https://www.twisted-tree.net/feed
+perma|Water Stories|https://www.waterstories.com/feed https://www.waterstories.com/blog?format=rss
+perma|Small Farm Future|https://smallfarmfuture.org.uk/feed/
+perma|Agroforestry Research Trust|https://www.agroforestry.co.uk/feed/
+perma|Soil Food Web|https://www.soilfoodweb.com/feed/
+perma|Charles Dowding|https://charlesdowding.co.uk/feed
+perma|Forest Ag|https://forestag.com/blogs/news.atom
+perma|Syntropic Path|https://syntropicpath.com/feed/
+perma|Propagate|https://www.propagateag.com/blog?format=rss
+perma|Gotsch archive|https://agendagotsch.com/en/feed/
+perma|Shades archive|https://shadesofgreenpermaculture.com/feed/
+perma|Milkwood archive|https://www.milkwood.net/feed/
+perma|Verge archive|https://vergepermaculture.ca/feed/
+perma|Permaculture Visions|https://permaculturevisions.com/feed/
+geo|Engelsberg Ideas|https://engelsbergideas.com/feed/
+geo|E-International Relations|https://www.e-ir.info/feed/
+geo|Phenomenal World|https://www.phenomenalworld.org/feed/
+geo|New Lines|https://newlinesmag.com/feed/
+geo|RUSI|https://rusi.org/rss/latest-commentary.xml
+geo|ECFR|https://ecfr.eu/feed/
+geo|War on the Rocks|https://warontherocks.com/feed/
+geo|Noema|https://www.noemamag.com/feed/
+geo|Bruegel|https://www.bruegel.org/rss.xml
+geo|Carbon Brief|https://www.carbonbrief.org/feed/
+geo|The Loop|https://theloop.ecpr.eu/feed/
+geo|China Dialogue|https://dialogue.earth/en/feed/
+art|Creative Applications|https://www.creativeapplications.net/feed/
+art|CLOT|https://clotmag.com/feed
+art|Ars Electronica|https://ars.electronica.art/aeblog/en/feed/
+art|Emergence|https://emergencemagazine.org/feed/
+art|Quanta|https://www.quantamagazine.org/feed/
+art|Aeon|https://aeon.co/feed.rss
+art|Psyche|https://psyche.co/feed.rss
+art|Public Domain Review|https://publicdomainreview.org/rss.xml
+art|Marginalian|https://www.themarginalian.org/feed/
+art|AskNature|https://asknature.org/feed/
+art|Brendan Dawes|https://brendandawes.com/blog/feed https://brendandawes.com/feed
+art|Neural|https://neural.it/feed/
+art|Right Click Save|https://www.rightclicksave.com/rss.xml
+art|ecoartspace|https://ecoartspace.org/Blog/RSS
+art|Colossal nature|https://www.thisiscolossal.com/category/nature/feed/ https://www.thisiscolossal.com/tags/nature/feed/
+art|Farnam Street|https://fs.blog/feed/
