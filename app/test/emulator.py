@@ -199,6 +199,11 @@ home()
 check("taps still go by the receiver", "by activity from now on" not in shell("logcat -d -s Feed:*"))
 
 tap(id="down")
+if find(id="undo", wait=3) is None:   # known: after scrolling down a long story, the short Undo line can stand just above the edge
+    print("Undo is above the visible part of the list")
+    x, y = middle(find(id="list_you"))
+    shell(f"input swipe {x} {y - 150} {x} {y + 150} 600")
+    time.sleep(1)
 check("voted down, with an undo", find(id="undo", wait=5) is not None)
 shot("hidden")
 tap(id="undo")
