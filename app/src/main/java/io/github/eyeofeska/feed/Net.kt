@@ -8,6 +8,8 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /** Everything comes from the public repository, and nothing goes out: no votes, no account, no key. */
+class Refused(val code: Int) : IOException("answered $code")
+
 object Net {
     private const val BASE = "https://raw.githubusercontent.com/eyeofeska/feed/"
     const val FEED = BASE + "data/feed.json"
@@ -34,7 +36,7 @@ object Net {
                     c.getHeaderField("ETag")?.let { Store.save(tag, it.toByteArray()) } ?: tag.delete()
                     return true
                 }
-                else -> throw IOException("answered $code")
+                else -> throw Refused(code)
             }
         } finally {
             c.disconnect()

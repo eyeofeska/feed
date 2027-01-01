@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
 import kotlin.concurrent.thread
@@ -14,7 +15,7 @@ import kotlin.concurrent.thread
 object Taps {
     const val WHAT = "what"
     const val WHICH = "which"
-    val LEAVES = setOf("read", "zoom")   // open something in front of the Home screen
+    val LEAVES = setOf("read", "zoom", "saver")   // open something in front of the Home screen
     @Volatile var arrived = 0L
 
     /** The taps that change the widget itself. */
@@ -24,7 +25,10 @@ object Taps {
             "open" -> Store.edit(ctx) { it.open = if (it.open == which) null else which }
             "up", "down" -> Store.edit(ctx) { s -> find(ctx, s, which)?.let { vote(s, it, if (what == "up") 1 else -1) } }
             "undo" -> Store.edit(ctx) { s -> s.votes = s.votes.filter { it.url != s.undo }; s.undo = null }
-            "refresh" -> return RefreshJob.now(ctx)
+            "refresh" -> {
+                Store.look(ctx) { it.loading = true }
+                RefreshJob.now(ctx)
+            }
             else -> return
         }
         Render.all(ctx)
@@ -47,9 +51,13 @@ object Taps {
     fun chartFor(ctx: Context, what: String, which: String): String? =
         if (what != "open") null else Store.look(ctx) { s -> if (s.open != which) null else find(ctx, s, which)?.takeIf { it.full && !Net.chart(ctx, it.key).exists() }?.key }
 
+    /** Android's own page where Data saver lets an app through. */
+    fun saver(ctx: Context) = Intent(Settings.ACTION_IGNORE_BACKGROUND_DATA_RESTRICTIONS_SETTINGS, Uri.parse("package:${ctx.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
     fun leave(from: Activity, what: String, which: String) {
         try {
             if (what == "zoom") from.startActivity(Intent(from, ZoomActivity::class.java).putExtra(WHICH, which).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+            else if (what == "saver") from.startActivity(saver(from))
             else if (which.startsWith("https://")) from.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(which)).addCategory(Intent.CATEGORY_BROWSABLE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (_: ActivityNotFoundException) {
             Toast.makeText(from, R.string.no_browser, Toast.LENGTH_LONG).show()
@@ -81,6 +89,7 @@ class TapReceiver : BroadcastReceiver() {
             return
         }
         Taps.act(app, what, which)
+        if (what == "refresh") later { RefreshJob.watch(app) }
         Taps.chartFor(app, what, which)?.let { key -> later { if (Net.loadChart(app, key)) Render.all(app) } }
     }
 
@@ -99,6 +108,7 @@ class TapActivity : Activity() {
         if (what in Taps.LEAVES) Taps.leave(this, what, which)
         else {
             Taps.act(applicationContext, what, which)
+            if (what == "refresh") thread { RefreshJob.watch(applicationContext) }
             Taps.chartFor(this, what, which)?.let { key -> thread { if (Net.loadChart(applicationContext, key)) Render.all(applicationContext) } }
         }
         finish()

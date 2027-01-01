@@ -16,7 +16,7 @@ class State(
     var open: String? = null,
     var updated: Long = 0,                  // seconds
     var picksAt: Long = 0,                  // of the list in use, 0 if votes and dates decide
-    var offline: Boolean = false,
+    var trouble: String = "",               // why the last refresh failed: none, saver, wait, github or a status code
     var ground: Int = 35,                   // percent
     var viaActivity: Boolean = false,       // see TapReceiver
     var version: Int = 0,                   // of the app that last refreshed
@@ -24,12 +24,12 @@ class State(
     @Transient var loading = false          // not kept: a killed refresh must not spin for ever
 
     fun json(): JSONObject = JSONObject().put("plan", plan).put("day", JSONArray(day.map { it.json() })).put("past", JSONArray(past)).put("votes", JSONArray(votes.map { it.json() }))
-        .put("undo", undo).put("tab", tab).put("open", open).put("updated", updated).put("picksAt", picksAt).put("offline", offline).put("ground", ground).put("viaActivity", viaActivity).put("version", version)
+        .put("undo", undo).put("tab", tab).put("open", open).put("updated", updated).put("picksAt", picksAt).put("trouble", trouble).put("ground", ground).put("viaActivity", viaActivity).put("version", version)
 
     companion object {
         fun of(o: JSONObject) = State(o.optString("plan"), o.getJSONArray("day").objects().map(Story::of), o.getJSONArray("past").let { a -> (0 until a.length()).map(a::getString) },
             o.getJSONArray("votes").objects().map(Vote::of), o.optString("undo").ifEmpty { null }, o.optString("tab"), o.optString("open").ifEmpty { null },
-            o.optLong("updated"), o.optLong("picksAt"), o.optBoolean("offline"), o.optInt("ground", 35), o.optBoolean("viaActivity"), o.optInt("version"))
+            o.optLong("updated"), o.optLong("picksAt"), o.optString("trouble"), o.optInt("ground", 35), o.optBoolean("viaActivity"), o.optInt("version"))
     }
 }
 

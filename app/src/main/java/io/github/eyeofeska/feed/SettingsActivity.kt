@@ -4,6 +4,7 @@ import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Intent
+import android.net.ConnectivityManager
 import android.os.Bundle
 import android.text.format.DateUtils
 import android.view.View
@@ -39,6 +40,7 @@ class SettingsActivity : Activity() {
                 }
             })
         }
+        findViewById<Button>(R.id.saver).setOnClickListener { runCatching { startActivity(Taps.saver(this)) } }
         findViewById<Button>(R.id.share).setOnClickListener {
             val text = Store.look(this) { s -> s.votes.joinToString("\n", getString(R.string.votes_head) + "\n") { (if (it.v > 0) "+ " else "- ") + it.topic + " | " + it.source + " | " + it.title } }
             startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null))
@@ -48,6 +50,8 @@ class SettingsActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        val held = getSystemService(ConnectivityManager::class.java).restrictBackgroundStatus == ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED
+        for (id in listOf(R.id.saver, R.id.saver_help)) findViewById<View>(id).visibility = if (held) View.VISIBLE else View.GONE
         findViewById<View>(R.id.add).visibility = if (widgets.getAppWidgetIds(mine).isEmpty()) View.VISIBLE else View.GONE
         findViewById<TextView>(R.id.status).text = Store.look(this) { s ->
             fun time(at: Long) = DateUtils.formatDateTime(this, at * 1000, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH)

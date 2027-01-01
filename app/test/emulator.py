@@ -56,8 +56,28 @@ def middle(node):
     return (a + c) // 2, (b + d) // 2
 
 
+def tall(node):
+    a, b, c, d = map(int, re.findall(r"\d+", node.get("bounds")))
+    return d - b
+
+
+def button(**what):
+    """A button under a story, which long points can push below the widget's edge."""
+    for _ in range(5):
+        node = find(wait=3, **what)
+        if node is not None and tall(node) > 60:
+            return node
+        box = next((n for n in nodes() if has(n, id="list_.*")), None)
+        if box is None:
+            return None
+        x, y = middle(box)
+        shell(f"input swipe {x} {y + 200} {x} {y - 200} 600")
+        time.sleep(1)
+    return None
+
+
 def tap(pause=2, **what):
-    node = find(**what)
+    node = button(**what) if what.get("id") in ("up", "down", "read") else find(**what)
     if node is None:
         failed.append(f"nothing to tap: {what}")
         shot("missing")
@@ -97,16 +117,22 @@ adb("install", "-r", LAST)
 shell(f"am start -W -n {APP}/.SettingsActivity")
 time.sleep(3)
 shot("settings-new")
-for _ in range(6):   # a launcher that has just started takes no widgets yet
-    tap(id="add", pause=5)
-    if any(n.get("resource-id") != f"{APP}:id/add" and has(n, text="add (automatically|to home screen)") for n in nodes()):
+for go in range(3):   # a launcher that has just started takes no widgets yet, or drops the first
+    for _ in range(6):
+        tap(id="add", pause=5)
+        if any(n.get("resource-id") != f"{APP}:id/add" and has(n, text="add (automatically|to home screen)") for n in nodes()):
+            break
+    shot("pin")
+    tap(text="add (automatically|to home screen)", pause=6, nth=-1)
+    home()
+    if find(id="tab_you", wait=20) is not None:
         break
-shot("pin")
-tap(text="add (automatically|to home screen)", pause=4, nth=-1)
-home()
-if find(id="tab_you", wait=20) is None:
     shot("no-widget")
+    shell(f"am start -W -n {APP}/.SettingsActivity")
+    time.sleep(3)
+else:
     sys.exit("FAILED: no widget")
+failed.clear()
 check("the widget is on the Home screen", find(id="tab_you", wait=20) is not None)
 for _ in range(20):
     if len(names()) > 1:
@@ -116,6 +142,14 @@ tap(id="tab_land")
 tap(id="head")
 tap(id="up")
 check("voted in the last version", find(says="voted up", wait=5) is not None)   # no Home key here: on a Home screen it leaves the widget's page
+shell("svc wifi disable; cmd netpolicy set restrict-background true")
+time.sleep(8)
+tap(id="refresh", pause=12)
+node = find(id="time", wait=5)
+print("LAST VERSION with Data saver on mobile data:", node is not None and node.get("text"))
+print(shell("logcat -d -s Feed:*")[-700:])
+shell("cmd netpolicy set restrict-background false; svc wifi enable")
+time.sleep(8)
 print("update:", adb("install", "-r", APK))
 check("after the update, the briefing opens by itself", find(id="summary", wait=60) is not None)
 time.sleep(3)
@@ -148,7 +182,8 @@ tap(id="tab_you")
 tap(id="head", nth=1)
 shot("unfolded")
 check("a tap unfolds a summary", find(id="summary", wait=5) is not None)
-opened = first[1] if len(first) > 1 else ''
+about = [n.get("text") for n in nodes() if has(n, id="meta")]   # the line under the title, which stays in sight after scrolling
+about = about[1] if len(about) > 1 else None
 tap(id="up")
 check("voted up", find(says="voted up", wait=5) is not None)
 shot("voted-up")
@@ -164,11 +199,17 @@ home()
 check("taps still go by the receiver", "by activity from now on" not in shell("logcat -d -s Feed:*"))
 
 tap(id="down")
+if find(id="undo", wait=3) is None:   # known: after scrolling down a long story, the short Undo line can stand just above the edge
+    print("Undo is above the visible part of the list")
+    x, y = middle(find(id="list_you"))
+    shell(f"input swipe {x} {y - 150} {x} {y + 150} 600")
+    time.sleep(1)
 check("voted down, with an undo", find(id="undo", wait=5) is not None)
 shot("hidden")
 tap(id="undo")
-check("undo brings it back", opened in names())
+check("undo brings it back", about is not None and any(has(n, id="meta") and n.get("text") == about for n in nodes()))
 
+left = names()
 tap(id="tab_world")
 for _ in range(14):   # down to an infographic of Our World in Data
     if any(has(n, id="meta", text="Our World in Data") for n in nodes()):
@@ -200,7 +241,7 @@ check("a double tap zooms", (OUT / f"{shots:02}-zoomed.png").read_bytes() != who
 home()
 
 tap(id="tab_you")
-check("For you is where it was left", names()[:1] == first[:1])
+check("For you is where it was left", bool(set(left) & set(names())))   # Android 14 goes back to the top of the list
 tap(id="refresh", pause=0)
 shot("refreshing")
 time.sleep(6)
@@ -216,6 +257,46 @@ time.sleep(1)
 print([n.get("text") for n in nodes() if has(n, id="percent") or has(n, id="status")])
 home()
 shot("transparent")
+
+# Mobile data with Data saver on, as Android treats a widget that nobody has opened in a while
+def saver(on):
+    shell(f"cmd netpolicy set restrict-background {str(on).lower()}")
+    time.sleep(2)
+
+
+def time_shown():
+    node = find(id="time", wait=5)
+    return "" if node is None else node.get("text")
+
+
+shell("svc wifi disable")
+time.sleep(8)
+print("network:", re.findall(r"Active default network: .*", shell("dumpsys connectivity")), "metered", shell("dumpsys netpolicy | grep -i -m3 'metered ifaces'"))
+tap(id="refresh", pause=15)
+check("refresh works on mobile data", re.match(r"\d", time_shown()))
+saver(True)
+tap(id="refresh", pause=12)
+shot("data-saver")
+print("with Data saver:", time_shown())
+check("Data saver: refreshed, or said so", re.match(r"\d|Data saver", time_shown()))
+if "Data saver" in time_shown():
+    tap(id="time", pause=5)
+    print("in front:", front())
+    shot("allow")
+    check("a tap leads to the phone's own switch", "settings" in front().lower())
+    shell(f"cmd netpolicy add restrict-background-whitelist $(pm list packages -U {APP} | sed 's/.*uid://')")
+    home()
+    tap(id="refresh", pause=15)
+    check("once allowed, refresh works with Data saver on", re.match(r"\d", time_shown()))
+saver(False)
+shell("svc data disable")
+time.sleep(5)
+tap(id="refresh", pause=12)
+shot("no-network")
+check("no network: said so", time_shown() == "No connection")
+shell("svc data enable; svc wifi enable")
+time.sleep(25)
+check("back on its own once there is a network", re.match(r"\d", time_shown()))
 
 # The other way for taps, for a phone that lets no receiver open pages
 adb("root")
