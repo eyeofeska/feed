@@ -37,11 +37,12 @@ class LogicTest {
         mixed(Logic.choose(Picks(now, list), emptyList(), emptyList(), emptySet(), emptyList(), now))
     }
 
-    @Test fun `what was voted on or shown before stays out`() {
+    @Test fun `what was voted on or shown before stays out, unless Claude keeps it`() {
         val list = (1..60).map { story(it, rank = it) }
         val votes = listOf(Vote(list[0].url, 1, "a", "b", "c"))
-        val day = Logic.choose(Picks(now, list), emptyList(), votes, setOf(list[1].url), emptyList(), now)
+        val day = Logic.choose(null, list, votes, setOf(list[1].url), emptyList(), now)
         assertFalse(day.any { it.url == list[0].url || it.url == list[1].url })
+        assertFalse(Logic.choose(Picks(now, list), emptyList(), listOf(votes[0].copy(v = -1)), emptySet(), emptyList(), now).any { it.url == list[0].url })
     }
 
     @Test fun `votes move a publication`() {
@@ -66,8 +67,32 @@ class LogicTest {
         RefreshJob.plan(s, list, Picks(now, list), now)
         mixed(s.day)
         assertEquals(first - first[4], s.day.map { it.url }.take(11))
-        RefreshJob.plan(s, list, Picks(now + 86400, list), now + 86400)   // the next morning
-        assertTrue(s.day.none { it.url in first })
+    }
+
+    @Test fun `good stories stay for days, and new ones stand first`() {
+        val s = State()
+        val one = (1..25).map { story(it, rank = it) }
+        RefreshJob.plan(s, one, Picks(now, one), now)
+        val first = s.day.map { it.url }
+        Taps.vote(s, s.day[0], 1); Taps.vote(s, s.day[1], -1)
+        // The next morning 6 stories are new, and low in rank. The 2nd to 4th of the old 12 have left the list
+        val gone = first.slice(1..3)
+        val two = one.filter { it.url !in gone }.take(19) + (101..106).map { story(it, source = "n$it", rank = it) }
+        RefreshJob.plan(s, emptyList(), Picks(now + 86400, two), now + 86400)
+        mixed(s.day)
+        val new = s.day.takeWhile { it.url !in first }
+        assertTrue("${s.day.map { it.url.substringAfterLast('/') + it.topic.take(2) }} of ${two.map { it.url.substringAfterLast('/') + it.topic.take(2) }}, before $first", new.size >= 4)
+        assertTrue(s.day.any { it.url in first }); assertTrue(s.day.none { it.url in gone })
+        assertTrue(first[0] in s.day.map { it.url })   // voted up, and still there
+        // A day on which nothing is new leaves no gap
+        RefreshJob.plan(s, emptyList(), Picks(now + 2 * 86400, two), now + 2 * 86400)
+        mixed(s.day)
+    }
+
+    @Test fun `old stories never spoil the mix`() {
+        val old = (1..20).map { story(it, "world", "w${it % 5}", it, "Trump says $it") }
+        val day = Logic.choose(Picks(now, old + (21..60).map { story(it, rank = it) }), emptyList(), emptyList(), old.map { it.url }.toSet(), emptyList(), now)
+        mixed(day)
     }
 
     @Test fun `the same thumb twice takes the vote back`() {

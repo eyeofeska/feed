@@ -59,6 +59,7 @@ fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJ
 
 object Logic {
     const val PICKS = 12
+    const val HELD = 8                                                                          // of these, at most so many were shown before, while there are new ones
     const val PER_TOPIC = 10
     const val VISUALS = 5
     const val OLD = 36 * 3600L                                                                  // Claude's list serves this long
@@ -143,8 +144,8 @@ object Logic {
         }.sortedByDescending { it.second }.map { it.first }
     }
 
-    /** The mix holds, whatever the lists say. [kept] stays, then the best of [wanted], then of [rest]. */
-    fun compose(wanted: List<Story>, rest: List<Story>, kept: List<Story> = emptyList()): List<Story> {
+    /** The mix holds, whatever the lists say. [kept] stays, then the best of [wanted], then of [rest]. [known]: shown before. */
+    fun compose(wanted: List<Story>, rest: List<Story>, kept: List<Story> = emptyList(), known: (Story) -> Boolean = { false }): List<Story> {
         val out = kept.toMutableList()
         fun fits(x: Story) = out.none { it.url == x.url } && out.count { it.source == x.source } < 2 && !(x.trump && out.any { it.trump }) && !(x.visual && out.any { it.visual })
         fun fill(n: Int, test: (Story) -> Boolean) {
@@ -156,20 +157,45 @@ object Logic {
             fill(least - out.count(mine), mine)
         }
         // Claude's own order decides the rest, but news may take at most one place more than its share
-        fill(1) { it.news && it.rank > 0 }
+        fill(1) { it.news && it.rank > 0 && !known(it) }
         fill(PICKS) { !it.news }
         fill(PICKS) { true }
-        val fresh = out.drop(kept.size).sortedBy { x -> wanted.indexOfFirst { it.url == x.url }.let { if (it < 0) 999 else it } }.toMutableList()
-        val row = kept.toMutableList()
-        while (fresh.isNotEmpty()) row += fresh.removeAt(fresh.indexOfFirst { it.topic != row.lastOrNull()?.topic }.coerceAtLeast(0))   // no 2 of a topic in a row
+        return spread(kept, out.drop(kept.size).sortedBy { x -> wanted.indexOfFirst { it.url == x.url }.let { if (it < 0) 999 else it } })
+    }
+
+    /** Puts [more] behind [first], with no 2 of a topic in a row if it can be helped. */
+    private fun spread(first: List<Story>, more: List<Story>): List<Story> {
+        val left = more.toMutableList()
+        val row = first.toMutableList()
+        while (left.isNotEmpty()) row += left.removeAt(left.indexOfFirst { it.topic != row.lastOrNull()?.topic }.coerceAtLeast(0))
         return row
     }
 
-    /** The day's 12. What was voted on or shown on an earlier day is out. */
+    /** The best of what was shown before, as far as the mix can still be met with what is added. */
+    private fun hold(seen: List<Story>): List<Story> {
+        val out = mutableListOf<Story>()
+        for (x in seen) {
+            if (out.size == HELD) break
+            val with = out + x
+            val missing = LEAST.entries.sumOf { (topic, least) -> (least - with.count { if (topic == "world") it.news else it.topic == topic }).coerceAtLeast(0) }
+            if (missing <= PICKS - with.size && with.count { it.source == x.source } <= 2 && with.count { it.trump } <= 1 && with.count { it.visual } <= 1 && with.count { it.news } <= LEAST.getValue("world") + 1) out += x
+        }
+        return out
+    }
+
+    /**
+     * The day's 12. What Claude keeps on the list for days may stay that long, voted up or not, but new stories get their places and stand first.
+     * A story voted down is out, and so is one that is not on the list and was voted on or shown on an earlier day.
+     */
     fun choose(picks: Picks?, feed: List<Story>, votes: List<Vote>, past: Set<String>, kept: List<Story>, now: Long): List<Story> {
         val voted = votes.map { it.url }.toSet()
-        fun open(list: List<Story>) = list.filter { !it.filler && it.url !in voted && it.url !in past }
-        return compose(ranked(open(picks?.stories.orEmpty()), votes, now), ranked(open(feed), votes, now), kept)
+        val down = votes.filter { it.v < 0 }.map { it.url }.toSet()
+        fun known(x: Story) = x.url in voted || x.url in past
+        val (seen, new) = ranked(picks?.stories.orEmpty().filter { !it.filler && it.url !in down }, votes, now).partition(::known)
+        val rest = ranked(feed.filter { !it.filler && !known(it) }, votes, now)
+        if (kept.isNotEmpty()) return compose(new + seen, rest, kept, ::known)
+        val (old, fresh) = compose(new + seen, rest, hold(seen), ::known).partition(::known)
+        return spread(spread(emptyList(), fresh), old)
     }
 
     /** A topic's own tab: the day's picks of that topic, then the best and newest others. */
