@@ -55,10 +55,10 @@ object Render {
     private var chart: Pair<String, Bitmap>? = null
 
     @Synchronized
-    fun all(ctx: Context, top: Boolean = false) {
+    fun all(ctx: Context, top: Boolean = false, show: String? = null) {   // show: the story to bring into sight
         val manager = AppWidgetManager.getInstance(ctx)
         val ids = manager.getAppWidgetIds(ComponentName(ctx, FeedWidget::class.java))
-        if (ids.isNotEmpty()) manager.updateAppWidget(ids, Store.look(ctx) { views(ctx, it, top) })
+        if (ids.isNotEmpty()) manager.updateAppWidget(ids, Store.look(ctx) { views(ctx, it, top, show) })
     }
 
     private fun trouble(ctx: Context, what: String) = when (what) {
@@ -69,7 +69,7 @@ object Render {
         else -> ctx.getString(R.string.refused, what)
     }
 
-    private fun views(ctx: Context, s: State, top: Boolean): RemoteViews {
+    private fun views(ctx: Context, s: State, top: Boolean, show: String?): RemoteViews {
         val v = RemoteViews(ctx.packageName, R.layout.widget)
         val tab = TABS.find { it.id == s.tab } ?: TABS[1]
         v.setInt(R.id.ground, "setImageAlpha", s.ground * 255 / 100)
@@ -116,7 +116,8 @@ object Render {
             rows.addItem(x.url.hashCode().toLong(), row)
         }
         v.setRemoteAdapter(tab.list, rows.build())
-        if (top) v.setScrollPosition(tab.list, 0)
+        val at = if (top) 0 else list.indexOfFirst { it.url == show }
+        if (at >= 0) v.setScrollPosition(tab.list, at)
         return v
     }
 

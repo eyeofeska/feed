@@ -20,6 +20,8 @@ object Taps {
 
     /** The taps that change the widget itself. */
     fun act(ctx: Context, what: String, which: String) {
+        // A long story that is voted down shrinks to its Undo line, which could end up above the edge of the list. So could the story that comes back
+        val show = if (what == "down") which else if (what == "undo") Store.look(ctx) { it.undo } else null
         when (what) {
             "tab" -> Store.edit(ctx) { it.tab = which; it.open = null; it.undo = null }
             "open" -> Store.edit(ctx) { it.open = if (it.open == which) null else which }
@@ -31,7 +33,7 @@ object Taps {
             }
             else -> return
         }
-        Render.all(ctx)
+        Render.all(ctx, show = show)
     }
 
     fun find(ctx: Context, s: State, url: String) = s.day.find { it.url == url } ?: Store.feed(ctx).find { it.url == url }

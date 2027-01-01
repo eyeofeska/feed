@@ -117,7 +117,7 @@ class RefreshJob : JobService() {
             ctx.cacheDir.listFiles()?.filter { it.isFile && it.name !in used && it.lastModified() < old }?.forEach { it.delete() }
         }
 
-        /** A new list makes a new 12. The same list fills the places of what was voted down. */
+        /** A new list makes a new 12, in which the best of the old may stay while they are on the list. The same list fills the places of what was voted down. */
         fun plan(s: State, feed: List<Story>, picks: Picks?, now: Long) {
             val plan = if (picks != null) "picks ${picks.at}" else "votes ${(now + java.util.TimeZone.getDefault().getOffset(now * 1000) / 1000 - 4 * 3600) / 86400}"   // a day starts at 4 in the morning
             val down = s.votes.filter { it.v < 0 }.map { it.url }.toSet()
