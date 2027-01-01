@@ -3,6 +3,8 @@
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app" android:textAppearance="?android:textAppearanceLarge" android:textSize="28sp" />
         <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:lineSpacingMultiplier="1.2" />
         <Button android:id="@+id/add" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/add" />
+        <Button android:id="@+id/saver" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/saver_allow" />
+        <TextView android:id="@+id/saver_help" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/data_saver_help" />
         <TextView android:id="@+id/percent" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32dp" android:textAppearance="?android:textAppearanceMedium" />
         <SeekBar android:id="@+id/ground" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:max="100" android:minHeight="48dp" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ground_help" />

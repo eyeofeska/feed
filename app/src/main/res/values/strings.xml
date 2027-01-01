@@ -19,11 +19,12 @@
     <string name="tab_hopeful">Hope</string>
     <string name="refresh">Refresh</string>
     <string name="no_network">No connection</string>
-    <string name="data_saver">Blocked by Data saver</string>
+    <string name="data_saver">Data saver blocks it</string>
     <string name="waiting">Waiting for network</string>
     <string name="no_answer">GitHub didn\'t answer</string>
     <string name="refused">GitHub error %1$s</string>
-    <string name="data_saver_help">Data saver keeps Feed off mobile data. To allow it: phone Settings, Connections, Data usage, Data saver, Allowed to use data while Data saver is on.</string>
+    <string name="data_saver_help">Data saver is on, so Feed can\'t refresh on mobile data.</string>
+    <string name="saver_allow">Allow Feed with Data saver</string>
     <string name="finding">Finding reads</string>
     <string name="none">No articles yet. Tap refresh.</string>
     <string name="all_read">All read here</string>

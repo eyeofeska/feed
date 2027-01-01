@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
 import kotlin.concurrent.thread
@@ -14,7 +15,7 @@ import kotlin.concurrent.thread
 object Taps {
     const val WHAT = "what"
     const val WHICH = "which"
-    val LEAVES = setOf("read", "zoom")   // open something in front of the Home screen
+    val LEAVES = setOf("read", "zoom", "saver")   // open something in front of the Home screen
     @Volatile var arrived = 0L
 
     /** The taps that change the widget itself. */
@@ -50,9 +51,13 @@ object Taps {
     fun chartFor(ctx: Context, what: String, which: String): String? =
         if (what != "open") null else Store.look(ctx) { s -> if (s.open != which) null else find(ctx, s, which)?.takeIf { it.full && !Net.chart(ctx, it.key).exists() }?.key }
 
+    /** Android's own page where Data saver lets an app through. */
+    fun saver(ctx: Context) = Intent(Settings.ACTION_IGNORE_BACKGROUND_DATA_RESTRICTIONS_SETTINGS, Uri.parse("package:${ctx.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
     fun leave(from: Activity, what: String, which: String) {
         try {
             if (what == "zoom") from.startActivity(Intent(from, ZoomActivity::class.java).putExtra(WHICH, which).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+            else if (what == "saver") from.startActivity(saver(from))
             else if (which.startsWith("https://")) from.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(which)).addCategory(Intent.CATEGORY_BROWSABLE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (_: ActivityNotFoundException) {
             Toast.makeText(from, R.string.no_browser, Toast.LENGTH_LONG).show()

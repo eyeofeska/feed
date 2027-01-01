@@ -85,6 +85,7 @@ object Render {
             s.updated == 0L -> ""
             else -> DateFormat.getTimeFormat(ctx).format(Date(s.updated * 1000))
         })
+        v.setOnClickPendingIntent(R.id.time, if (s.trouble == "saver") broadcast(ctx, "saver", "") else broadcast(ctx, "refresh", ""))
         v.setViewVisibility(R.id.refresh, if (s.loading) View.INVISIBLE else View.VISIBLE)
         v.setViewVisibility(R.id.spinner, if (s.loading) View.VISIBLE else View.GONE)
         v.setOnClickPendingIntent(R.id.refresh, broadcast(ctx, "refresh", ""))
