@@ -24,7 +24,10 @@ object Taps {
             "open" -> Store.edit(ctx) { it.open = if (it.open == which) null else which }
             "up", "down" -> Store.edit(ctx) { s -> find(ctx, s, which)?.let { vote(s, it, if (what == "up") 1 else -1) } }
             "undo" -> Store.edit(ctx) { s -> s.votes = s.votes.filter { it.url != s.undo }; s.undo = null }
-            "refresh" -> return RefreshJob.now(ctx)
+            "refresh" -> {
+                Store.look(ctx) { it.loading = true }
+                RefreshJob.now(ctx)
+            }
             else -> return
         }
         Render.all(ctx)
@@ -81,6 +84,7 @@ class TapReceiver : BroadcastReceiver() {
             return
         }
         Taps.act(app, what, which)
+        if (what == "refresh") later { RefreshJob.watch(app) }
         Taps.chartFor(app, what, which)?.let { key -> later { if (Net.loadChart(app, key)) Render.all(app) } }
     }
 
@@ -99,6 +103,7 @@ class TapActivity : Activity() {
         if (what in Taps.LEAVES) Taps.leave(this, what, which)
         else {
             Taps.act(applicationContext, what, which)
+            if (what == "refresh") thread { RefreshJob.watch(applicationContext) }
             Taps.chartFor(this, what, which)?.let { key -> thread { if (Net.loadChart(applicationContext, key)) Render.all(applicationContext) } }
         }
         finish()

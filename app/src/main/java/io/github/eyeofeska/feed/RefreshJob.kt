@@ -6,6 +6,7 @@ import android.app.job.JobScheduler
 import android.app.job.JobService
 import android.content.ComponentName
 import android.content.Context
+import android.net.ConnectivityManager
 import android.util.Log
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
@@ -14,6 +15,7 @@ import kotlin.concurrent.thread
 /** Fetches the lists and pictures: every hour, and when the refresh button is tapped. */
 class RefreshJob : JobService() {
     override fun onStartJob(job: JobParameters): Boolean {
+        begun = true
         thread {
             try {
                 refresh(applicationContext)
@@ -35,6 +37,8 @@ class RefreshJob : JobService() {
     }
 
     companion object {
+        @Volatile private var begun = false
+
         fun hourly(ctx: Context) {
             val jobs = ctx.getSystemService(JobScheduler::class.java)
             if (jobs.getPendingJob(1) == null) jobs.schedule(JobInfo.Builder(1, ComponentName(ctx, RefreshJob::class.java))
@@ -42,12 +46,45 @@ class RefreshJob : JobService() {
         }
 
         fun now(ctx: Context) {
-            Store.look(ctx) { it.loading = true }
-            Render.all(ctx)
+            begun = false
             val jobs = ctx.getSystemService(JobScheduler::class.java)
-            val job = { JobInfo.Builder(2, ComponentName(ctx, RefreshJob::class.java)) }
+            // Android may keep a job off the network that does not say it needs one
+            val job = { JobInfo.Builder(2, ComponentName(ctx, RefreshJob::class.java)).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY) }
             // An app may start only so many jobs at once a day. Past that, an ordinary one follows within seconds
-            if (jobs.schedule(job().setExpedited(true).build()) != JobScheduler.RESULT_SUCCESS) jobs.schedule(job().setOverrideDeadline(0).build())
+            if (jobs.schedule(job().setExpedited(true).build()) != JobScheduler.RESULT_SUCCESS) jobs.schedule(job().build())
+        }
+
+        /** A job that waits for a network does not begin. The spinner then stops, and the widget says why. The job still runs once it may. */
+        fun watch(ctx: Context) {
+            repeat(16) { if (begun) return else Thread.sleep(500) }
+            if (begun) return
+            Store.edit(ctx) { it.loading = false; it.trouble = blocked(ctx) ?: "wait" }
+            Render.all(ctx)
+        }
+
+        private fun blocked(ctx: Context): String? {
+            val net = ctx.getSystemService(ConnectivityManager::class.java)
+            return when {
+                net.restrictBackgroundStatus == ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED && net.isActiveNetworkMetered -> "saver"
+                net.activeNetwork == null -> "none"
+                else -> null
+            }
+        }
+
+        /** Tries 3 times, since one slow answer on the road says little. Null if it worked, else the trouble. */
+        private fun load(ctx: Context): String? {
+            var trouble = "github"
+            for (wait in listOf(0L, 1500L, 4000L)) {
+                Thread.sleep(wait)
+                try {
+                    if (Net.sync(ctx, Net.FEED, "feed.json")) Store.forget()
+                    return null
+                } catch (e: Exception) {
+                    Log.w("Feed", "feed.json", e)
+                    trouble = (e as? Refused)?.code?.toString() ?: blocked(ctx) ?: "github"
+                }
+            }
+            return trouble
         }
 
         fun stop(ctx: Context) = ctx.getSystemService(JobScheduler::class.java).cancelAll()
@@ -55,13 +92,14 @@ class RefreshJob : JobService() {
         @Synchronized
         fun refresh(ctx: Context) {
             val now = System.currentTimeMillis() / 1000
-            val online = runCatching { if (Net.sync(ctx, Net.FEED, "feed.json")) Store.forget() }.onFailure { Log.w("Feed", "feed.json", it) }.isSuccess
+            val trouble = load(ctx)
+            val online = trouble == null
             runCatching { if (Net.sync(ctx, Net.PICKS, "picks.json")) Store.forget() }.onFailure { Log.w("Feed", "picks.json", it) }   // without it, votes and dates decide
             val feed = Store.feed(ctx)
             val picks = Store.picks(ctx)
             val before = Store.look(ctx) { it.plan }
             Store.edit(ctx) { s ->
-                s.offline = !online
+                s.trouble = trouble ?: ""
                 if (online) s.updated = now
                 if (feed.isNotEmpty()) plan(s, feed, picks, now)
                 if ((s.plan != before || s.version != BuildConfig.VERSION_CODE) && picks != null && picks.today.isNotEmpty()) s.tab = TODAY   // a new list: the day starts with its briefing

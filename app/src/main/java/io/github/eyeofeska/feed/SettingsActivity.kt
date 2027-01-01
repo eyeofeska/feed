@@ -51,9 +51,10 @@ class SettingsActivity : Activity() {
         findViewById<View>(R.id.add).visibility = if (widgets.getAppWidgetIds(mine).isEmpty()) View.VISIBLE else View.GONE
         findViewById<TextView>(R.id.status).text = Store.look(this) { s ->
             fun time(at: Long) = DateUtils.formatDateTime(this, at * 1000, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH)
-            listOf(
+            listOfNotNull(
                 if (s.updated == 0L) getString(R.string.never) else getString(R.string.updated, time(s.updated)),
                 if (s.picksAt == 0L) getString(R.string.by_votes) else getString(R.string.by_claude, time(s.picksAt)),
+                if (s.trouble == "saver") getString(R.string.data_saver_help) else null,
                 getString(R.string.votes, s.votes.count { it.v > 0 }, s.votes.count { it.v < 0 }),
             ).joinToString("\n")
         }

@@ -27,7 +27,8 @@ class FeedWidget : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, manager: AppWidgetManager, ids: IntArray) {
         RefreshJob.hourly(ctx)
         val stale = Store.look(ctx) { System.currentTimeMillis() / 1000 - it.updated > 2 * 3600 || it.version != BuildConfig.VERSION_CODE }
-        if (stale) RefreshJob.now(ctx) else Render.all(ctx)
+        Render.all(ctx)
+        if (stale) RefreshJob.now(ctx)
     }
 
     override fun onAppWidgetOptionsChanged(ctx: Context, manager: AppWidgetManager, id: Int, options: Bundle) = Render.all(ctx)
@@ -60,6 +61,14 @@ object Render {
         if (ids.isNotEmpty()) manager.updateAppWidget(ids, Store.look(ctx) { views(ctx, it, top) })
     }
 
+    private fun trouble(ctx: Context, what: String) = when (what) {
+        "none" -> ctx.getString(R.string.no_network)
+        "saver" -> ctx.getString(R.string.data_saver)
+        "wait" -> ctx.getString(R.string.waiting)
+        "github" -> ctx.getString(R.string.no_answer)
+        else -> ctx.getString(R.string.refused, what)
+    }
+
     private fun views(ctx: Context, s: State, top: Boolean): RemoteViews {
         val v = RemoteViews(ctx.packageName, R.layout.widget)
         val tab = TABS.find { it.id == s.tab } ?: TABS[1]
@@ -72,7 +81,7 @@ object Render {
         }
         v.setTextViewText(R.id.title, ctx.getString(tab.title))
         v.setTextViewText(R.id.time, when {
-            s.offline -> ctx.getString(R.string.offline)
+            s.trouble != "" -> trouble(ctx, s.trouble)
             s.updated == 0L -> ""
             else -> DateFormat.getTimeFormat(ctx).format(Date(s.updated * 1000))
         })

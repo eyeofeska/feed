@@ -116,6 +116,14 @@ tap(id="tab_land")
 tap(id="head")
 tap(id="up")
 check("voted in the last version", find(says="voted up", wait=5) is not None)   # no Home key here: on a Home screen it leaves the widget's page
+shell("svc wifi disable; cmd netpolicy set restrict-background true")
+time.sleep(8)
+tap(id="refresh", pause=12)
+node = find(id="time", wait=5)
+print("LAST VERSION with Data saver on mobile data:", node is not None and node.get("text"))
+print(shell("logcat -d -s Feed:*")[-700:])
+shell("cmd netpolicy set restrict-background false; svc wifi enable")
+time.sleep(8)
 print("update:", adb("install", "-r", APK))
 check("after the update, the briefing opens by itself", find(id="summary", wait=60) is not None)
 time.sleep(3)
@@ -216,6 +224,37 @@ time.sleep(1)
 print([n.get("text") for n in nodes() if has(n, id="percent") or has(n, id="status")])
 home()
 shot("transparent")
+
+# Mobile data with Data saver on, as Android treats a widget that nobody has opened in a while
+def saver(on):
+    shell(f"cmd netpolicy set restrict-background {str(on).lower()}")
+    time.sleep(2)
+
+
+def time_shown():
+    node = find(id="time", wait=5)
+    return "" if node is None else node.get("text")
+
+
+shell("svc wifi disable")
+time.sleep(8)
+print("network:", re.findall(r"Active default network: .*", shell("dumpsys connectivity")), "metered", shell("dumpsys netpolicy | grep -i -m3 'metered ifaces'"))
+tap(id="refresh", pause=15)
+check("refresh works on mobile data", re.match(r"\d", time_shown()))
+saver(True)
+tap(id="refresh", pause=12)
+shot("data-saver")
+print("with Data saver:", time_shown())
+check("Data saver: refreshed, or said so", re.match(r"\d|Blocked by Data", time_shown()))
+saver(False)
+shell("svc data disable")
+time.sleep(5)
+tap(id="refresh", pause=12)
+shot("no-network")
+check("no network: said so", time_shown() == "No connection")
+shell("svc data enable; svc wifi enable")
+time.sleep(25)
+check("back on its own once there is a network", re.match(r"\d", time_shown()))
 
 # The other way for taps, for a phone that lets no receiver open pages
 adb("root")
