@@ -6,6 +6,7 @@ data/full/KEY.jpg the whole picture, only for a source with "full": true, whose 
 data/sheet/TOPIC-HASH.jpg  the pictures of a topic's likeliest articles in one file, so that the phone loads 1 and not 30
 data/text/KEY.txt the opening of the article, from which the widget's summary is written
 data/locked.json  articles behind a paywall, which stay off the list
+data/lessons.json which hand-picked lessons had their day, and when ("lessons" in sources.json)
 data/seen.json    when each article was last in the list, so that its files outlast the day
 
 sources.json is the only file to edit. A source that fails keeps its last headlines.
@@ -42,6 +43,8 @@ OPENING = 1500           # characters of an article kept for its summary
 KEEP_DAYS = 3            # pictures and texts stay this long after an article leaves the list
 RETRY_DAYS = 2           # an article with no picture or text is tried again for this long
 BUDGET = 420             # seconds for all articles together. The rest wait for the next run
+LESSONS = 1              # hand-picked lessons brought out each day per topic ("lessons" in sources.json)
+LESSON_DAYS = 4          # days that one stays
 VERSION = 7              # raise it to have every article read anew
 SHEET = (6, 4)           # columns and rows of a topic's sheet of pictures. feed.json tells the widget the rows; the columns stand in its code
 CELL = 168               # side of a picture on it, in pixels
@@ -67,13 +70,14 @@ MAKING = re.compile(
     r"\b(natural (building|materials?|plasters?|fib(re|er)s?)|earth(en|bags?|ships?)|earth[- ](sheltered|construction|blocks?|walls?|bricks?|building|craft)|(rammed|compressed|printed|raw)[- ]earth|adobe|cob|cobbauge|mud(bricks?)?|clay (plaster|walls?|houses?|blocks?)"
     r"|bamboo|straw(bales?)?|thatch\w*|hemp\w*|mycelium|seaweed|limecrete|lime (plaster|render|mortar)|to lime|dry[- ]stone|bio-?(based|materials?|design|regional|climatic|plastics?)|biogenic|local materials?|traditional (materials|building|techniques)|vernacular|indigenous"
     r"|self[- ]?(build\w*|built|sufficien\w*)|owner[- ]built|hand[- ]?built|low[- ](cost|tech|carbon|impact|budget)|affordable (hous\w+|homes?)|off[- ]?grid|community[- ](built|led|build\w*)|co-?housing|eco-?villages?|salvaged?|reclaimed|upcycl\w*|circular (economy|construction|design|architecture|building)|built from waste"
-    r"|passive cooling|zero[- ]carbon|carbon[- ]negative|regenerative|solarpunk|permaculture|food forests?|3d[- ]print\w*|flood[- ]resilient|climate[- ](responsive|resilient)|floating (schools?|homes?|houses?|neighbourhoods?|futures?))\b", re.I)
+    r"|passive cooling|zero[- ]carbon|carbon[- ]negative|regenerative|solarpunk|permaculture|food forests?|3d[- ]print\w*|flood[- ]resilient|climate[- ](responsive|resilient)|lamps?|lanterns?|lampshades?|pendant lights?|washi|veneers?|steam[- ]bent|biomorphic|organic (forms?|shapes?)|woven|weav(es?|ing|er)|basketry|hand[- ]?(carved|made|crafted)|joinery|nature[- ]inspired|floating (schools?|homes?|houses?|neighbourhoods?|futures?))\b", re.I)
 # What makes a story one of growing food and tending land ("only": "growing")
 GROWING = re.compile(
     r"\b(agro-?forest\w*|agro-?ecolog\w*|agrivoltaics?|permaculture|syntropic|silvopastur\w*|alley cropping|(food|edible) forests?|forest (gardens?|gardening|farm\w*)|tree crops?|regenerative|soils?|compost\w*|mulch\w*|no[- ]dig|cover crops?|orchards?|(fruit|nut) trees?"
     r"|perennials?|hedgerows?|pollinators?|rain ?gardens?|water harvesting|rewet\w*|grow(ing|ers?)? (food|your|guide|fruit|vegetables?|crops?|trees?|mushrooms?|\w+: a guide)|how to grow|gardens?|gardening|gardeners?|seeds?|farm(s|ers?|ing|land)?|smallholders?|organic (method|farm\w*|grow\w*)|crops?|mushrooms?)\b", re.I)
 ONLY = {"affairs": AFFAIRS, "making": MAKING, "growing": GROWING}
 NOW = int(time.time())
+TODAY = (NOW + 9 * 3600) // 86400  # the day in Japan, where the daily picks are made at 3:12
 START = time.monotonic()
 FILLER = re.compile(r"\s*(The (?:post|article) .{0,200}? (appeared first|first appeared) on .*|Continue reading.*|Read more\b.*|\[(…|\.\.\.|&hellip;)\].*)$", re.I | re.S)
 
@@ -144,7 +148,10 @@ def parse(body, source):
             continue
         if not url.startswith("https://") or len(url) > 380:
             continue
-        if source.get("skip") and re.search(source["skip"], " | ".join([title] + [tag.get("term") or "" for tag in entry.get("tags", [])]), re.I):
+        words = " | ".join([title] + [tag.get("term") or "" for tag in entry.get("tags", [])])
+        if source.get("keep") and not re.search(source["keep"], words, re.I):
+            continue
+        if source.get("skip") and re.search(source["skip"], words, re.I):
             continue
         summary = entry.get("summary") or ""
         content = max([c.get("value") or "" for c in entry.get("content", [])] + [summary], key=len)
@@ -167,14 +174,14 @@ def parse(body, source):
             if days[day] <= source["daily"]:
                 kept.append(item)
         items = kept
-    return newest(items)
+    return newest(items, source.get("lessons"))
 
 
-def newest(items):
-    """The newest articles, each once."""
+def newest(items, lessons=None):
+    """The newest articles, each once. A publication with lessons shows its old ones from there alone."""
     items = sorted({item["url"]: item for item in items}.values(), key=lambda item: -item["at"])
     fresh = NOW - MAX_AGE_DAYS * 86400
-    return [item for n, item in enumerate(items) if n < 2 or item["at"] > fresh][:PER_SOURCE]
+    return [item for n, item in enumerate(items) if (n < 2 and not lessons) or item["at"] > fresh][:PER_SOURCE]
 
 
 def read(source):
@@ -196,7 +203,27 @@ def read(source):
             problems.append(f"{feed} has no usable items")
         except requests.RequestException as error:
             problems.append(f"{feed}: {type(error).__name__}")
-    return newest(found), " ".join(worked) or None, problems
+    return newest(found, source.get("lessons")), " ".join(worked) or None, problems
+
+
+def lessons(sources):
+    """Brings out a hand-picked article a day per topic, from each publication in turn. None comes twice."""
+    path = DATA / "lessons.json"
+    had = json.loads(path.read_text()) if path.exists() else {}  # {address: [publication, day]}
+    picked = {lesson["url"]: (source, lesson) for source in sources for lesson in source.get("lessons", [])}
+    for topic in sorted({source["topic"] for source, _ in picked.values()}):
+        day = {url: had[url][1] for url, (source, _) in picked.items() if source["topic"] == topic and url in had}
+        last = Counter()
+        for url in day:
+            last[picked[url][0]["id"]] = max(last[picked[url][0]["id"]], day[url])
+        waiting = sorted((last[source["id"]], hashlib.sha1(url.encode()).hexdigest(), url) for url, (source, _) in picked.items() if source["topic"] == topic and url not in had)
+        for _, _, url in waiting[:max(0, LESSONS - sum(when == TODAY for when in day.values()))]:
+            had[url] = [picked[url][0]["id"], TODAY, NOW]
+        print("lessons", topic, "left", len(waiting))
+    path.write_text(json.dumps(had, separators=(",", ":")))
+    return [{"source": source["id"], "title": lesson["title"], "url": url, "at": had[url][2], **({"from": lesson["from"]} if "from" in lesson else {}),
+             "_blurb": lesson.get("blurb", ""), "_text": "", "_pictures": [], "_stock": set(), "_lesson": 1}
+            for url, (source, lesson) in picked.items() if url in had and had[url][1] > TODAY - LESSON_DAYS]
 
 
 robots, session = {}, requests.Session()
@@ -300,6 +327,8 @@ def enrich(item, full, metered):
         blurb = text or blurb
     if len(text) >= 200:
         (DATA / "text" / f"{key}.txt").write_text(shorten(text, OPENING))
+    if item.get("from"):  # says how old it is, for its date is the day it came back
+        blurb = f"From {item['from']}. {blurb}"
     item.update(blurb=shorten(blurb, BLURB), pic=int(pic), text=int(len(text) >= 200))
 
 
@@ -363,13 +392,15 @@ def main():
 
     out, rows = [], []
     for source, (items, feed, problems) in zip(sources, results):
-        kept = [{"source": source["id"], **item} for item in items] or [item for item in old if item["source"] == source["id"]]
+        kept = [{"source": source["id"], **item} for item in items] or [item for item in old if item["source"] == source["id"] and item["url"] not in {lesson["url"] for lesson in source.get("lessons", [])}]
         out += kept
         newest = time.strftime("%Y-%m-%d", time.gmtime(kept[0]["at"])) if kept else ""
-        state = "ok" if feed else ("old headlines" if kept else "FAILED")
+        rests = source.get("lessons") and all(problem.endswith("no usable items") for problem in problems)  # nothing new, which is fine for a publication with lessons
+        state = "ok" if feed else "only lessons" if rests else ("old headlines" if kept else "FAILED")
         rows.append(f"| {source['name']} | {source['topic']} | {state} | {len(kept)} | {newest} | {feed or ''} | {'; '.join(problems)} |")
         print(state, source["name"], len(kept), newest, feed or "", problems)
 
+    out = lessons(sources) + out
     seen, unique = set(), []
     for item in sorted(out, key=lambda item: -item["at"]):
         if item["url"] not in seen:
@@ -395,7 +426,7 @@ def main():
         list(pool.map(lambda pair: enrich_source(pair[1], known, pair[0] in full, pair[0] in metered), groups.items()))
     locked = Counter(item["source"] for item in unique if item.get("locked"))
     shut.write_text(json.dumps(sorted(item["key"] for item in unique if item.get("locked"))))
-    unique = [item for item in unique if not item.get("locked")]
+    unique = [item for item in unique if not item.get("locked") and (item["text"] or not item.get("_lesson"))]  # a lesson whose page did not answer waits for the next run
     unique = [{name: value for name, value in item.items() if not name.startswith("_")} for item in unique]
     for item in unique:
         item["filler"] = int(bool(FILLER_TITLE.search(item["title"])))
