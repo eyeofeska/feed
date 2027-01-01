@@ -58,7 +58,7 @@
     {"id": "unnews", "name": "UN News", "topic": "world", "feeds": ["https://news.un.org/feed/subscribe/en/news/all/rss.xml"]},
 
     {"id": "owid", "name": "Our World in Data", "topic": "world", "visual": true, "full": true, "feeds": ["https://ourworldindata.org/atom-data-insights.xml"]},
-    {"id": "flowingdata", "name": "FlowingData", "topic": "world", "visual": true, "skip": "members only|roundup", "feeds": ["https://flowingdata.com/feed"]},
+    {"id": "flowingdata", "name": "FlowingData", "topic": "world", "visual": true, "skip": "✚|members only|roundup", "feeds": ["https://flowingdata.com/feed"]},
     {"id": "pudding", "name": "The Pudding", "topic": "world", "visual": true, "feeds": ["https://pudding.cool/feed/index.xml", "https://pudding.cool/rss.xml"]},
     {"id": "visualcapitalist", "name": "Visual Capitalist", "topic": "world", "visual": true, "daily": 1, "skip": "vc\\+|sponsored|now available", "feeds": ["https://www.visualcapitalist.com/feed/", "https://feeds.feedburner.com/visualcapitalist"]}
   ]
