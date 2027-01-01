@@ -6,7 +6,7 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-OUT, APK, APP = Path(sys.argv[1]), sys.argv[2], "io.github.eyeofeska.feed"
+OUT, APK, LAST, APP = Path(sys.argv[1]), sys.argv[2], sys.argv[3], "io.github.eyeofeska.feed"   # LAST: the version before, to update from
 OUT.mkdir(parents=True, exist_ok=True)
 failed, shots = [], 0
 
@@ -37,7 +37,7 @@ def nodes():
 
 
 def has(node, *, text=None, id=None, says=None):
-    return ((text is None or re.search(text, node.get("text", ""), re.I)) and (id is None or node.get("resource-id", "").endswith("id/" + id))
+    return ((text is None or re.search(text, node.get("text", ""), re.I)) and (id is None or re.search(f"id/{id}$", node.get("resource-id", "")))
             and (says is None or re.search(says, node.get("content-desc", ""), re.I)))
 
 
@@ -93,7 +93,7 @@ def names():
     return [n.get("text") for n in nodes() if has(n, id="name")]
 
 
-adb("install", "-r", APK)
+adb("install", "-r", LAST)
 shell(f"am start -W -n {APP}/.SettingsActivity")
 time.sleep(3)
 shot("settings-new")
@@ -112,7 +112,30 @@ for _ in range(20):
     if len(names()) > 1:
         break
     time.sleep(2)
-time.sleep(12)   # pictures
+tap(id="tab_land")
+tap(id="head")
+tap(id="up")
+check("voted in the last version", find(says="voted up", wait=5) is not None)
+home()
+print("update:", adb("install", "-r", APK))
+check("after the update, the briefing opens by itself", find(id="summary", wait=60) is not None)
+time.sleep(3)
+shot("today")
+briefs = names()
+box = find(id="list_today")
+x, y = middle(box)
+for n in range(3):
+    shell(f"input swipe {x} {y + 300} {x} {y - 300} 600")
+    time.sleep(1)
+    shot("today-lower")
+check("the briefing scrolls", names() != briefs)
+tap(id="(few|source)1", pause=5)
+check("a source opens", "launcher" not in front().lower() and APP not in front())
+home()
+tap(id="tab_land")
+check("the vote survived the update", find(says="voted up", wait=5) is not None or bool(tap(id="head") is not None and find(says="voted up", wait=5) is not None))
+shot("vote-kept")
+tap(id="tab_you", pause=12)   # pictures
 shot("for-you")
 first = names()
 check("stories show", len(first) > 1)

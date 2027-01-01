@@ -28,13 +28,29 @@
         <item name="android:maxLines">1</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:paddingStart">4dp</item>
-        <item name="android:paddingEnd">4dp</item>
+        <item name="android:paddingStart">3dp</item>
+        <item name="android:paddingEnd">3dp</item>
         <item name="android:autoSizeTextType">uniform</item>
         <item name="android:autoSizeMinTextSize">9sp</item>
         <item name="android:autoSizeMaxTextSize">13sp</item>
         <item name="android:autoSizeStepGranularity">0.5sp</item>
     </style>
+    <style name="Source" parent="Text.Title">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:background">@drawable/pill</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:maxWidth">92dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:shadowRadius">0</item>
+        <item name="android:textColor">@color/on_key</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="Source.Long"><item name="android:maxWidth">142dp</item></style>
     <style name="Key">
         <item name="android:layout_width">40dp</item>
         <item name="android:layout_height">40dp</item>

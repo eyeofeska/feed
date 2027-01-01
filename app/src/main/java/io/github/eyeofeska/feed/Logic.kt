@@ -22,17 +22,21 @@ data class Story(
     val blurb: String = "",
     val teaser: String = "",
     val rank: Int = 0,          // Claude's, 1 is best. 0: Claude did not pick it
+    val points: List<String> = emptyList(),   // the substance, where Claude could read the whole article
+    val watch: String = "",
 ) {
     val news get() = topic == "world" && !visual
     val trump get() = TRUMP.containsMatchIn(title)
 
     fun json(): JSONObject = JSONObject().put("url", url).put("title", title).put("at", at).put("source", source).put("name", name).put("topic", topic)
         .put("visual", visual).put("rare", rare).put("filler", filler).put("key", key).put("pic", pic).put("full", full).put("blurb", blurb).put("teaser", teaser).put("rank", rank)
+        .put("points", JSONArray(points)).put("watch", watch)
 
     companion object {
         private val TRUMP = Regex("\\btrump", RegexOption.IGNORE_CASE)
         fun of(o: JSONObject) = Story(o.getString("url"), o.getString("title"), o.getLong("at"), o.getString("source"), o.getString("name"), o.getString("topic"),
-            o.optBoolean("visual"), o.optBoolean("rare"), o.optBoolean("filler"), o.optString("key"), o.optBoolean("pic"), o.optBoolean("full"), o.optString("blurb"), o.optString("teaser"), o.optInt("rank"))
+            o.optBoolean("visual"), o.optBoolean("rare"), o.optBoolean("filler"), o.optString("key"), o.optBoolean("pic"), o.optBoolean("full"), o.optString("blurb"), o.optString("teaser"), o.optInt("rank"),
+            o.optJSONArray("points").texts(), o.optString("watch"))
     }
 }
 
@@ -44,9 +48,13 @@ data class Vote(val url: String, val v: Int, val title: String, val source: Stri
     }
 }
 
-/** Claude's list of the day. */
-class Picks(val at: Long, val stories: List<Story>)
+/** A story of the day's world briefing, put together from several publications. */
+data class Brief(val title: String, val points: List<String>, val watch: String, val sources: List<Pair<String, String>>)   // name, url
 
+/** Claude's list of the day. */
+class Picks(val at: Long, val stories: List<Story>, val today: List<Brief> = emptyList())
+
+fun JSONArray?.texts(): List<String> = if (this == null) emptyList() else (0 until length()).mapNotNull { opt(it) as? String }
 fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJSONObject(it) }
 
 object Logic {
@@ -89,12 +97,19 @@ object Logic {
             val sister = bySource[source]
             if (!url.startsWith("https://") || title.isEmpty() || (known == null && sister == null)) return@mapIndexedNotNull null
             val base = known ?: Story(url, title, x.optLong("published"), source, sister!!.name, sister.topic, sister.visual, sister.rare, key = key, pic = key != "")
-            base.copy(title = title, blurb = tidy(x, "summary", 700).ifEmpty { base.blurb }, teaser = tidy(x, "teaser", 160).removeSuffix("."), rank = x.optInt("rank", n + 1).coerceAtLeast(1))
+            base.copy(title = title, blurb = tidy(x, "summary", 700).ifEmpty { base.blurb }, teaser = tidy(x, "teaser", 160).removeSuffix("."), rank = x.optInt("rank", n + 1).coerceAtLeast(1), points = points(x), watch = tidy(x, "watch", 300))
         }.distinctBy { it.url }.sortedBy { it.rank }
-        return if (stories.isEmpty()) null else Picks(at, stories)
+        val today = d.optJSONArray("today")?.objects().orEmpty().map { x ->
+            Brief(tidy(x, "title", 200), points(x), tidy(x, "watch", 300), x.optJSONArray("sources")?.objects().orEmpty()
+                .map { tidy(it, "name", 40) to it.optString("url") }.filter { (name, url) -> name.isNotEmpty() && url.startsWith("https://") })
+        }.filter { it.title.isNotEmpty() && it.points.isNotEmpty() }.distinctBy { it.title }.take(10)
+        return if (stories.isEmpty() && today.isEmpty()) null else Picks(at, stories, today)
     }
 
-    private fun tidy(o: JSONObject, name: String, max: Int) = if (o.isNull(name)) "" else o.optString(name).replace(Regex("\\s+"), " ").trim().take(max)
+    private fun points(x: JSONObject) = x.optJSONArray("points").texts().map { clean(it, 300) }.filter { it.isNotEmpty() }.take(7)
+
+    private fun tidy(o: JSONObject, name: String, max: Int) = if (o.isNull(name)) "" else clean(o.optString(name), max)
+    private fun clean(text: String, max: Int) = text.replace(Regex("\\s+"), " ").trim().take(max)
 
     /** What the votes say of a story: its publication most, its topic a little, and the words of its title. */
     class Taste(votes: List<Vote>) {

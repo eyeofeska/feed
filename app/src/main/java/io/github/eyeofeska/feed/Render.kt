@@ -8,9 +8,15 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.Bundle
+import android.text.SpannableStringBuilder
+import android.text.Spanned
 import android.text.format.DateFormat
+import android.text.style.AbsoluteSizeSpan
+import android.text.style.BulletSpan
+import android.text.style.StyleSpan
 import android.util.LruCache
 import android.view.View
 import android.widget.RemoteViews
@@ -20,7 +26,7 @@ import java.util.Date
 class FeedWidget : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, manager: AppWidgetManager, ids: IntArray) {
         RefreshJob.hourly(ctx)
-        val stale = Store.look(ctx) { System.currentTimeMillis() / 1000 - it.updated > 2 * 3600 }
+        val stale = Store.look(ctx) { System.currentTimeMillis() / 1000 - it.updated > 2 * 3600 || it.version != BuildConfig.VERSION_CODE }
         if (stale) RefreshJob.now(ctx) else Render.all(ctx)
     }
 
@@ -29,10 +35,14 @@ class FeedWidget : AppWidgetProvider() {
     override fun onDisabled(ctx: Context) = RefreshJob.stop(ctx)
 }
 
+/** The world briefing. Not a topic: its stories come from picks.json alone. */
+const val TODAY = "today"
+
 class Tab(val id: String, val view: Int, val list: Int, val title: Int, val icon: Int)
 
 object Render {
     val TABS = listOf(
+        Tab(TODAY, R.id.tab_today, R.id.list_today, R.string.briefing, R.drawable.globe),
         Tab("", R.id.tab_you, R.id.list_you, R.string.today, R.drawable.sun),
         Tab("architecture", R.id.tab_architecture, R.id.list_architecture, R.string.architecture, R.drawable.ruler),
         Tab("land", R.id.tab_land, R.id.list_land, R.string.land, R.drawable.leaf),
@@ -52,7 +62,7 @@ object Render {
 
     private fun views(ctx: Context, s: State, top: Boolean): RemoteViews {
         val v = RemoteViews(ctx.packageName, R.layout.widget)
-        val tab = TABS.find { it.id == s.tab } ?: TABS[0]
+        val tab = TABS.find { it.id == s.tab } ?: TABS[1]
         v.setInt(R.id.ground, "setImageAlpha", s.ground * 255 / 100)
         for (t in TABS) {
             val on = t === tab
@@ -71,9 +81,10 @@ object Render {
         v.setOnClickPendingIntent(R.id.refresh, broadcast(ctx, "refresh", ""))
 
         val now = System.currentTimeMillis() / 1000
-        val list = if (tab.id == "") Logic.forYou(s.day, s.votes, s.undo) else Logic.tab(tab.id, s.day, Store.feed(ctx), s.votes, s.undo, now)
-        v.setTextViewText(R.id.empty, ctx.getString(when { s.loading -> R.string.finding; s.day.isEmpty() -> R.string.none; else -> R.string.all_read }))
-        v.setViewVisibility(R.id.empty, if (list.isEmpty()) View.VISIBLE else View.GONE)
+        val briefing = if (tab.id == TODAY) Store.picks(ctx)?.today.orEmpty() else emptyList()
+        val list = if (tab.id == TODAY) emptyList() else if (tab.id == "") Logic.forYou(s.day, s.votes, s.undo) else Logic.tab(tab.id, s.day, Store.feed(ctx), s.votes, s.undo, now)
+        v.setTextViewText(R.id.empty, ctx.getString(when { s.loading -> R.string.finding; tab.id == TODAY -> R.string.no_briefing; s.day.isEmpty() -> R.string.none; else -> R.string.all_read }))
+        v.setViewVisibility(R.id.empty, if (list.isEmpty() && briefing.isEmpty()) View.VISIBLE else View.GONE)
         for (t in TABS) v.setViewVisibility(t.list, if (t === tab) View.VISIBLE else View.GONE)   // a list for each, so that each keeps its place
         val template = Intent(ctx, if (s.viaActivity) TapActivity::class.java else TapReceiver::class.java).addFlags(Intent.FLAG_RECEIVER_FOREGROUND.takeIf { !s.viaActivity } ?: Intent.FLAG_ACTIVITY_NEW_TASK)
         val flags = PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT   // mutable, so that each row can say which story it is
@@ -82,7 +93,8 @@ object Render {
         // The system refuses a widget whose pictures take more than 1.5 screens
         val screen = ctx.resources.displayMetrics
         var room = screen.widthPixels.toLong() * screen.heightPixels * 4
-        val rows = RemoteViews.RemoteCollectionItems.Builder().setHasStableIds(true).setViewTypeCount(4)
+        val rows = RemoteViews.RemoteCollectionItems.Builder().setHasStableIds(true).setViewTypeCount(5)
+        for (x in briefing) rows.addItem(x.title.hashCode().toLong(), brief(ctx, x))
         for (x in list) {
             val picked = s.day.any { it.url == x.url }
             val row = when {
@@ -116,8 +128,8 @@ object Render {
 
     private fun unfolded(ctx: Context, x: Story, s: State, fits: (Int) -> Boolean): RemoteViews {
         val row = RemoteViews(ctx.packageName, R.layout.row_open)
-        row.setTextViewText(R.id.summary, x.blurb)
-        row.setViewVisibility(R.id.summary, if (x.blurb.isEmpty()) View.GONE else View.VISIBLE)
+        if (x.points.isEmpty()) optional(row, R.id.summary, x.blurb) else row.setTextViewText(R.id.summary, bullets(ctx, x.points))
+        optional(row, R.id.watch, if (x.points.isEmpty()) ctx.getString(R.string.short_only) else watch(ctx, x.watch))
         val whole = if (x.full) chart(Net.chart(ctx, x.key)) else null
         if (whole != null && fits(whole.allocationByteCount)) {
             row.setImageViewBitmap(R.id.chart, whole)
@@ -135,6 +147,44 @@ object Render {
         row.setOnClickFillInIntent(R.id.up, tap("up", x.url))
         row.setOnClickFillInIntent(R.id.down, tap("down", x.url))
         return row
+    }
+
+    private fun brief(ctx: Context, x: Brief) = RemoteViews(ctx.packageName, R.layout.row_brief).apply {
+        setTextViewText(R.id.name, x.title)
+        setTextViewText(R.id.summary, bullets(ctx, x.points))
+        optional(this, R.id.watch, watch(ctx, x.watch))
+        val many = x.sources.size > 2   // 3 names share the width, 1 or 2 may be longer
+        setViewVisibility(R.id.sources, if (many) View.VISIBLE else View.GONE)
+        setViewVisibility(R.id.few_sources, if (many || x.sources.isEmpty()) View.GONE else View.VISIBLE)
+        for ((n, id) in (if (many) listOf(R.id.source1, R.id.source2, R.id.source3) else listOf(R.id.few1, R.id.few2)).withIndex()) {
+            val source = x.sources.getOrNull(n)
+            optional(this, id, source?.first ?: "")
+            if (source != null) setOnClickFillInIntent(id, tap("read", source.second))
+        }
+    }
+
+    private fun optional(row: RemoteViews, id: Int, text: CharSequence) {
+        row.setTextViewText(id, text)
+        row.setViewVisibility(id, if (text.isEmpty()) View.GONE else View.VISIBLE)
+    }
+
+    private fun bullets(ctx: Context, points: List<String>) = SpannableStringBuilder().apply {
+        val dp = ctx.resources.displayMetrics.density
+        points.forEachIndexed { n, point ->
+            val from = length
+            append(point)
+            if (n < points.size - 1) append("\n")
+            setSpan(BulletSpan((9 * dp).toInt(), ctx.getColor(R.color.accent), (2.5f * dp).toInt()), from, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            if (n < points.size - 1) {   // a little air between points
+                append("\n")
+                setSpan(AbsoluteSizeSpan(6, true), length - 1, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+        }
+    }
+
+    private fun watch(ctx: Context, text: String): CharSequence = if (text.isEmpty()) "" else SpannableStringBuilder(ctx.getString(R.string.watch)).apply {
+        setSpan(StyleSpan(Typeface.BOLD), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        append(" ").append(text)
     }
 
     private fun hidden(ctx: Context) = RemoteViews(ctx.packageName, R.layout.row_hidden).apply { setOnClickFillInIntent(R.id.undo, tap("undo", "")) }
