@@ -102,17 +102,18 @@ class RefreshJob : JobService() {
                 s.trouble = trouble ?: ""
                 if (online) s.updated = now
                 if (feed.isNotEmpty()) plan(s, feed, picks, now)
-                if ((s.plan != before || s.version != BuildConfig.VERSION_CODE) && picks != null && picks.today.isNotEmpty()) s.tab = TODAY   // a new list: the day starts with its briefing
+                if ((s.plan != before || s.version != BuildConfig.VERSION_CODE) && picks != null && picks.today.isNotEmpty()) { s.tab = TODAY; s.open = null; s.settle() }   // a new list: the day starts with its briefing
                 if (online) s.version = BuildConfig.VERSION_CODE
             }
             Render.all(ctx, top = Store.look(ctx) { it.plan != before })   // a new day starts at its top
 
-            val shown = Store.look(ctx) { s -> (s.day + Render.TABS.drop(2).flatMap { Logic.tab(it.id, s.day, feed, s.votes, s.undo, now) }).filter { it.pic }.distinctBy { it.key } }
+            val shown = Store.look(ctx) { s -> (s.day + s.saved + Render.TOPICS.flatMap { Logic.tab(it.id, s.day, feed, s.votes, s.undo, now) }).filter { it.pic }.distinctBy { it.key } }
             val pool = Executors.newFixedThreadPool(6)
             shown.forEach { x -> pool.execute { Net.loadThumb(ctx, x) } }
             pool.shutdown()
             pool.awaitTermination(90, TimeUnit.SECONDS)
             val used = shown.map { Net.thumb(ctx, it).name }.toSet()
+            Net.keep(ctx, Store.look(ctx) { it.saved })
             val old = System.currentTimeMillis() - 4 * 86400_000L
             ctx.cacheDir.listFiles()?.filter { it.isFile && it.name !in used && it.lastModified() < old }?.forEach { it.delete() }
         }
@@ -126,7 +127,7 @@ class RefreshJob : JobService() {
             if (plan != s.plan) {
                 s.past = (s.day.map { it.url } + s.past).distinct().take(120)
                 s.plan = plan
-                s.open = null
+                if (s.tab != SAVED) s.open = null
             }
             s.undo = null
             s.picksAt = picks?.at ?: 0

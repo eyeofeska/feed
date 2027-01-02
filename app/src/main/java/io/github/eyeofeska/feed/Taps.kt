@@ -21,22 +21,35 @@ object Taps {
     /** The taps that change the widget itself. */
     fun act(ctx: Context, what: String, which: String) {
         // A long story that is voted down shrinks to its Undo line, which could end up above the edge of the list. So could the story that comes back
-        val show = if (what == "down") which else if (what == "undo") Store.look(ctx) { it.undo } else null
+        val show = if (what == "down" || what == "save") which else if (what == "undo") Store.look(ctx) { if (it.tab == SAVED) it.leaving else it.undo } else null
         when (what) {
-            "tab" -> Store.edit(ctx) { it.tab = which; it.open = null; it.undo = null }
+            "tab" -> Store.edit(ctx) { it.tab = which; it.open = null; it.undo = null; it.settle() }
             "open" -> Store.edit(ctx) { it.open = if (it.open == which) null else which }
             "up", "down" -> Store.edit(ctx) { s -> find(ctx, s, which)?.let { vote(s, it, if (what == "up") 1 else -1) } }
-            "undo" -> Store.edit(ctx) { s -> s.votes = s.votes.filter { it.url != s.undo }; s.undo = null }
+            "save" -> Store.edit(ctx) { s -> find(ctx, s, which)?.let { save(s, it) } }
+            "undo" -> Store.edit(ctx) { s -> if (s.tab == SAVED) s.leaving = null else { s.votes = s.votes.filter { it.url != s.undo }; s.undo = null } }
             "refresh" -> {
                 Store.look(ctx) { it.loading = true }
                 RefreshJob.now(ctx)
             }
             else -> return
         }
+        if (what != "open" && what != "refresh") Net.keep(ctx, Store.look(ctx) { it.saved })
         Render.all(ctx, show = show)
     }
 
-    fun find(ctx: Context, s: State, url: String) = s.day.find { it.url == url } ?: Store.feed(ctx).find { it.url == url }
+    fun find(ctx: Context, s: State, url: String) = (if (s.tab == SAVED) s.saved.find { it.url == url } else null) ?: s.day.find { it.url == url } ?: Store.feed(ctx).find { it.url == url }
+
+    /** Saves a story, or takes it off again. On the Saved list itself it leaves an Undo behind until something else is done. */
+    fun save(s: State, x: Story) {
+        if (s.saved.none { it.url == x.url }) s.saved = listOf(x) + s.saved
+        else if (s.tab != SAVED) s.saved = s.saved.filter { it.url != x.url }
+        else {
+            s.settle()
+            s.leaving = x.url
+            if (s.open == x.url) s.open = null
+        }
+    }
 
     /** The same thumb twice takes the vote back. */
     fun vote(s: State, x: Story, v: Int) {

@@ -103,6 +103,22 @@ class LogicTest {
         assertEquals(0, s.votes.size)
     }
 
+    @Test fun `a saved story stays until it is taken off`() {
+        val s = State()
+        val list = (1..60).map { story(it, rank = it) }
+        Taps.save(s, list[0]); Taps.save(s, list[1].copy(points = listOf("p")))
+        RefreshJob.plan(s, emptyList(), Picks(now + 86400, list.drop(30)), now + 86400)
+        val back = State.of(org.json.JSONObject(s.json().toString()))
+        assertEquals(listOf(list[1].url, list[0].url), back.saved.map { it.url }); assertEquals(listOf("p"), back.saved[0].points)
+        Taps.save(back, list[0])   // the bookmark in another tab: off at once
+        assertEquals(1, back.saved.size)
+        back.tab = SAVED
+        Taps.save(back, list[1])   // on the Saved list: still there, with its Undo
+        assertEquals(1, back.saved.size); assertEquals(list[1].url, back.leaving)
+        back.settle()
+        assertTrue(back.saved.isEmpty()); assertNull(back.leaving)
+    }
+
     @Test fun `state survives being saved`() {
         val s = State(day = listOf(story(1)), votes = listOf(Vote("u", -1, "t", "s", "k")), open = "o", ground = 0, past = listOf("p"))
         val t = State.of(org.json.JSONObject(s.json().toString()))

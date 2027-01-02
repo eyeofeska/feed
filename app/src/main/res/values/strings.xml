@@ -30,6 +30,11 @@
     <string name="all_read">All read here</string>
     <string name="read">Read</string>
     <string name="hidden">Hidden</string>
+    <string name="removed">Removed from Saved</string>
+    <string name="saved">Saved stories</string>
+    <string name="save">Save this story</string>
+    <string name="is_saved">Saved. Tap to remove</string>
+    <string name="none_saved">Nothing saved yet. Open a story and tap its bookmark.</string>
     <string name="undo">Undo</string>
     <string name="expand">Open the infographic on the full screen</string>
     <string name="chart">Infographic, %1$s</string>

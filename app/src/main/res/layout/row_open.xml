@@ -20,6 +20,7 @@
         </LinearLayout>
         <ImageView android:id="@+id/expand" android:layout_width="36dp" android:layout_height="36dp" android:layout_marginStart="8dp" android:background="@drawable/pill" android:contentDescription="@string/expand" android:padding="9dp" android:src="@drawable/expand" android:tint="@color/on_key" />
         <FrameLayout android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        <ImageView android:id="@+id/save" style="@style/Key" />
         <ImageView android:id="@+id/up" style="@style/Key" />
         <ImageView android:id="@+id/down" style="@style/Key" android:contentDescription="@string/less_like" android:src="@drawable/thumb_down" android:tint="@color/soft" />
     </LinearLayout>
