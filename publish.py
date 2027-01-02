@@ -6,9 +6,13 @@ today: {"kind", "title", "points": [3 to 5], "watch": text or null, "keys": [the
 items: {"key", "teaser", "summary"}, or {"key", "teaser", "points": [3 to 5], "watch"} where the full article was read:
        its summary is then made from the points. An entry with only "key" reuses the copy of the current list.
 python3 publish.py --check stops before the push. --same-list keeps "at", for additions to the current list.
+A "watch" worth following up also gets "due" ("2027-08", "2027-02-06" or "open") and "words" (1 to 3 that a headline on it must hold, all of them).
+It goes into watch.json, where prep.py looks for news on it. "closed": [ids] in the draft ends those that were settled.
+A briefing story of kind followup says what became of earlier lines: 1 to 5 points, outside the mix, at most one.
 An audio episode in feed.json ("listen", with finished copy) is added by itself at rank 3, for as long as it is there.
 --preview publishes an early look at the next list: its stories stay unused for the next daily run.
 """
+import calendar
 import hashlib
 import json
 import re
@@ -20,8 +24,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 STAY = 5.5  # days that a story may stay in the list
-KINDS = {"conflict": 2, "forces": 3, "land": 2, "ideas": 2, "solution": 2}  # most briefing stories of each kind
+KINDS = {"conflict": 2, "forces": 3, "land": 2, "ideas": 2, "solution": 2, "followup": 1}  # most briefing stories of each kind
 LISTEN_RANK = 3
+FOLLOW = 30  # days that a watch line with no date stays open, and that one with a date stays after it
+MOST_LINES = 40
 LEAST = {"world": 6, "land": 4, "architecture": 4, "tech": 3, "hopeful": 3}
 
 
@@ -52,11 +58,34 @@ def check(where, text, low, high):
 def extras(where, entry):
     """The points and the line to watch, checked."""
     points, watch = [tidy(p) for p in entry.get("points") or []], tidy(entry.get("watch")) or None
-    if points and not 3 <= len(points) <= 5:
-        wrong.append(f"{where}: {len(points)} points, wanted 3 to 5")
+    least = 1 if entry.get("kind") == "followup" else 3
+    if points and not least <= len(points) <= 5:
+        wrong.append(f"{where}: {len(points)} points, wanted {least} to 5")
     for text in points + ([watch] if watch else []):
         check(where, text, 15, 200)
+    if entry.get("due"):
+        follow(where, entry, watch)
     return points, watch
+
+
+def follow(where, entry, watch):
+    """Notes a watch line that later runs look out for."""
+    due, words = str(entry["due"]), [tidy(w) for w in entry.get("words") or []]
+    if not watch or not re.fullmatch(r"open|20\d\d-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?", due) or not 1 <= len(words) <= 3 or min(map(len, words)) < 3:
+        wrong.append(f"{where}: to follow it up it needs watch, due (2027-08, 2027-02-06 or open) and 1 to 3 words")
+        return
+    story = known.get((entry.get("keys") or [entry.get("key")])[0]) or {}
+    lines[hashlib.sha1(watch.encode()).hexdigest()[:6]] = {
+        "title": tidy(entry.get("title") or story.get("title") or old.get(entry.get("key"), {}).get("title")), "watch": watch, "due": due, "words": words, "since": now,
+        "urls": [known[k]["url"] for k in entry.get("keys") or [entry.get("key")] if k in known],
+    }
+
+
+def still_open(line):
+    if line["due"] == "open":
+        return now - line["since"] < FOLLOW * 86400
+    year, month, day = (line["due"].split("-") + ["31"])[:3]
+    return now < calendar.timegm((int(year), int(month), int(day), 0, 0, 0)) + FOLLOW * 86400
 
 
 feed = load("work/feed.json", None)
@@ -67,6 +96,11 @@ draft = load("work/draft.json", None)
 now = last["at"] if "--same-list" in sys.argv else int(time.time())
 items, today, wrong = [], [], []
 first = load("history.json", {})
+had = load("watch.json", {})
+lines = {}
+for id in draft.get("closed") or []:
+    if id not in had:
+        wrong.append(f"closed: no open watch line {id}")
 for entry in draft["items"]:
     key, item = entry["key"], known.get(entry["key"])
     before = old.get(key, {})
@@ -155,10 +189,15 @@ for item in [] if preview else items:
 for url in [] if preview else [s["url"] for story in today for s in story["sources"]]:  # so that a briefing story does not come back as new
     history.setdefault(url, now)
 (ROOT / "history.json").write_text(json.dumps(history, indent=0) + "\n")
+if not preview:
+    lines = {id: line for id, line in {**lines, **had}.items() if id not in (draft.get("closed") or []) and still_open(line)}
+    for id in sorted((i for i in lines if lines[i]["due"] == "open"), key=lambda i: lines[i]["since"])[:max(0, len(lines) - MOST_LINES)]:
+        del lines[id]  # the oldest with no date make room
+    (ROOT / "watch.json").write_text(json.dumps(lines, ensure_ascii=False, indent=1) + "\n")
 written = [i for i in items if not i.get("listen")]
-print(len(written), "stories,", sum(key_of(i["url"]) not in old for i in written), "new:", dict(news), "+", sum(i["visual"] for i in items), "infographics,", sum("points" in i for i in written), "with points,", len(items) - len(written), "to listen to,", len(today), "in today:", dict(kinds))
+print(len(written), "stories,", sum(key_of(i["url"]) not in old for i in written), "new:", dict(news), "+", sum(i["visual"] for i in items), "infographics,", sum("points" in i for i in written), "with points,", len(items) - len(written), "to listen to,", len(today), "in today:", dict(kinds), "|", len(load("watch.json", {})), "watch lines open")
 if "--check" not in sys.argv:
-    git("add", "picks.json", "history.json")
+    git("add", "picks.json", "history.json", *([] if preview else ["watch.json"]))
     git("commit", "-q", "-m", "Daily picks")
     git("push", "-q", "origin", "HEAD:refs/heads/picks")
     print("Pushed to picks")
