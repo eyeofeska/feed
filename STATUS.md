@@ -1,6 +1,6 @@
 # Status
 
-Last run: 2027-01-02 10:26 UTC, 498 headlines.
+Last run: 2027-01-02 11:38 UTC, 499 headlines.
 
 | Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts | Locked |
 |---|---|---|---|---|---|---|---|---|---|
@@ -56,7 +56,7 @@ Last run: 2027-01-02 10:26 UTC, 498 headlines.
 | Al Jazeera | world | ok | 1 | 2027-01-02 | https://www.aljazeera.com/xml/rss/all.xml |  | 1 | 1 |  |
 | The Diplomat | world | ok | 10 | 2027-01-01 | https://thediplomat.com/feed/ |  | 10 | 10 |  |
 | Crisis Group | world | ok | 10 | 2026-12-26 | https://www.crisisgroup.org/rss.xml |  | 9 | 10 |  |
-| Global Voices | world | old headlines | 8 | 2027-01-02 |  | https://globalvoices.org/feed/: ConnectTimeout | 8 | 8 |  |
+| Global Voices | world | ok | 8 | 2027-01-02 | https://globalvoices.org/feed/ |  | 8 | 8 |  |
 | BBC World | world | ok | 3 | 2027-01-02 | https://feeds.bbci.co.uk/news/world/rss.xml |  | 3 | 3 |  |
 | The Guardian | world | ok | 3 | 2027-01-02 | https://www.theguardian.com/world/rss |  | 3 | 3 |  |
 | Geopolitical Monitor | world | ok | 10 | 2026-12-31 | https://www.geopoliticalmonitor.com/feed/ |  | 8 | 8 | 2 |
@@ -83,7 +83,7 @@ Last run: 2027-01-02 10:26 UTC, 498 headlines.
 | Our World in Data | world | ok | 10 | 2026-12-19 | https://ourworldindata.org/atom-data-insights.xml |  | 10 | 10 |  |
 | FlowingData | world | ok | 9 | 2026-12-31 | https://flowingdata.com/feed |  | 9 | 9 |  |
 | The Pudding | world | ok | 2 | 2026-12-07 | https://pudding.cool/feed/index.xml |  | 2 | 2 |  |
-| Visual Capitalist | world | ok | 3 | 2027-01-01 | https://www.visualcapitalist.com/feed/ |  | 3 | 3 |  |
+| Visual Capitalist | world | ok | 4 | 2027-01-02 | https://www.visualcapitalist.com/feed/ |  | 4 | 4 |  |
 | Woodsmith | architecture | picked by hand | 0 |  |  |  | 0 | 0 |  |
 | Make: | architecture | picked by hand | 0 |  |  |  | 0 | 0 |  |
 | Canadian Woodworking | architecture | picked by hand | 0 |  |  |  | 0 | 0 |  |
