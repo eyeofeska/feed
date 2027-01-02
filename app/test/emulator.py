@@ -196,11 +196,66 @@ check("a tap on a headline opens it", button(id="save") is not None)
 shot("today-opened")
 tap(says="read the briefing aloud", pause=8)
 shot("aloud")
-print("aloud:", time_shown(), shell("logcat -d -s Feed:*")[-300:], shell("dumpsys media_session | grep -A12 feed | head -30"))
-if time_shown().startswith("Reading"):
-    swipe("list_today", -300)
-    tap(says="pause reading", pause=3)
-    check("pausing ends it", "min" in time_shown() and "Listen" not in shell(f"dumpsys activity services {APP}"))
+
+
+def player():
+    """Story, seconds read, and whether the button offers a pause."""
+    all = nodes()
+    say = lambda id: next((n.get("text") or n.get("content-desc") for n in all if has(n, id=id)), "")
+    clock = re.match(r"(\d+):(\d\d) / ", say("clock"))
+    return int((re.match(r"\d+", say("playing")) or [0])[0]), int(clock[1]) * 60 + int(clock[2]) if clock else -1, say("toggle") == "Pause"
+
+
+def track():
+    return " ".join(re.findall(r"state=PlaybackState.*", shell(f"dumpsys media_session | grep -A14 '{APP}/Feed'"))[:1])
+
+
+print("aloud:", player(), shell("logcat -d -s Feed:*")[-300:], track())
+if player()[2]:
+    was = player()
+    time.sleep(4)
+    now = player()
+    check(f"the track moves on by itself {was} {now}", now > was)
+    tap(says="15 seconds ahead", pause=1)
+    later = player()
+    check(f"15 seconds ahead {later}", later[1] - now[1] >= 12)
+    tap(id="toggle", pause=3)
+    still = player()
+    check(f"pause keeps the player and the place {still}", not still[2] and still[1] >= later[1] - 3)
+    shot("aloud-paused")
+    time.sleep(3)
+    check("and stays paused", player() == still)
+    tap(says="next story", pause=1)
+    check(f"next story {player()}", player()[0] == still[0] + 1)
+    tap(id="part4", pause=1)
+    shot("aloud-part")
+    check(f"a tap on the track goes there and plays {player()}", player()[0] == 4 and player()[2])
+    tap(says="previous story", pause=1)
+    check(f"previous story {player()}", player()[0] in (3, 4))
+    shell("cmd media_session dispatch pause")
+    time.sleep(2)
+    check("the phone's own pause key works", not player()[2])
+    shell("cmd statusbar expand-notifications")
+    time.sleep(3)
+    shot("aloud-phone")
+    print("phone's player:", track())
+    bar = next((n for n in nodes() if "SeekBar" in n.get("class", "")), None)
+    if bar is not None:   # the track of the phone's own player can be dragged
+        a, b, c, d = map(int, re.findall(r"\d+", bar.get("bounds")))
+        shell(f"input swipe {a + (c - a) // 2} {(b + d) // 2} {a + (c - a) * 4 // 5} {(b + d) // 2} 600")
+        time.sleep(2)
+        shot("aloud-dragged")
+        print("dragged:", track())
+    shell("cmd statusbar collapse")
+    time.sleep(2)
+    print("after the drag:", player())
+    check("the phone's track can be dragged", bar is None or player()[0] > 4)
+    before = player()
+    tap(says="close the player", pause=3)
+    check("closing ends it", find(id="player", wait=1) is None and "Listen" not in shell(f"dumpsys activity services {APP}"))
+    tap(says="read the briefing aloud", pause=5)
+    check(f"it goes on where it was {before} {player()}", player()[0] == before[0] and abs(player()[1] - before[1]) < 12)
+    tap(says="close the player", pause=3)
 else:
     check("no voice: said so", "voice:" in shell("logcat -d -s Feed:*"))
 tap(id="tab_land")

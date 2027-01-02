@@ -14,6 +14,7 @@ import android.os.Bundle
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.format.DateFormat
+import android.text.format.DateUtils
 import android.text.style.AbsoluteSizeSpan
 import android.text.style.BulletSpan
 import android.text.style.ForegroundColorSpan
@@ -68,6 +69,38 @@ object Render {
         if (ids.isNotEmpty()) manager.updateAppWidget(ids, Store.look(ctx) { views(ctx, it, top, show) })
     }
 
+    /** Only the player moves on. The rest of the widget stays as it is, which costs next to nothing. */
+    @Synchronized
+    fun tick(ctx: Context) {
+        val manager = AppWidgetManager.getInstance(ctx)
+        val ids = manager.getAppWidgetIds(ComponentName(ctx, FeedWidget::class.java))
+        if (ids.isNotEmpty()) manager.partiallyUpdateAppWidget(ids, RemoteViews(ctx.packageName, R.layout.widget).also { player(ctx, it) })
+    }
+
+    private val PARTS = listOf(R.id.part1 to R.id.part1_bar, R.id.part2 to R.id.part2_bar, R.id.part3 to R.id.part3_bar, R.id.part4 to R.id.part4_bar, R.id.part5 to R.id.part5_bar,
+        R.id.part6 to R.id.part6_bar, R.id.part7 to R.id.part7_bar, R.id.part8 to R.id.part8_bar, R.id.part9 to R.id.part9_bar, R.id.part10 to R.id.part10_bar)
+
+    /** The player, while the briefing is read or paused. A widget can have no slider, so each story is a part of the track to tap. */
+    private fun player(ctx: Context, v: RemoteViews) {
+        val now = Listen.now
+        v.setViewVisibility(R.id.player, if (now == null) View.GONE else View.VISIBLE)
+        if (now == null) return
+        v.setTextViewText(R.id.playing, ctx.getString(R.string.playing, now.story + 1, now.track.stories, now.title))
+        v.setTextViewText(R.id.clock, DateUtils.formatElapsedTime(now.ms / 1000) + " / " + DateUtils.formatElapsedTime(now.track.length / 1000))
+        PARTS.forEachIndexed { n, (part, bar) ->
+            v.setViewVisibility(part, if (n < now.track.stories) View.VISIBLE else View.GONE)
+            if (n < now.track.stories) {
+                v.setProgressBar(bar, 100, now.track.done(n, now.ms), false)
+                v.setContentDescription(part, ctx.getString(R.string.part, n + 1))
+                v.setOnClickPendingIntent(part, Listen.tap(ctx, Listen.STORY + n))
+            }
+        }
+        v.setImageViewResource(R.id.toggle, if (now.playing) R.drawable.pause else R.drawable.play)
+        v.setContentDescription(R.id.toggle, ctx.getString(if (now.playing) R.string.pause else R.string.play))
+        for ((id, what) in listOf(R.id.previous to Listen.PREVIOUS, R.id.back to Listen.BACK, R.id.toggle to Listen.TOGGLE, R.id.ahead to Listen.AHEAD, R.id.next to Listen.NEXT, R.id.close to Listen.CLOSE))
+            v.setOnClickPendingIntent(id, Listen.tap(ctx, what))
+    }
+
     private fun trouble(ctx: Context, what: String) = when (what) {
         "none" -> ctx.getString(R.string.no_network)
         "saver" -> ctx.getString(R.string.data_saver)
@@ -94,21 +127,17 @@ object Render {
         val list = if (kept) s.saved.take(MOST) else if (tab.id == "") Logic.forYou(s.day, s.votes, s.undo)
             else if (tab.id == TODAY) Logic.forYou(Store.briefing(ctx), s.votes, s.undo) else Logic.tab(tab.id, s.day, Store.feed(ctx), s.votes, s.undo, now, s.more).take(MOST)
 
-        val reading = if (tab.id == TODAY) Listen.now else null
         v.setTextViewText(R.id.title, ctx.getString(tab.title))
         v.setTextViewText(R.id.time, when {
             s.trouble != "" -> trouble(ctx, s.trouble)
-            reading != null -> ctx.getString(R.string.reading, reading.first, reading.second)
             tab.id == TODAY && list.isNotEmpty() -> list.filter { x -> s.votes.none { it.url == x.url && it.v < 0 } }.let { ctx.resources.getQuantityString(R.plurals.length, it.size, it.size, Logic.minutes(it)) + " · " + day(ctx, list[0].at) }
             kept && s.saved.isNotEmpty() -> ctx.resources.getQuantityString(R.plurals.stories, s.saved.size, s.saved.size)
             kept || s.updated == 0L -> ""
             tab.id == "" && s.picksAt > 0 -> ctx.getString(R.string.list_of, day(ctx, s.picksAt) + ", " + time(ctx, s.picksAt))
             else -> ctx.getString(R.string.checked, time(ctx, s.updated))
         })
-        v.setViewVisibility(R.id.listen, if (tab.id == TODAY && list.isNotEmpty()) View.VISIBLE else View.GONE)
-        v.setImageViewResource(R.id.listen, if (reading != null) R.drawable.pause else R.drawable.listen)
-        v.setColor(R.id.listen, "setColorFilter", if (reading != null) R.color.accent else R.color.soft)
-        v.setContentDescription(R.id.listen, ctx.getString(if (reading != null) R.string.pause else R.string.listen))
+        v.setViewVisibility(R.id.listen, if (tab.id == TODAY && list.isNotEmpty() && Listen.now == null) View.VISIBLE else View.GONE)
+        player(ctx, v)
         v.setOnClickPendingIntent(R.id.listen, Listen.tap(ctx, Listen.TOGGLE))
         v.setOnClickPendingIntent(R.id.heading, if (s.trouble == "saver") broadcast(ctx, "saver", "") else broadcast(ctx, "refresh", ""))
         v.setViewVisibility(R.id.refresh, if (s.loading) View.INVISIBLE else View.VISIBLE)

@@ -75,6 +75,47 @@ fun links(o: JSONObject): List<Pair<String, String>> = o.optJSONArray("sources")
 fun JSONArray?.texts(): List<String> = if (this == null) emptyList() else (0 until length()).mapNotNull { opt(it) as? String }
 fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJSONObject(it) }
 
+/** The briefing as one track. A voice does not say how long it will take, so the times follow from its [pace], in letters a second. */
+class Track(val pieces: List<Pair<Int, String>>, private val pace: Double) {
+    private val starts = LongArray(pieces.size)
+    val length: Long
+    val stories = (pieces.lastOrNull()?.first ?: -1) + 1
+
+    init {
+        var ms = 0L
+        for (n in pieces.indices) {
+            ms += pause(n)
+            starts[n] = ms
+            ms += letters(pieces[n].second.length)
+        }
+        length = ms
+    }
+
+    private fun letters(n: Int) = (n * 1000 / pace).toLong()
+
+    /** The silence before a piece. */
+    fun pause(n: Int) = if (n == 0) 0L else if (pieces[n].first != pieces[n - 1].first) 900L else 250L
+
+    fun ms(piece: Int, letter: Int) = starts[piece] + letters(letter)
+
+    /** The piece and the start of its word at a time. */
+    fun spot(ms: Long): Pair<Int, Int> {
+        val n = starts.indexOfLast { it <= ms }.coerceAtLeast(0)
+        return n to word(n, ((ms - starts[n]).coerceAtLeast(0) * pace / 1000).toInt())
+    }
+
+    fun word(piece: Int, letter: Int) = pieces[piece].second.let { it.lastIndexOf(' ', letter.coerceIn(0, it.length - 1) - 1) + 1 }
+
+    fun first(story: Int) = pieces.indexOfFirst { it.first == story }
+
+    /** How much of a story lies behind, in percent. */
+    fun done(story: Int, ms: Long): Int {
+        val from = starts[first(story)]
+        val to = if (story + 1 < stories) starts[first(story + 1)] else length
+        return ((ms - from) * 100 / (to - from).coerceAtLeast(1)).coerceIn(0, 100).toInt()
+    }
+}
+
 object Logic {
     const val PICKS = 12
     const val HELD = 8                                                                          // of these, at most so many were shown before, while there are new ones

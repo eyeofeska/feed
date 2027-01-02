@@ -234,4 +234,22 @@ class LogicTest {
         assertTrue(runCatching { Backup.read(State(), "{}") }.isFailure)
         assertEquals("- t | s | T | less from this publication", Backup.line(Vote("u", -1, "T", "s", "t", Vote.SOURCE)))
     }
+
+    @Test fun `the briefing as a track`() {
+        val t = Track(listOf(0 to "One two three.", 0 to "Four five.", 1 to "Six seven eight nine ten."), 10.0)
+        assertEquals(2, t.stories)
+        assertEquals(1400L + 250 + 1000 + 900 + 2500, t.length)
+        assertEquals(0 to 0, t.spot(0))
+        assertEquals(0 to 4, t.spot(600))            // the start of the word
+        assertEquals(1 to 0, t.spot(1700))
+        assertEquals(2 to 21, t.spot(t.length))
+        assertEquals(0 to 0, t.spot(-500))
+        for (ms in 0..t.length step 100) assertTrue(t.spot(ms).let { t.ms(it.first, it.second) } <= ms)
+        assertEquals(2, t.first(1))
+        assertEquals(100, t.done(0, t.length))
+        assertEquals(0, t.done(1, 100))
+        val s = State(place = "Four five.", letter = 5, pace = 17.5)
+        assertEquals(17.5, State.of(s.json()).pace, 0.0)
+        assertEquals(5, State.of(s.json()).letter)
+    }
 }

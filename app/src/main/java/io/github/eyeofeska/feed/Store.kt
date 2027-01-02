@@ -23,6 +23,9 @@ class State(
     var saved: List<Story> = emptyList(),   // newest first, whole, since the lists forget them
     var opened: List<String> = emptyList(), // urls, newest first
     var briefs: List<String>? = null,       // what is unfolded in the briefing. null: the first story
+    var place: String = "",                 // the piece of the briefing at which reading aloud was paused,
+    var letter: Int = 0,                    // and how far into it
+    var pace: Double = 15.0,                // letters a second, as this phone's voice reads
     var leaving: String? = null,            // taken off the Saved list, but still there with its Undo
 ) {
     /** What was taken off the Saved list goes for good. */
@@ -38,13 +41,13 @@ class State(
 
     fun json(): JSONObject = JSONObject().put("plan", plan).put("day", JSONArray(day.map { it.json() })).put("past", JSONArray(past)).put("votes", JSONArray(votes.map { it.json() }))
         .put("undo", undo).put("tab", tab).put("open", open).put("updated", updated).put("picksAt", picksAt).put("trouble", trouble).put("ground", ground).put("viaActivity", viaActivity).put("version", version)
-        .put("saved", JSONArray(saved.map { it.json() })).put("leaving", leaving).put("opened", JSONArray(opened)).put("briefs", briefs?.let { JSONArray(it) })
+        .put("saved", JSONArray(saved.map { it.json() })).put("leaving", leaving).put("place", place).put("letter", letter).put("pace", pace).put("opened", JSONArray(opened)).put("briefs", briefs?.let { JSONArray(it) })
 
     companion object {
         fun of(o: JSONObject) = State(o.optString("plan"), o.getJSONArray("day").objects().map(Story::of), o.getJSONArray("past").let { a -> (0 until a.length()).map(a::getString) },
             o.getJSONArray("votes").objects().map(Vote::of), o.optString("undo").ifEmpty { null }, o.optString("tab"), o.optString("open").ifEmpty { null },
             o.optLong("updated"), o.optLong("picksAt"), o.optString("trouble"), o.optInt("ground", 35), o.optBoolean("viaActivity"), o.optInt("version"),
-            o.optJSONArray("saved")?.objects().orEmpty().map(Story::of), o.optJSONArray("opened").texts(), o.optJSONArray("briefs")?.texts(), o.optString("leaving").ifEmpty { null })
+            o.optJSONArray("saved")?.objects().orEmpty().map(Story::of), o.optJSONArray("opened").texts(), o.optJSONArray("briefs")?.texts(), o.optString("place"), o.optInt("letter"), o.optDouble("pace", 15.0), o.optString("leaving").ifEmpty { null })
     }
 }
 
