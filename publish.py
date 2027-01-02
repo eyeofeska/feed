@@ -1,7 +1,8 @@
 """Turns work/draft.json into picks.json, checks it and pushes it to branch picks.
 
 draft.json: {"today": [...], "items": [...]}, both best first.
-today: {"title", "points": [3 to 5], "watch": text or null, "keys": [the stories it was written from]}
+today: {"kind", "title", "points": [3 to 5], "watch": text or null, "keys": [the stories it was written from]}
+       kind is conflict, forces, land, ideas or solution, and keeps the mix; it stays out of picks.json.
 items: {"key", "teaser", "summary"}, or {"key", "teaser", "points": [3 to 5], "watch"} where the full article was read:
        its summary is then made from the points. An entry with only "key" reuses the copy of the current list.
 python3 publish.py --check stops before the push. --same-list keeps "at", for additions to the current list.
@@ -18,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 STAY = 5.5  # days that a story may stay in the list
+KINDS = {"conflict": 2, "forces": 3, "land": 2, "ideas": 2, "solution": 2}  # most briefing stories of each kind
 LEAST = {"world": 6, "land": 4, "architecture": 4, "tech": 3, "hopeful": 3}
 
 
@@ -101,6 +103,11 @@ for story in draft.get("today") or []:
         continue
     links = {feed["sources"][s["source"]]["name"]: s["url"] for s in reversed(sources)}  # one link per publication, the first one named
     today.append({"title": title, "points": points, "watch": watch, "sources": [{"name": n, "url": links[n]} for n in reversed(links)]})
+kinds = Counter(story.get("kind") for story in draft.get("today") or [])
+wrong += [f"today: kind {kind} is unknown" for kind in kinds if kind not in KINDS]
+wrong += [f"today: {kinds[kind]} stories of kind {kind}, at most {most}" for kind, most in KINDS.items() if kinds[kind] > most]
+if today and sum(kinds[kind] > 0 for kind in ("land", "ideas", "solution")) < 2:
+    wrong.append("today: needs stories of at least 2 of the kinds land, ideas and solution")
 if today and not 5 <= len(today) <= 8:
     wrong.append(f"today: {len(today)} stories, wanted 5 to 8")
 if sum("trump" in s["title"].lower() for s in today) > 1:
@@ -125,8 +132,10 @@ preview = {"preview": True} if "--preview" in sys.argv else {}
 history = {u: t for u, t in load("history.json", {}).items() if t > now - 60 * 86400}
 for item in [] if preview else items:
     history.setdefault(item["url"], now)
+for url in [] if preview else [s["url"] for story in today for s in story["sources"]]:  # so that a briefing story does not come back as new
+    history.setdefault(url, now)
 (ROOT / "history.json").write_text(json.dumps(history, indent=0) + "\n")
-print(len(items), "stories,", sum(key_of(i["url"]) not in old for i in items), "new:", dict(news), "+", sum(i["visual"] for i in items), "infographics,", sum("points" in i for i in items), "with points,", len(today), "in today")
+print(len(items), "stories,", sum(key_of(i["url"]) not in old for i in items), "new:", dict(news), "+", sum(i["visual"] for i in items), "infographics,", sum("points" in i for i in items), "with points,", len(today), "in today:", dict(kinds))
 if "--check" not in sys.argv:
     git("add", "picks.json", "history.json")
     git("commit", "-q", "-m", "Daily picks")
