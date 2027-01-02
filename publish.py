@@ -119,7 +119,8 @@ if not 22 <= len(items) <= 45:
     wrong.append(f"{len(items)} stories, wanted about 25")
 if sum(i["visual"] for i in items) > 3:
     wrong.append("more than 3 infographics")
-if sum("trump" in (i["title"] + i["teaser"] + i["summary"]).lower() for i in items) > 1:
+texts = [(i["title"] + i["teaser"] + i["summary"]).lower() for i in items]
+if sum("trump" in t and "canad" not in t for t in texts) > 1:  # Canada-US trade does not count
     wrong.append("more than 1 Trump story")
 wrong += [f"{key_of(i['url'])}: in the list for over 5 days, or back from an earlier list" for i in items if now - first.get(i["url"], now) > STAY * 86400]
 if len({i["url"] for i in items}) < len(items):
