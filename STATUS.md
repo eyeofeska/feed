@@ -1,6 +1,6 @@
 # Status
 
-Last run: 2027-01-02 03:17 UTC, 496 headlines.
+Last run: 2027-01-02 05:03 UTC, 496 headlines.
 
 | Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts | Locked |
 |---|---|---|---|---|---|---|---|---|---|
@@ -40,7 +40,7 @@ Last run: 2027-01-02 03:17 UTC, 496 headlines.
 | Quanta Magazine | tech | ok | 5 | 2026-12-23 | https://www.quantamagazine.org/feed/ |  | 5 | 5 |  |
 | CLOT Magazine | tech | ok | 10 | 2026-12-22 | https://clotmag.com/feed |  | 10 | 10 |  |
 | Ars Electronica | tech | ok | 5 | 2026-12-23 | https://ars.electronica.art/aeblog/en/feed/ |  | 5 | 5 |  |
-| IEEE Spectrum | tech | ok | 10 | 2026-12-31 | https://spectrum.ieee.org/feeds/feed.rss |  | 10 | 10 |  |
+| IEEE Spectrum | tech | ok | 10 | 2027-01-01 | https://spectrum.ieee.org/feeds/feed.rss |  | 10 | 10 |  |
 | Hackaday | tech | ok | 7 | 2027-01-02 | https://hackaday.com/blog/feed/ |  | 7 | 7 |  |
 | Canary Media | tech | ok | 10 | 2026-12-31 | https://www.canarymedia.com/rss.rss |  | 10 | 10 |  |
 | Anthropocene Magazine | tech | ok | 10 | 2026-12-24 | https://www.anthropocenemagazine.org/feed/ |  | 10 | 10 |  |
@@ -62,7 +62,7 @@ Last run: 2027-01-02 03:17 UTC, 496 headlines.
 | Geopolitical Monitor | world | ok | 10 | 2026-12-31 | https://www.geopoliticalmonitor.com/feed/ |  | 8 | 8 | 2 |
 | Engelsberg Ideas | world | ok | 10 | 2026-12-31 | https://engelsbergideas.com/feed/ |  | 10 | 10 |  |
 | RUSI | world | ok | 10 | 2026-12-23 | https://rusi.org/rss/latest-commentary.xml |  | 10 | 10 |  |
-| ECFR | world | old headlines | 10 | 2026-12-25 |  | https://ecfr.eu/feed/ has no usable items | 10 | 10 |  |
+| ECFR | world | ok | 10 | 2026-12-25 | https://ecfr.eu/feed/ |  | 10 | 10 |  |
 | War on the Rocks | world | ok | 10 | 2027-01-01 | https://warontherocks.com/feed/ |  | 9 | 9 | 1 |
 | New Lines | world | ok | 8 | 2026-12-29 | https://newlinesmag.com/feed/ |  | 8 | 8 |  |
 | Phenomenal World | world | ok | 10 | 2026-12-23 | https://www.phenomenalworld.org/feed/ |  | 10 | 10 |  |
