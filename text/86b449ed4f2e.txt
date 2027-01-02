@@ -1,0 +1,1 @@
+Wikilib provides a game-like interface to Wikipedia articles. Each article on Wikipedia is presented as a book, and the books are organized on a shelf for each topic. Wikilib provides a game-like interface to Wikipedia articles. Each article on Wikipedia is presented as a book, and the books are organized on a shelf for each topic.
