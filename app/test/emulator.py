@@ -77,7 +77,7 @@ def button(**what):
 
 
 def tap(pause=2, **what):
-    node = button(**what) if what.get("id") in ("up", "down", "read", "save") else find(**what)
+    node = button(**what) if what.get("id") in ("up", "down", "read", "save", "share", "(few|source)1") else find(**what)
     if node is None:
         failed.append(f"nothing to tap: {what}")
         shot("missing")
@@ -85,6 +85,18 @@ def tap(pause=2, **what):
     shell("input tap %d %d" % middle(node))
     time.sleep(pause)
     return node
+
+
+def swipe(list_id, by):
+    """Moves a list: by is up for more than 0."""
+    x, y = middle(find(id=list_id))
+    shell(f"input swipe {x} {y + by} {x} {y - by} 400")
+    time.sleep(1)
+
+
+def time_shown():
+    node = find(id="time", wait=5)
+    return "" if node is None else node.get("text")
 
 
 def check(name, good):
@@ -154,17 +166,40 @@ print("update:", adb("install", "-r", APK))
 check("after the update, the briefing opens by itself", find(id="summary", wait=60) is not None)
 time.sleep(3)
 shot("today")
-briefs = names()
-box = find(id="list_today")
-x, y = middle(box)
-for n in range(3):
-    shell(f"input swipe {x} {y + 300} {x} {y - 300} 600")
-    time.sleep(1)
-    shot("today-lower")
-check("the briefing scrolls", names() != briefs)
+check("the top says how long the briefing is", re.search(r"stories, \d+ min", time_shown()))
+first = names()[0]
 tap(id="(few|source)1", pause=5)
 check("a source opens", "launcher" not in front().lower() and APP not in front())
 home()
+tap(id="up")
+check("voted up in the briefing", find(says="voted up", wait=5) is not None)
+shot("today-voted")
+tap(id="share", pause=4)
+check("Share asks where to", re.search("chooser|resolver|intentresolver", front().lower()))
+shot("share")
+home()
+tap(id="down")
+check("voted down in the briefing, with the question why", find(id="why_one", wait=5) is not None)
+tap(id="why_topic")
+shot("why")
+tap(id="undo")
+check("Undo brings it back", find(text=re.escape(first), wait=5) is not None)
+swipe("list_today", -300)
+tap(text=re.escape(first))
+check("a tap folds the first story", find(id="summary", wait=1) is None and len(names()) > 3)
+shot("today-headlines")
+tap(id="name", nth=3)
+check("a tap on a headline opens it", button(id="save") is not None)
+shot("today-opened")
+tap(says="read the briefing aloud", pause=8)
+shot("aloud")
+print("aloud:", time_shown(), shell("logcat -d -s Feed:*")[-300:], shell("dumpsys media_session | grep -A12 feed | head -30"))
+if time_shown().startswith("Reading"):
+    swipe("list_today", -300)
+    tap(says="pause reading", pause=3)
+    check("pausing ends it", "min" in time_shown() and "Listen" not in shell(f"dumpsys activity services {APP}"))
+else:
+    check("no voice: said so", "voice:" in shell("logcat -d -s Feed:*"))
 tap(id="tab_land")
 check("the vote survived the update", find(says="voted up", wait=5) is not None or bool(tap(id="head") is not None and button(says="voted up") is not None))
 shot("vote-kept")
@@ -224,6 +259,16 @@ shot("hidden")
 tap(id="undo")
 check("undo brings it back", about is not None and any(has(n, id="meta") and n.get("text") == about for n in nodes()))
 
+tap(id="tab_land")
+for _ in range(14):
+    if find(id="more", wait=0) is not None:
+        break
+    swipe("list_land", 300)
+shot("more")
+tap(id="more", pause=8)
+check("10 more come", find(id="more", wait=0) is None and len(names()) > 2)
+shot("more-came")
+tap(id="tab_you")
 left = names()
 tap(id="tab_world")
 for _ in range(14):   # down to an infographic of Our World in Data
@@ -270,6 +315,9 @@ a, b, c, d = map(int, re.findall(r"\d+", bar.get("bounds")))
 shell(f"input swipe {(a + c) // 2} {(b + d) // 2} {a + 5} {(b + d) // 2} 500")
 time.sleep(1)
 print([n.get("text") for n in nodes() if has(n, id="percent") or has(n, id="status")])
+tap(text="back up votes", pause=4)
+check("the backup asks where to", "documentsui" in front().lower())
+shot("backup")
 home()
 shot("transparent")
 
@@ -279,21 +327,17 @@ def saver(on):
     time.sleep(2)
 
 
-def time_shown():
-    node = find(id="time", wait=5)
-    return "" if node is None else node.get("text")
-
-
+TIME = r"^(Claude's list|Checked).*\d:\d\d"
 shell("svc wifi disable")
 time.sleep(8)
 print("network:", re.findall(r"Active default network: .*", shell("dumpsys connectivity")), "metered", shell("dumpsys netpolicy | grep -i -m3 'metered ifaces'"))
 tap(id="refresh", pause=15)
-check("refresh works on mobile data", re.match(r"\d", time_shown()))
+check("refresh works on mobile data", re.match(TIME, time_shown()))
 saver(True)
 tap(id="refresh", pause=12)
 shot("data-saver")
 print("with Data saver:", time_shown())
-check("Data saver: refreshed, or said so", re.match(r"\d|Data saver", time_shown()))
+check("Data saver: refreshed, or said so", re.match(TIME + "|^Data saver", time_shown()))
 if "Data saver" in time_shown():
     tap(id="time", pause=5)
     print("in front:", front())
@@ -302,7 +346,7 @@ if "Data saver" in time_shown():
     shell(f"cmd netpolicy add restrict-background-whitelist $(pm list packages -U {APP} | sed 's/.*uid://')")
     home()
     tap(id="refresh", pause=15)
-    check("once allowed, refresh works with Data saver on", re.match(r"\d", time_shown()))
+    check("once allowed, refresh works with Data saver on", re.match(TIME, time_shown()))
 saver(False)
 shell("svc data disable")
 time.sleep(5)
@@ -315,15 +359,18 @@ shot("saved-offline")
 tap(id="tab_you")
 shell("svc data enable; svc wifi enable")
 time.sleep(25)
-check("back on its own once there is a network", re.match(r"\d", time_shown()))
+check("back on its own once there is a network", re.match(TIME, time_shown()))
 
 # The other way for taps, for a phone that lets no receiver open pages
 adb("root")
 time.sleep(4)
 state = f"/data/data/{APP}/files/state.json"
-shell(f"sed -i 's/\"viaActivity\":false/\"viaActivity\":true/' {state}; kill $(pidof {APP})")
+shell(f"sed -i 's/\"viaActivity\":false/\"viaActivity\":true/; s/\"past\":\\[\\]/\"past\":[\"x\"]/' {state}; kill $(pidof {APP})")
 time.sleep(2)
 print("by activity:", "viaActivity\":true" in shell(f"cat {state}"))
+tap(id="tab_you")
+check("new stories say so", find(id="meta", text="^New", wait=5) is not None)
+shot("new")
 tap(id="tab_land")
 tap(id="head", pause=3)
 check("by activity, a tap unfolds", button(id="read") is not None)

@@ -16,6 +16,7 @@ import android.text.Spanned
 import android.text.format.DateFormat
 import android.text.style.AbsoluteSizeSpan
 import android.text.style.BulletSpan
+import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import android.util.LruCache
 import android.view.View
@@ -89,22 +90,33 @@ object Render {
         v.setImageViewResource(R.id.saved, if (kept) R.drawable.bookmark_on else R.drawable.bookmark)
         v.setColor(R.id.saved, "setColorFilter", if (kept) R.color.accent else R.color.soft)
         v.setOnClickPendingIntent(R.id.saved, broadcast(ctx, "tab", if (kept) "" else SAVED))   // a second tap leads back
+        val now = System.currentTimeMillis() / 1000
+        val list = if (kept) s.saved.take(MOST) else if (tab.id == "") Logic.forYou(s.day, s.votes, s.undo)
+            else if (tab.id == TODAY) Logic.forYou(Store.briefing(ctx), s.votes, s.undo) else Logic.tab(tab.id, s.day, Store.feed(ctx), s.votes, s.undo, now, s.more).take(MOST)
+
+        val reading = if (tab.id == TODAY) Listen.now else null
         v.setTextViewText(R.id.title, ctx.getString(tab.title))
         v.setTextViewText(R.id.time, when {
             s.trouble != "" -> trouble(ctx, s.trouble)
-            s.updated == 0L -> ""
-            else -> DateFormat.getTimeFormat(ctx).format(Date(s.updated * 1000))
+            reading != null -> ctx.getString(R.string.reading, reading.first, reading.second)
+            tab.id == TODAY && list.isNotEmpty() -> list.filter { x -> s.votes.none { it.url == x.url && it.v < 0 } }.let { ctx.resources.getQuantityString(R.plurals.length, it.size, it.size, Logic.minutes(it)) + " · " + day(ctx, list[0].at) }
+            kept && s.saved.isNotEmpty() -> ctx.resources.getQuantityString(R.plurals.stories, s.saved.size, s.saved.size)
+            kept || s.updated == 0L -> ""
+            tab.id == "" && s.picksAt > 0 -> ctx.getString(R.string.list_of, day(ctx, s.picksAt) + ", " + time(ctx, s.picksAt))
+            else -> ctx.getString(R.string.checked, time(ctx, s.updated))
         })
-        v.setOnClickPendingIntent(R.id.time, if (s.trouble == "saver") broadcast(ctx, "saver", "") else broadcast(ctx, "refresh", ""))
+        v.setViewVisibility(R.id.listen, if (tab.id == TODAY && list.isNotEmpty()) View.VISIBLE else View.GONE)
+        v.setImageViewResource(R.id.listen, if (reading != null) R.drawable.pause else R.drawable.listen)
+        v.setColor(R.id.listen, "setColorFilter", if (reading != null) R.color.accent else R.color.soft)
+        v.setContentDescription(R.id.listen, ctx.getString(if (reading != null) R.string.pause else R.string.listen))
+        v.setOnClickPendingIntent(R.id.listen, Listen.tap(ctx, Listen.TOGGLE))
+        v.setOnClickPendingIntent(R.id.heading, if (s.trouble == "saver") broadcast(ctx, "saver", "") else broadcast(ctx, "refresh", ""))
         v.setViewVisibility(R.id.refresh, if (s.loading) View.INVISIBLE else View.VISIBLE)
         v.setViewVisibility(R.id.spinner, if (s.loading) View.VISIBLE else View.GONE)
         v.setOnClickPendingIntent(R.id.refresh, broadcast(ctx, "refresh", ""))
 
-        val now = System.currentTimeMillis() / 1000
-        val briefing = if (tab.id == TODAY) Store.picks(ctx)?.today.orEmpty() else emptyList()
-        val list = if (tab.id == TODAY) emptyList() else if (kept) s.saved.take(MOST) else if (tab.id == "") Logic.forYou(s.day, s.votes, s.undo) else Logic.tab(tab.id, s.day, Store.feed(ctx), s.votes, s.undo, now)
         v.setTextViewText(R.id.empty, ctx.getString(when { kept -> R.string.none_saved; s.loading -> R.string.finding; tab.id == TODAY -> R.string.no_briefing; s.day.isEmpty() -> R.string.none; else -> R.string.all_read }))
-        v.setViewVisibility(R.id.empty, if (list.isEmpty() && briefing.isEmpty()) View.VISIBLE else View.GONE)
+        v.setViewVisibility(R.id.empty, if (list.isEmpty()) View.VISIBLE else View.GONE)
         for (t in TABS + BOOKMARK) v.setViewVisibility(t.list, if (t === tab) View.VISIBLE else View.GONE)   // a list for each, so that each keeps its place
         val template = Intent(ctx, if (s.viaActivity) TapActivity::class.java else TapReceiver::class.java).addFlags(Intent.FLAG_RECEIVER_FOREGROUND.takeIf { !s.viaActivity } ?: Intent.FLAG_ACTIVITY_NEW_TASK)
         val flags = PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT   // mutable, so that each row can say which story it is
@@ -113,29 +125,44 @@ object Render {
         // The system refuses a widget whose pictures take more than 1.5 screens
         val screen = ctx.resources.displayMetrics
         var room = screen.widthPixels.toLong() * screen.heightPixels * 4
-        val rows = RemoteViews.RemoteCollectionItems.Builder().setHasStableIds(true).setViewTypeCount(5)
-        for (x in briefing) rows.addItem(x.title.hashCode().toLong(), brief(ctx, x))
+        val rows = RemoteViews.RemoteCollectionItems.Builder().setHasStableIds(true).setViewTypeCount(8)
         for (x in list) {
             val picked = kept || s.day.any { it.url == x.url }
             val row = when {
-                kept && s.leaving == x.url -> hidden(ctx, R.string.removed)
-                !kept && s.votes.any { it.url == x.url && it.v < 0 } -> hidden(ctx, R.string.hidden)
-                s.open == x.url -> unfolded(ctx, x, s) { room -= it; room > 0 }
+                kept && s.leaving == x.url -> hidden(ctx, x, null)
+                !kept && s.votes.any { it.url == x.url && it.v < 0 } -> hidden(ctx, x, s.votes.first { it.url == x.url }.why)
+                tab.id == TODAY -> if (x.url in (s.briefs ?: listOfNotNull(Store.briefing(ctx).firstOrNull()?.url))) brief(ctx, x, s) else line(ctx, x, s)
+                s.open == x.url -> if (x.brief) brief(ctx, x, s) else unfolded(ctx, x, s) { room -= it; room > 0 }
                 else -> RemoteViews(ctx.packageName, if (picked) R.layout.row else R.layout.row_small)
             }
-            if (row.layoutId != R.layout.row_hidden) head(ctx, row, x) { room -= it; room > 0 }
+            if (row.layoutId in listOf(R.layout.row, R.layout.row_small, R.layout.row_open)) head(ctx, row, x, s) { room -= it; room > 0 }
             rows.addItem(x.url.hashCode().toLong(), row)
         }
+        if (tab in TOPICS && list.size < MOST && Logic.tab(tab.id, s.day, Store.feed(ctx), s.votes, s.undo, now, s.more + 1).size > list.size)
+            rows.addItem(1, RemoteViews(ctx.packageName, R.layout.row_more).apply { setOnClickFillInIntent(R.id.more, tap("more", "")) })
         v.setRemoteAdapter(tab.list, rows.build())
         val at = if (top) 0 else list.indexOfFirst { it.url == show }
         if (at >= 0) v.setScrollPosition(tab.list, at)
         return v
     }
 
-    private fun head(ctx: Context, row: RemoteViews, x: Story, fits: (Int) -> Boolean) {
+    private fun day(ctx: Context, at: Long) = DateFormat.format(DateFormat.getBestDateTimePattern(ctx.resources.configuration.locales[0], "d MMM"), at * 1000).toString()
+
+    private fun time(ctx: Context, at: Long): String = DateFormat.getTimeFormat(ctx).format(Date(at * 1000))
+
+    private fun head(ctx: Context, row: RemoteViews, x: Story, s: State, fits: (Int) -> Boolean) {
         row.setTextViewText(R.id.name, x.title)
-        val day = DateFormat.format(DateFormat.getBestDateTimePattern(ctx.resources.configuration.locales[0], "d MMM"), x.at * 1000)
-        row.setTextViewText(R.id.meta, "${x.name} · ${x.teaser.ifEmpty { day }}")
+        val about = "${x.name} · ${x.teaser.ifEmpty { day(ctx, x.at) }}"
+        val unread = x.url !in s.opened
+        val new = unread && s.tab != SAVED && s.past.isNotEmpty() && x.url !in s.past && s.day.any { it.url == x.url }   // not there yesterday
+        row.setTextViewText(R.id.meta, if (new) SpannableStringBuilder(ctx.getString(R.string.new_mark)).apply {
+            setSpan(StyleSpan(Typeface.BOLD), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            setSpan(ForegroundColorSpan(ctx.getColor(R.color.accent)), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            append(" · ").append(about)
+        } else about)
+        val bright = unread || s.tab == SAVED || row.layoutId == R.layout.row_open   // what was opened before steps back a little
+        row.setColor(R.id.name, "setTextColor", if (bright) R.color.ink else R.color.soft)
+        row.setInt(R.id.thumb, "setImageAlpha", if (bright) 255 else 140)
         val picture = if (x.pic) thumb(Net.thumb(ctx, x)) else null
         if (picture != null && fits(picture.allocationByteCount)) {
             row.setImageViewBitmap(R.id.thumb, picture)
@@ -159,9 +186,16 @@ object Render {
             row.setOnClickFillInIntent(R.id.chart, tap("zoom", x.key))
             row.setViewVisibility(R.id.chart, View.VISIBLE)
         } else row.setViewVisibility(R.id.chart, View.GONE)
-        row.setViewVisibility(R.id.expand, if (x.full) View.VISIBLE else View.GONE)
+        row.setViewVisibility(R.id.expand, if (x.full && whole == null) View.VISIBLE else View.GONE)   // a tap on the chart does the same
         row.setOnClickFillInIntent(R.id.expand, tap("zoom", x.key))
         row.setOnClickFillInIntent(R.id.read, tap("read", x.url))
+        keys(ctx, row, x, s)
+        return row
+    }
+
+    /** Save, share and the thumbs, the same under every story. */
+    private fun keys(ctx: Context, row: RemoteViews, x: Story, s: State) {
+        row.setOnClickFillInIntent(R.id.share, tap("share", x.url))
         val up = s.votes.any { it.url == x.url && it.v > 0 }
         row.setImageViewResource(R.id.up, if (up) R.drawable.thumb_up_on else R.drawable.thumb_up)
         row.setColor(R.id.up, "setColorFilter", if (up) R.color.accent else R.color.soft)
@@ -174,10 +208,11 @@ object Render {
         row.setColor(R.id.save, "setColorFilter", if (saved) R.color.accent else R.color.soft)
         row.setContentDescription(R.id.save, ctx.getString(if (saved) R.string.is_saved else R.string.save))
         row.setOnClickFillInIntent(R.id.save, tap("save", x.url))
-        return row
     }
 
-    private fun brief(ctx: Context, x: Brief) = RemoteViews(ctx.packageName, R.layout.row_brief).apply {
+    private fun brief(ctx: Context, x: Story, s: State) = RemoteViews(ctx.packageName, R.layout.row_brief).apply {
+        setOnClickFillInIntent(R.id.head, tap("open", x.url))
+        keys(ctx, this, x, s)
         setTextViewText(R.id.name, x.title)
         setTextViewText(R.id.summary, bullets(ctx, x.points))
         optional(this, R.id.watch, watch(ctx, x.watch))
@@ -189,6 +224,14 @@ object Render {
             optional(this, id, source?.first ?: "")
             if (source != null) setOnClickFillInIntent(id, tap("read", source.second))
         }
+    }
+
+    /** A story of the briefing as its headline alone. */
+    private fun line(ctx: Context, x: Story, s: State) = RemoteViews(ctx.packageName, R.layout.row_line).apply {
+        setTextViewText(R.id.name, x.title)
+        setColor(R.id.name, "setTextColor", if (x.url in s.opened) R.color.soft else R.color.ink)
+        setTextViewText(R.id.meta, x.name)
+        setOnClickFillInIntent(R.id.head, tap("open", x.url))
     }
 
     private fun optional(row: RemoteViews, id: Int, text: CharSequence) {
@@ -215,8 +258,17 @@ object Render {
         append(" ").append(text)
     }
 
-    private fun hidden(ctx: Context, what: Int) = RemoteViews(ctx.packageName, R.layout.row_hidden).apply {
-        setTextViewText(R.id.what, ctx.getString(what))
+    /** What is left of a story that was voted down, with the question why, or of one taken off the Saved list (why: null). */
+    private fun hidden(ctx: Context, x: Story, why: String?) = RemoteViews(ctx.packageName, R.layout.row_hidden).apply {
+        setTextViewText(R.id.what, ctx.getString(if (why == null) R.string.removed else R.string.hidden))
+        setViewVisibility(R.id.why, if (why == null) View.GONE else View.VISIBLE)
+        setTextViewText(R.id.why_source, ctx.getString(R.string.why_source, x.name))
+        setViewVisibility(R.id.why_source, if (x.source.isEmpty()) View.GONE else View.VISIBLE)
+        for ((id, reason) in listOf(R.id.why_one to Vote.ONE, R.id.why_source to Vote.SOURCE, R.id.why_topic to Vote.TOPIC)) {
+            setInt(id, "setBackgroundResource", if (why == reason) R.drawable.pill_why else R.drawable.plate_why)
+            setColor(id, "setTextColor", if (why == reason) R.color.on_key else R.color.ink)
+            setOnClickFillInIntent(id, tap("why", reason))
+        }
         setOnClickFillInIntent(R.id.undo, tap("undo", ""))
     }
 

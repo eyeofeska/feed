@@ -42,10 +42,36 @@ class SettingsActivity : Activity() {
         }
         findViewById<Button>(R.id.saver).setOnClickListener { runCatching { startActivity(Taps.saver(this)) } }
         findViewById<Button>(R.id.share).setOnClickListener {
-            val text = Store.look(this) { s -> s.votes.joinToString("\n", getString(R.string.votes_head) + "\n") { (if (it.v > 0) "+ " else "- ") + it.topic + " | " + it.source + " | " + it.title } }
+            val text = Store.look(this) { s -> s.votes.joinToString("\n", getString(R.string.votes_head) + "\n", transform = Backup::line) }
             startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null))
         }
+        findViewById<Button>(R.id.backup).setOnClickListener {
+            pick(Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json").putExtra(Intent.EXTRA_TITLE, "feed-backup.json"), 1)
+        }
+        findViewById<Button>(R.id.restore).setOnClickListener { pick(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), 2) }
         findViewById<TextView>(R.id.version).text = getString(R.string.version, BuildConfig.VERSION_NAME)
+    }
+
+    private fun pick(what: Intent, code: Int) {
+        runCatching { startActivityForResult(what.addCategory(Intent.CATEGORY_OPENABLE), code) }
+    }
+
+    override fun onActivityResult(code: Int, result: Int, data: Intent?) {
+        super.onActivityResult(code, result, data)
+        val file = data?.data?.takeIf { result == RESULT_OK } ?: return
+        val said = runCatching {
+            if (code == 1) {
+                contentResolver.openOutputStream(file, "wt")!!.use { it.write(Store.look(this) { s -> Backup.write(s) }.toByteArray()) }
+                getString(R.string.backed_up)
+            } else {
+                val text = contentResolver.openInputStream(file)!!.use { String(it.readBytes()) }
+                val (votes, stories) = Store.edit(this) { s -> Backup.read(s, text) }
+                Render.all(applicationContext)
+                RefreshJob.now(applicationContext)   // brings their pictures
+                getString(R.string.restored, votes, stories)
+            }
+        }.getOrDefault(getString(R.string.no_backup))
+        Toast.makeText(this, said, Toast.LENGTH_LONG).show()
     }
 
     override fun onResume() {

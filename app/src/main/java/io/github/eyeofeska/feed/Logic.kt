@@ -24,35 +24,53 @@ data class Story(
     val rank: Int = 0,          // Claude's, 1 is best. 0: Claude did not pick it
     val points: List<String> = emptyList(),   // the substance, where Claude could read the whole article
     val watch: String = "",
+    val sources: List<Pair<String, String>> = emptyList(),   // name, url: only a story of the briefing has them
 ) {
+    val brief get() = url.startsWith(BRIEF)
     val news get() = topic == "world" && !visual
     val trump get() = TRUMP.containsMatchIn(title)
 
     fun json(): JSONObject = JSONObject().put("url", url).put("title", title).put("at", at).put("source", source).put("name", name).put("topic", topic)
         .put("visual", visual).put("rare", rare).put("filler", filler).put("key", key).put("pic", pic).put("full", full).put("blurb", blurb).put("teaser", teaser).put("rank", rank)
         .put("points", JSONArray(points)).put("watch", watch)
+        .put("sources", JSONArray(sources.map { (name, url) -> JSONObject().put("name", name).put("url", url) }))
 
     companion object {
+        const val BRIEF = "brief:"
         private val TRUMP = Regex("\\btrump", RegexOption.IGNORE_CASE)
         fun of(o: JSONObject) = Story(o.getString("url"), o.getString("title"), o.getLong("at"), o.getString("source"), o.getString("name"), o.getString("topic"),
             o.optBoolean("visual"), o.optBoolean("rare"), o.optBoolean("filler"), o.optString("key"), o.optBoolean("pic"), o.optBoolean("full"), o.optString("blurb"), o.optString("teaser"), o.optInt("rank"),
-            o.optJSONArray("points").texts(), o.optString("watch"))
+            o.optJSONArray("points").texts(), o.optString("watch"), links(o))
     }
 }
 
-data class Vote(val url: String, val v: Int, val title: String, val source: String, val topic: String) {
-    fun json(): JSONObject = JSONObject().put("url", url).put("v", v).put("title", title).put("source", source).put("topic", topic)
+/** [why] of a vote down: ONE, SOURCE or TOPIC. Votes up have none, nor have votes of versions before 1.5, which count against all three. */
+data class Vote(val url: String, val v: Int, val title: String, val source: String, val topic: String, val why: String = "") {
+    fun json(): JSONObject = JSONObject().put("url", url).put("v", v).put("title", title).put("source", source).put("topic", topic).put("why", why)
 
     companion object {
-        fun of(o: JSONObject) = Vote(o.getString("url"), o.getInt("v"), o.getString("title"), o.getString("source"), o.getString("topic"))
+        const val ONE = "one"
+        const val SOURCE = "source"
+        const val TOPIC = "topic"
+        fun of(o: JSONObject) = Vote(o.getString("url"), o.getInt("v"), o.getString("title"), o.getString("source"), o.getString("topic"), o.optString("why"))
     }
 }
 
 /** A story of the day's world briefing, put together from several publications. */
-data class Brief(val title: String, val points: List<String>, val watch: String, val sources: List<Pair<String, String>>)   // name, url
+data class Brief(val title: String, val points: List<String>, val watch: String, val sources: List<Pair<String, String>>) {   // name, url
+    /** As a story, so that it can be voted on, saved and shared like the others. It belongs to a publication only if it rests on that one alone. */
+    fun story(at: Long, feed: Map<String, Story>): Story {
+        val known = sources.mapNotNull { feed[it.second] }
+        return Story(Story.BRIEF + title, title, at, known.singleOrNull()?.source?.takeIf { sources.size == 1 } ?: "", sources.joinToString(", ") { it.first }, known.firstOrNull()?.topic ?: "today",
+            points = points, watch = watch, sources = sources)
+    }
+}
 
 /** Claude's list of the day. */
 class Picks(val at: Long, val stories: List<Story>, val today: List<Brief> = emptyList())
+
+fun links(o: JSONObject): List<Pair<String, String>> = o.optJSONArray("sources")?.objects().orEmpty().map { it.optString("name").trim().take(40) to it.optString("url") }
+    .filter { (name, url) -> name.isNotEmpty() && url.startsWith("https://") }
 
 fun JSONArray?.texts(): List<String> = if (this == null) emptyList() else (0 until length()).mapNotNull { opt(it) as? String }
 fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJSONObject(it) }
@@ -101,8 +119,7 @@ object Logic {
             base.copy(title = title, blurb = tidy(x, "summary", 700).ifEmpty { base.blurb }, teaser = tidy(x, "teaser", 160).removeSuffix("."), rank = x.optInt("rank", n + 1).coerceAtLeast(1), points = points(x), watch = tidy(x, "watch", 300))
         }.distinctBy { it.url }.sortedBy { it.rank }
         val today = d.optJSONArray("today")?.objects().orEmpty().map { x ->
-            Brief(tidy(x, "title", 200), points(x), tidy(x, "watch", 300), x.optJSONArray("sources")?.objects().orEmpty()
-                .map { tidy(it, "name", 40) to it.optString("url") }.filter { (name, url) -> name.isNotEmpty() && url.startsWith("https://") })
+            Brief(tidy(x, "title", 200), points(x), tidy(x, "watch", 300), links(x))
         }.filter { it.title.isNotEmpty() && it.points.isNotEmpty() }.distinctBy { it.title }.take(10)
         return if (stories.isEmpty() && today.isEmpty()) null else Picks(at, stories, today)
     }
@@ -120,7 +137,9 @@ object Logic {
 
         init {
             for (v in votes) {   // newest first
-                sources.merge(v.source, v.v) { a, b -> (a + b).coerceIn(-4, 4) }
+                if (v.why == Vote.ONE) continue   // says nothing of other stories
+                if (v.why != Vote.TOPIC) sources.merge(v.source, v.v) { a, b -> (a + b).coerceIn(-4, 4) }
+                if (v.why == Vote.SOURCE) continue
                 topics.merge(v.topic, v.v) { a, b -> (a + b).coerceIn(-4, 4) }
                 for (w in wordsOf(v.title)) words.merge(w, v.v) { a, b -> (a + b).coerceIn(-3, 3) }
             }
@@ -199,16 +218,24 @@ object Logic {
     }
 
     /** A topic's own tab: the day's picks of that topic, then the best and newest others. */
-    fun tab(topic: String, day: List<Story>, feed: List<Story>, votes: List<Vote>, undo: String?, now: Long): List<Story> {
+    fun tab(topic: String, day: List<Story>, feed: List<Story>, votes: List<Vote>, undo: String?, now: Long, more: Int = 0): List<Story> {   // more: how often 10 more were asked for
         val down = votes.filter { it.v < 0 && it.url != undo }.map { it.url }.toSet()
         val mine = day.filter { it.topic == topic && it.url !in down }
         val had = mine.map { it.url }.toSet()
         val own = ranked(feed.filter { it.topic == topic && it.url !in had && it.url !in down }, votes, now)
         val turn = HashMap<String, Int>()
         val nth = own.associate { it.url to turn.merge(it.source, 1, Int::plus)!! }
-        val keep = (own.filter { !it.visual }.take(PER_TOPIC) + own.filter { it.rare && nth[it.url] == 1 } + own.filter { it.visual }.sortedBy { nth[it.url] }.take(VISUALS)).map { it.url }.toSet()
+        val keep = (own.filter { !it.visual }.take(PER_TOPIC * (1 + more)) + own.filter { it.rare && nth[it.url] == 1 } + own.filter { it.visual }.sortedBy { nth[it.url] }.take(VISUALS)).map { it.url }.toSet()
         var trump = day.any { it.trump }
         return mine + own.filter { it.url in keep }.filter { x -> !x.trump || (!trump).also { trump = true } }
+    }
+
+    /** Minutes to read the briefing, at 200 words a minute. */
+    fun minutes(stories: List<Story>) = ((stories.sumOf { x -> (x.points + x.title + x.watch).sumOf { it.split(" ").count(String::isNotBlank) } } + 199) / 200).coerceAtLeast(1)
+
+    /** The briefing as it is read aloud: a few words at a time, with the number of their story. */
+    fun spoken(stories: List<Story>, watch: String): List<Pair<Int, String>> = stories.flatMapIndexed { n, x ->
+        (listOf(x.title) + x.points + listOfNotNull(x.watch.takeIf { it.isNotEmpty() }?.let { "$watch $it" })).map { n to if (it.last().isLetterOrDigit()) "$it." else it }
     }
 
     fun forYou(day: List<Story>, votes: List<Vote>, undo: String?): List<Story> {

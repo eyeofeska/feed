@@ -21,6 +21,8 @@ class State(
     var viaActivity: Boolean = false,       // see TapReceiver
     var version: Int = 0,                   // of the app that last refreshed
     var saved: List<Story> = emptyList(),   // newest first, whole, since the lists forget them
+    var opened: List<String> = emptyList(), // urls, newest first
+    var briefs: List<String>? = null,       // what is unfolded in the briefing. null: the first story
     var leaving: String? = null,            // taken off the Saved list, but still there with its Undo
 ) {
     /** What was taken off the Saved list goes for good. */
@@ -29,17 +31,20 @@ class State(
         leaving = null
     }
 
+    fun mark(url: String) { opened = (listOf(url) + (opened - url)).take(300) }
+
+    @Transient var more = 0                 // how often "10 more" was tapped in this tab
     @Transient var loading = false          // not kept: a killed refresh must not spin for ever
 
     fun json(): JSONObject = JSONObject().put("plan", plan).put("day", JSONArray(day.map { it.json() })).put("past", JSONArray(past)).put("votes", JSONArray(votes.map { it.json() }))
         .put("undo", undo).put("tab", tab).put("open", open).put("updated", updated).put("picksAt", picksAt).put("trouble", trouble).put("ground", ground).put("viaActivity", viaActivity).put("version", version)
-        .put("saved", JSONArray(saved.map { it.json() })).put("leaving", leaving)
+        .put("saved", JSONArray(saved.map { it.json() })).put("leaving", leaving).put("opened", JSONArray(opened)).put("briefs", briefs?.let { JSONArray(it) })
 
     companion object {
         fun of(o: JSONObject) = State(o.optString("plan"), o.getJSONArray("day").objects().map(Story::of), o.getJSONArray("past").let { a -> (0 until a.length()).map(a::getString) },
             o.getJSONArray("votes").objects().map(Vote::of), o.optString("undo").ifEmpty { null }, o.optString("tab"), o.optString("open").ifEmpty { null },
             o.optLong("updated"), o.optLong("picksAt"), o.optString("trouble"), o.optInt("ground", 35), o.optBoolean("viaActivity"), o.optInt("version"),
-            o.optJSONArray("saved")?.objects().orEmpty().map(Story::of), o.optString("leaving").ifEmpty { null })
+            o.optJSONArray("saved")?.objects().orEmpty().map(Story::of), o.optJSONArray("opened").texts(), o.optJSONArray("briefs")?.texts(), o.optString("leaving").ifEmpty { null })
     }
 }
 
@@ -73,6 +78,10 @@ object Store {
         if (picks == null && file.exists()) picks = runCatching { Logic.picks(file.readText(), feed(ctx), now) }.getOrNull()
         return picks?.takeIf { it.at >= now - Logic.OLD }
     }
+
+    /** The stories of today's briefing. */
+    @Synchronized
+    fun briefing(ctx: Context): List<Story> = picks(ctx)?.let { p -> feed(ctx).associateBy { it.url }.let { known -> p.today.map { it.story(p.at, known) } } }.orEmpty()
 
     @Synchronized
     fun forget() { feed = null; picks = null }

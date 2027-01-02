@@ -184,4 +184,54 @@ class LogicTest {
         mixed(day)
         for (t in topics) assertNotNull(Logic.tab(t, day, feed, emptyList(), null, at).also { println("$t ${it.size}"); assertTrue(it.size >= 10) })
     }
+
+    @Test fun `a thumb down says what it counts against`() {
+        val x = story(1, source = "a", title = "Concrete towers rising")
+        fun taste(why: String) = Logic.ranked(listOf(x.copy(url = "https://x/other"), story(2, topic = x.topic, source = "b", title = "Concrete towers falling")), listOf(Vote(x.url, -1, x.title, x.source, x.topic, why)), now).map { it.source }
+        assertEquals(listOf("a", "b"), taste(Vote.ONE))      // no effect, so the order of dates and sources stays
+        assertEquals("b", taste(Vote.SOURCE).first())
+        val s = State(day = listOf(x))
+        Taps.vote(s, x, -1)
+        assertEquals(Vote.ONE, s.votes.single().why)
+        assertEquals("", Vote.of(org.json.JSONObject("""{"url":"u","v":-1,"title":"t","source":"s","topic":"land"}""")).why)
+    }
+
+    @Test fun `a story of the briefing behaves like any other`() {
+        val b = Brief("T", listOf("a", "b c"), "w", listOf("BBC" to "https://b.org", "NPR" to "https://n.org"))
+        val x = b.story(now, emptyMap())
+        assertTrue(x.brief)
+        assertEquals("BBC, NPR", x.name)
+        assertEquals(x, Story.of(x.json()))
+        val s = State(tab = TODAY)
+        Taps.save(s, x)
+        assertEquals(x, State.of(s.json()).saved.single())
+        Taps.open(s, x.url, listOf(x))           // the first is open to begin with
+        assertEquals(emptyList<String>(), s.briefs)
+        Taps.open(s, x.url, listOf(x))
+        assertEquals(listOf(x.url), State.of(s.json()).briefs)
+        assertEquals(listOf(x.url), State.of(s.json()).opened)
+        assertEquals("T\n\n• a\n• b c\n\nBBC: https://b.org\nNPR: https://n.org", Taps.text(x))
+        assertEquals(listOf(0 to "T.", 0 to "a.", 0 to "b c.", 0 to "Watch: w."), Logic.spoken(listOf(x), "Watch:"))
+        assertEquals(1, Logic.minutes(listOf(x)))
+    }
+
+    @Test fun `10 more at a time`() {
+        val feed = (1..60).map { story(it, topic = "land", source = "s$it") }
+        assertEquals(10, Logic.tab("land", emptyList(), feed, emptyList(), null, now).size)
+        assertEquals(20, Logic.tab("land", emptyList(), feed, emptyList(), null, now, 1).size)
+    }
+
+    @Test fun `a backup brings back votes and saved stories`() {
+        val x = story(1); val y = story(2)
+        val s = State(saved = listOf(x))
+        Taps.vote(s, y, 1)
+        val text = Backup.write(s)
+        val t = State(votes = listOf(Vote(y.url, -1, "", "", "")))
+        assertEquals(0 to 1, Backup.read(t, text))
+        assertEquals(-1, t.votes.single().v)
+        assertEquals(listOf(x), t.saved)
+        assertEquals(1 to 1, Backup.read(State(), text))
+        assertTrue(runCatching { Backup.read(State(), "{}") }.isFailure)
+        assertEquals("- t | s | T | less from this publication", Backup.line(Vote("u", -1, "T", "s", "t", Vote.SOURCE)))
+    }
 }
