@@ -439,7 +439,7 @@ state = f"/data/data/{APP}/files/state.json"
 shell(f"sed -i 's/\"viaActivity\":false/\"viaActivity\":true/; s/\"past\":\\[\\]/\"past\":[\"x\"]/' {state}; kill $(pidof {APP})")
 time.sleep(2)
 print("by activity:", "viaActivity\":true" in shell(f"cat {state}"))
-shell(f"rm /data/data/{APP}/files/voice.json*; logcat -c")
+shell(f"rm /data/data/{APP}/files/voice.json*")
 tap(id="tab_today")
 tap(says="read the briefing aloud", pause=8)
 check("without a recording, the phone's voice reads", "read by the phone" in shell("logcat -d -s Feed:*") and player()[2])
