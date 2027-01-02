@@ -68,7 +68,7 @@ object Taps {
         if (v < 0) {
             s.undo = x.url
             if (s.open == x.url) s.open = null
-            s.briefs = s.briefs?.minus(x.url)
+            if (x.brief) s.briefs = s.briefs.orEmpty() - x.url   // Undo brings it back as a headline, which fits where its line was
         }
     }
 
