@@ -67,6 +67,8 @@ def main():
         print("The current list was an early preview, made by day. Treat it as any current list. Its briefing does not count as yesterday's: update it freely.")
     print("\n== CURRENT LIST (key | days in the list | topic | publication | title | teaser)")
     for item in last["items"]:
+        if item.get("listen"):  # publish.py adds audio episodes by itself
+            continue
         days = (now - first.get(item["url"], last["at"])) / 86400
         kind = "infographic" if item["visual"] else item["topic"]
         full = "" if item.get("points") else " | summary only"
@@ -84,7 +86,7 @@ def main():
             visual = bool(source.get("visual"))
             if country != next((c for c, ids in COUNTRIES.items() if item["source"] in ids), None):
                 continue
-            if source["topic"] != topic or item["filler"] or item["url"] in have:
+            if source["topic"] != topic or item["filler"] or item.get("listen") or item["url"] in have:
                 continue
             most = 30 if visual else 3 if item["source"] in WIRES else MAX_AGE[topic]
             if age > most and not source.get("place"):

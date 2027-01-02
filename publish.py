@@ -6,6 +6,7 @@ today: {"kind", "title", "points": [3 to 5], "watch": text or null, "keys": [the
 items: {"key", "teaser", "summary"}, or {"key", "teaser", "points": [3 to 5], "watch"} where the full article was read:
        its summary is then made from the points. An entry with only "key" reuses the copy of the current list.
 python3 publish.py --check stops before the push. --same-list keeps "at", for additions to the current list.
+An audio episode in feed.json ("listen", with finished copy) is added by itself at rank 3, for as long as it is there.
 --preview publishes an early look at the next list: its stories stay unused for the next daily run.
 """
 import hashlib
@@ -20,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 STAY = 5.5  # days that a story may stay in the list
 KINDS = {"conflict": 2, "forces": 3, "land": 2, "ideas": 2, "solution": 2}  # most briefing stories of each kind
+LISTEN_RANK = 3
 LEAST = {"world": 6, "land": 4, "architecture": 4, "tech": 3, "hopeful": 3}
 
 
@@ -68,6 +70,8 @@ first = load("history.json", {})
 for entry in draft["items"]:
     key, item = entry["key"], known.get(entry["key"])
     before = old.get(key, {})
+    if before.get("listen") or (item or {}).get("listen"):
+        continue  # added below, or dropped once it has left feed.json
     if item:
         source = feed["sources"][item["source"]]
         pick = {
@@ -125,6 +129,21 @@ if sum("trump" in t and "canad" not in t for t in texts) > 1:  # Canada-US trade
 wrong += [f"{key_of(i['url'])}: in the list for over 5 days, or back from an earlier list" for i in items if now - first.get(i["url"], now) > STAY * 86400]
 if len({i["url"] for i in items}) < len(items):
     wrong.append("a story is in twice")
+episode = max((i for i in feed["items"] if i.get("listen")), key=lambda i: i["at"], default=None)
+if episode:  # after the checks above, since it counts for none of them
+    points, watch = [tidy(p) for p in episode.get("points") or []], tidy(episode.get("watch")) or None
+    teaser = tidy(episode.get("teaser"))
+    if teaser and 3 <= len(points) <= 5 and max(map(len, points)) <= 200:
+        items.insert(LISTEN_RANK - 1, {
+            "url": episode["url"], "title": episode["title"], "source": episode["source"], "topic": feed["sources"][episode["source"]]["topic"],
+            "published": episode["at"], "key": episode["key"] if episode.get("pic") else None, "visual": False, "listen": 1,
+            "teaser": teaser, "summary": " ".join(p if p[-1] in ".!?" else p + "." for p in points), "points": points, "watch": watch,
+        })
+        for rank, item in enumerate(items, 1):
+            item["rank"] = rank
+    else:  # never a reason to hold back the whole list
+        print("Left out the audio episode, its copy is incomplete:", episode["title"])
+
 if wrong:
     sys.exit("Not published:\n" + "\n".join(wrong))
 
@@ -136,7 +155,8 @@ for item in [] if preview else items:
 for url in [] if preview else [s["url"] for story in today for s in story["sources"]]:  # so that a briefing story does not come back as new
     history.setdefault(url, now)
 (ROOT / "history.json").write_text(json.dumps(history, indent=0) + "\n")
-print(len(items), "stories,", sum(key_of(i["url"]) not in old for i in items), "new:", dict(news), "+", sum(i["visual"] for i in items), "infographics,", sum("points" in i for i in items), "with points,", len(today), "in today:", dict(kinds))
+written = [i for i in items if not i.get("listen")]
+print(len(written), "stories,", sum(key_of(i["url"]) not in old for i in written), "new:", dict(news), "+", sum(i["visual"] for i in items), "infographics,", sum("points" in i for i in written), "with points,", len(items) - len(written), "to listen to,", len(today), "in today:", dict(kinds))
 if "--check" not in sys.argv:
     git("add", "picks.json", "history.json")
     git("commit", "-q", "-m", "Daily picks")
