@@ -1,6 +1,6 @@
 # Status
 
-Last run: 2027-01-02 09:20 UTC, 498 headlines.
+Last run: 2027-01-02 10:26 UTC, 498 headlines.
 
 | Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts | Locked |
 |---|---|---|---|---|---|---|---|---|---|
@@ -56,7 +56,7 @@ Last run: 2027-01-02 09:20 UTC, 498 headlines.
 | Al Jazeera | world | ok | 1 | 2027-01-02 | https://www.aljazeera.com/xml/rss/all.xml |  | 1 | 1 |  |
 | The Diplomat | world | ok | 10 | 2027-01-01 | https://thediplomat.com/feed/ |  | 10 | 10 |  |
 | Crisis Group | world | ok | 10 | 2026-12-26 | https://www.crisisgroup.org/rss.xml |  | 9 | 10 |  |
-| Global Voices | world | ok | 8 | 2027-01-02 | https://globalvoices.org/feed/ |  | 8 | 8 |  |
+| Global Voices | world | old headlines | 8 | 2027-01-02 |  | https://globalvoices.org/feed/: ConnectTimeout | 8 | 8 |  |
 | BBC World | world | ok | 3 | 2027-01-02 | https://feeds.bbci.co.uk/news/world/rss.xml |  | 3 | 3 |  |
 | The Guardian | world | ok | 3 | 2027-01-02 | https://www.theguardian.com/world/rss |  | 3 | 3 |  |
 | Geopolitical Monitor | world | ok | 10 | 2026-12-31 | https://www.geopoliticalmonitor.com/feed/ |  | 8 | 8 | 2 |
@@ -75,7 +75,7 @@ Last run: 2027-01-02 09:20 UTC, 498 headlines.
 | The Conversation Canada | world | ok | 10 | 2026-12-23 | https://theconversation.com/ca/politics/articles.atom |  | 9 | 9 |  |
 | Global News | world | ok | 2 | 2027-01-01 | https://globalnews.ca/politics/feed/ |  | 2 | 2 |  |
 | C.D. Howe Institute | world | ok | 3 | 2026-12-23 | https://cdhowe.org/feed/ |  | 3 | 3 |  |
-| Portugal Resident | world | ok | 10 | 2027-01-01 | https://www.portugalresident.com/tag/immigration/feed/ https://www.portugalresident.com/tag/nationality/feed/ https://www.portugalresident.com/category/politics/feed/ https://www.portugalresident.com/tag/housing/feed/ https://www.portugalresident.com/tag/porto/feed/ |  | 10 | 10 |  |
+| Portugal Resident | world | ok | 10 | 2027-01-02 | https://www.portugalresident.com/tag/immigration/feed/ https://www.portugalresident.com/tag/nationality/feed/ https://www.portugalresident.com/category/politics/feed/ https://www.portugalresident.com/tag/housing/feed/ https://www.portugalresident.com/tag/porto/feed/ |  | 10 | 10 |  |
 | ECO News | world | ok | 8 | 2026-12-30 | https://econews.pt/feed/ |  | 8 | 8 |  |
 | ECO | world | ok | 5 | 2026-12-30 | https://eco.sapo.pt/topico/habitacao/feed/ |  | 4 | 4 | 1 |
 | Portugal Ferroviário | world | ok | 9 | 2026-12-24 | https://portugalferroviario.net/feed/ |  | 9 | 9 |  |
