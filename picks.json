@@ -1,142 +1,162 @@
 {
  "version": 1,
- "at": 1798827270,
+ "at": 1798913718,
  "today": [
   {
-   "title": "AI breaks a rule that computer science had built on",
+   "title": "China edges past the US in research spending",
    "points": [
-    "A hypothesis from the late 1990s said that one famous logic puzzle, 3SAT, can't be solved much faster than by trying every option.",
-    "In October 2026 OpenAI and Anthropic each presented faster methods. OpenAI's turns the puzzle into a calculation with matrices.",
-    "Hundreds of results lean on that hypothesis, so many proofs that a problem must stay hard are now in doubt.",
-    "Two limits: the famous P versus NP question stays open, and no immediate security risk has been seen.",
-    "Bigger picture: one researcher says the AI's way of combining known techniques is the part that feels inhuman."
+    "China and the United States spent almost the same on research and development in 2024, once prices are made comparable: 859 billion dollars against 848 billion.",
+    "Those figures are in 2020 dollars. In 2024 dollars both countries passed one trillion, with China at 1.03 trillion and the US at 1.01 trillion.",
+    "Such spending feeds productivity and growth, but the link is loose. Benefits can come years or decades later, or never, and depend on the kind of research.",
+    "Analysis: The two largest economies now put similar weight behind future technology, so what each gets out of its money may matter more than who spends most."
    ],
-   "watch": "Whether orthogonal vectors, the last of four pillars of this kind, also falls. One expert would wait a year or two before building anew.",
+   "watch": null,
+   "sources": [
+    {
+     "name": "IEEE Spectrum",
+     "url": "https://spectrum.ieee.org/rd-spending"
+    }
+   ]
+  },
+  {
+   "title": "US and Israel reopen the war with Iran",
+   "points": [
+    "The US and Israel have struck military and nuclear sites in Iran again. Iran has answered with attacks on US and Israeli targets in the Gulf states, Jordan and Israel.",
+    "The two sides had been in deadlock since a deal made in June to end the war expired. China condemned the strikes and the EU called for restraint.",
+    "Responsible Statecraft reports that the US cites intelligence on the whereabouts of Iran's leader, Mojtaba Khamenei. It argues that killing his predecessor in 2026 did not bring the system down.",
+    "The same analysis links the timing to a meeting of regional foreign ministers in Tehran on the order after the war, and to the incoming Democratic Congress.",
+    "Bigger picture: After the first attack, in February 2026, Iran blocked the Strait of Hormuz and set off a global energy crisis. Energy supplies are at risk again."
+   ],
+   "watch": "Whether the foreign ministers of Saudi Arabia, Egypt, Pakistan, Turkey and Qatar still meet in Tehran, as planned for 3 January.",
+   "sources": [
+    {
+     "name": "Responsible Statecraft",
+     "url": "https://responsiblestatecraft.org/us-israel-new-war-iran/"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2027/1/2/world-reacts-to-renewed-us-israeli-attacks-on-iran?traffic_source=rss"
+    },
+    {
+     "name": "BBC World",
+     "url": "https://www.bbc.co.uk/news/videos/c699915z3329o?at_medium=RSS&at_campaign=rss"
+    }
+   ]
+  },
+  {
+   "title": "Mangroves add 18 billion dollars to Florida home values",
+   "points": [
+    "A study in the journal PNAS has put a price on what mangroves do for homeowners in seven Florida counties.",
+    "Looking at how house prices moved after past storms, the team found that mangroves add about 18 billion dollars to home values.",
+    "A second method counts the storm damage they prevent: about 14 billion dollars now, rising to about 17 billion under the sea levels and storms expected for 2050.",
+    "The roots slow waves, hold soil and reduce flooding. In Collier County the damage avoided equals 7.6 per cent of the value of housing.",
+    "Bigger picture: Ecosystems are usually treated as public goods for governments to fund. The authors see a case for owners and public bodies to share the cost."
+   ],
+   "watch": "The team's next data, on which groups benefit from the mangroves and could help to pay for them.",
+   "sources": [
+    {
+     "name": "Anthropocene Magazine",
+     "url": "https://www.anthropocenemagazine.org/2026/12/mangroves-are-quietly-propping-up-floridas-housing-market-to-the-tune-of-18-billion/?utm_source=rss&utm_medium=rss&utm_campaign=mangroves-are-quietly-propping-up-floridas-housing-market-to-the-tune-of-18-billion"
+    }
+   ]
+  },
+  {
+   "title": "Portugal's stricter citizenship rules take effect",
+   "points": [
+    "New nationality regulations came into force in Portugal on 1 January 2027. They put into practice a law that parliament approved in April 2026.",
+    "Citizens of EU and Portuguese-speaking countries now need at least seven years of legal residence to apply. Everyone else, including British and US citizens, needs ten.",
+    "Applicants must also show knowledge of the language, culture, history and national symbols, and prove that they can support themselves.",
+    "Children born in Portugal to foreign parents need an express declaration, and at least one parent must have lived there legally for five years."
+   ],
+   "watch": null,
+   "sources": [
+    {
+     "name": "Portugal Resident",
+     "url": "https://www.portugalresident.com/portugals-stricter-nationality-rules-come-into-force-today/"
+    }
+   ]
+  },
+  {
+   "title": "Giant asteroids spin too fast for the textbooks",
+   "points": [
+    "Most asteroids are thought to be loose piles of rubble. Any wider than about 200 metres should fly apart if they turn faster than once in 2.2 hours.",
+    "Early images from the Vera Rubin Observatory show 66 that break this speed limit, most of them more than 150 metres wide.",
+    "The two giants among them are 2 and 2.5 kilometres across, and turn once in about five and four minutes.",
+    "The authors suggest that these are rigid or metal-bearing fragments of early planetary bodies. The work is a preprint and rests on data from before regular operation.",
+    "Bigger picture: It matters for defending Earth. Debris flying off a rubble pile adds to the push of a spacecraft's impact, so a rigid asteroid may need more spacecraft."
+   ],
+   "watch": null,
    "sources": [
     {
      "name": "Quanta Magazine",
-     "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/"
+     "url": "https://www.quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216/"
     }
    ]
   },
   {
-   "title": "Europe and India open their markets, but factories are the real test",
+   "title": "US strike on Cuba raises the question of what comes next",
    "points": [
-    "The trade deal signed on 16 December 2026 cuts tariffs on both sides.",
-    "ECFR argues that much of India's market is only within reach for firms that produce there, and Europeans hesitate to do so.",
-    "Investment protection is thin: older cover ends for up to five EU states in March 2027, and the deal offers no replacement.",
-    "In a survey, firms ranked rules and customs above tariffs. Volkswagen is still fighting a $1.2 billion customs bill.",
-    "Analysis: when tariffs fall, courts, customs and paperwork become the barriers that decide where factories go."
+    "US jets hit a naval shipyard in Havana on 28 December, the most direct US military action against Cuba since the Bay of Pigs. Cuba has cut diplomatic ties.",
+    "Washington says that Cuba was building offensive drones and missiles there. Cuba says the site held up to 30 aerial and 50 naval drones, for defence only.",
+    "Geopolitical Monitor finds the public evidence thin: the photos cannot be dated or placed, and one drone resembles a foam hobby model.",
+    "The Conversation notes that US forces around the island look much like the build-up before the capture of Venezuela's president, Nicolás Maduro, in January 2026.",
+    "Bigger picture: Some commentators fear that such strikes hand China a precedent for Taiwan. The Atlantic Council argues that they will not change Beijing's approach."
    ],
-   "watch": "The deal is expected to take effect by mid-2027. A separate investment pact needs every EU member to ratify it.",
+   "watch": "Whether the forces gathered around Cuba are used for a wider attack aimed at changing its government.",
    "sources": [
     {
-     "name": "ECFR",
-     "url": "https://ecfr.eu/article/factory-setting-how-the-eu-can-make-its-india-deal-work/"
-    }
-   ]
-  },
-  {
-   "title": "Congo and rebel alliance agree a one-month pause",
-   "points": [
-    "The truce took effect late on 31 December and covers areas of North and South Kivu, where the war has displaced over 5 million people.",
-    "Ebola is a main reason: 14,324 confirmed cases and more than 7,000 deaths since May, almost a third of the cases in North Kivu.",
-    "Both sides promise to stop fighting on all active fronts and let aid and people move freely.",
-    "Analysis: the pause eases the epidemic response, but the text quoted so far leaves open who holds the cities taken in 2025."
-   ],
-   "watch": "Whether the pause holds through January 2027 and aid teams reach the Ebola areas of North Kivu.",
-   "sources": [
+     "name": "The Conversation",
+     "url": "https://theconversation.com/why-has-the-us-attacked-cuba-and-what-could-happen-next-299638"
+    },
     {
-     "name": "The Guardian",
-     "url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups"
+     "name": "Geopolitical Monitor",
+     "url": "https://www.geopoliticalmonitor.com/the-cuban-threat-what-havanas-military-can-and-cant-do/"
+    },
+    {
+     "name": "BBC World",
+     "url": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "name": "Atlantic Council",
+     "url": "https://www.atlanticcouncil.org/dispatches/the-cuba-strikes-wont-change-chinas-approach-to-taiwan-but-trumps-words-might/"
     }
    ]
   },
   {
-   "title": "Solar cells on a car begin to add real distance",
+   "title": "Lakes thrive on a variety of molecules as well as species",
    "points": [
-    "Chinese researchers stacked perovskite cells on silicon, so that each layer catches a different part of the sunlight.",
-    "An additive reduced defects in the perovskite, whose weak point has been stability. The work appeared in Nature.",
-    "On a car in Inner Mongolia, a small module kept up to 90.2% of its efficiency after 202 days of snow, rain, dust and shaking.",
-    "Panels on roof, bonnet and doors could add about 15 km a day for a car and 20 km for an SUV. That is a simulation, and no cost is given."
+    "A study in Science Advances looks at chemodiversity, the variety of organic molecules in an ecosystem that living things can feed on.",
+    "In tanks with one to six species of bacteria, more kinds of molecules generally meant more growth. This explained 24 per cent of the differences, whatever the number of species.",
+    "The team then sampled 101 lakes from southern Italy to northern Norway. Those with more varied molecules had more plankton, and also gave off more carbon and methane.",
+    "Bigger picture: Plants supply most of the complex molecules in these lakes, so restoration could consider which compounds a plant brings as well as which species it is."
    ],
    "watch": null,
    "sources": [
     {
      "name": "Anthropocene Magazine",
-     "url": "https://www.anthropocenemagazine.org/2026/12/the-solar-car-was-an-appealing-idea-now-its-a-plausible-one/?utm_source=rss&utm_medium=rss&utm_campaign=solar-panels-on-ev-range"
-    }
-   ]
-  },
-  {
-   "title": "Georgia protects the Black Sea sturgeon's last natural nursery",
-   "points": [
-    "A 554-hectare reserve on the Rioni river took effect on 1 January 2027, after parliament approved it in May 2026.",
-    "Officials call it the last known river of the Black Sea basin where critically endangered sturgeon still spawn naturally.",
-    "The law now bans taking resources from the area. Gravel dug from the riverbed and poaching are the main threats.",
-    "Researchers caught 117 young sturgeon in October 2026. That shows breeding, and is no proof of recovery."
-   ],
-   "watch": "The management plan for the reserve, which the Agency of Protected Areas has yet to present.",
-   "sources": [
-    {
-     "name": "Mongabay",
-     "url": "https://news.mongabay.com/short-article/2027/01/black-sea-sturgeon-win-protection-for-spawning-grounds-in-georgia-river/"
-    }
-   ]
-  },
-  {
-   "title": "Who holds an AI's memory of you becomes a question of power",
-   "points": [
-    "Assistants now join what banks, doctors and employers each knew separately, and can act on it. That makes them hard to leave.",
-    "In a study of 80 ChatGPT users, the system itself had created 96% of 2,050 stored memories. Half held psychological insights.",
-    "Countries depend too: in June 2026 a US order led Anthropic to cut users off from one of its models for over two weeks.",
-    "The author wants memories that can move between providers, and a real right to leave. The studies do not prove manipulation.",
-    "Bigger picture: the essay sees control over memory as a new layer of the AI race, beside chips and energy."
-   ],
-   "watch": null,
-   "sources": [
-    {
-     "name": "Geopolitical Monitor",
-     "url": "https://www.geopoliticalmonitor.com/the-geopolitics-of-artificial-intelligence-memory-power-and-sovereignty/"
-    }
-   ]
-  },
-  {
-   "title": "Small loans help businesses in Congo's forest region to grow",
-   "points": [
-    "Around Yangambi, 93 entrepreneurs get financial training first and then a link to a lender, with a partner sometimes as guarantor.",
-    "A group of 150 acacia growers borrowed $2,600 for a chainsaw, a boat and shared costs. They sell charcoal from planted trees.",
-    "Another group borrowed $3,500 for a motor tricycle and repaid it in 8 months instead of 12.",
-    "The limits: some loans were repaid late, no single model suits everyone, and the businesses still need partners to get credit."
-   ],
-   "watch": "Whether these groups can borrow without a guarantor, which is the stated goal and has not been reached.",
-   "sources": [
-    {
-     "name": "Forests News",
-     "url": "https://www.forestsnews.org/165890/microcredit-rural-businesses-yangambi-drc"
+     "url": "https://www.anthropocenemagazine.org/2026/12/biodiversity-has-an-overlooked-partner-chemodiversity/?utm_source=rss&utm_medium=rss&utm_campaign=biodiversity-has-an-overlooked-partner-chemodiversity"
     }
    ]
   }
  ],
  "items": [
   {
-   "url": "https://balkanecologyproject.blogspot.com/2018/08/the-results-trial-looking-at-5-ways-to.html",
-   "title": "A Trial of 5 Ways to Prepare Beds for Trees and Shrubs: Which Is Best?",
-   "source": "balkan",
+   "url": "https://shadesofgreenpermaculture.com/blog/gardening-tips/anatomy-of-a-rain-garden/",
+   "title": "Anatomy of a Rain Garden",
+   "source": "shadesgreen",
    "topic": "land",
-   "published": 1798775467,
-   "key": "02961970d005",
+   "published": 1794260538,
+   "key": "fac81cffda75",
    "visual": false,
-   "from": "2018",
    "rank": 1,
-   "teaser": "From 2018: a side-by-side trial in Bulgaria, scored for soil, cost and labour",
-   "summary": "Six beds of 1.5 by 25 m in Shipka were prepared five ways, 6 to 12 months before planting trees and shrubs. Sheet mulch of card, manure and straw gave the best soil structure: 63 points from a starting 45. Inverted sod came second with 58.5. Plain straw mulch was quickest at 30 minutes a bed but scored lowest, 52. Digging over before sheet mulching took 140 minutes. Inverted sod was cheapest where topsoil was on site. Green manure cost most, because of tiller hire, and left the fewest minerals. Caveats: it is a single site, the manure brought in Bermuda grass, and the weeding times were unreliable.",
+   "teaser": "The five parts that make a planted hollow soak up a storm",
+   "summary": "A rain garden is a shallow planted hollow that holds runoff for a while, so that it sinks into the soil and does not rush away. Start with the source: find out which roof, drive or path the water comes from, and where it naturally wants to go. Line the inlet with rocks or gravel to slow the water. The basin must drain within a reasonable time and never become a permanent pond. Build the soil in layers with organic matter and gravel, and choose native plants suited to the region. Plan the overflow from the start, to a lower area, a second garden or a drain. Check soil, slope and infiltration on each site first.",
    "points": [
-    "Six beds of 1.5 by 25 m in Shipka were prepared five ways, 6 to 12 months before planting trees and shrubs.",
-    "Sheet mulch of card, manure and straw gave the best soil structure: 63 points from a starting 45. Inverted sod came second with 58.5.",
-    "Plain straw mulch was quickest at 30 minutes a bed but scored lowest, 52. Digging over before sheet mulching took 140 minutes.",
-    "Inverted sod was cheapest where topsoil was on site. Green manure cost most, because of tiller hire, and left the fewest minerals.",
-    "Caveats: it is a single site, the manure brought in Bermuda grass, and the weeding times were unreliable."
+    "A rain garden is a shallow planted hollow that holds runoff for a while, so that it sinks into the soil and does not rush away.",
+    "Start with the source: find out which roof, drive or path the water comes from, and where it naturally wants to go.",
+    "Line the inlet with rocks or gravel to slow the water. The basin must drain within a reasonable time and never become a permanent pond.",
+    "Build the soil in layers with organic matter and gravel, and choose native plants suited to the region.",
+    "Plan the overflow from the start, to a lower area, a second garden or a drain. Check soil, slope and infiltration on each site first."
    ],
    "watch": null
   },
@@ -161,6 +181,26 @@
    "watch": "The referendum, which cannot be held before November 2027. No date is set for a presidential election."
   },
   {
+   "url": "https://www.rtp.pt/play/p13992/e869808/meta-zero",
+   "title": "Listen: the sauce factory healing its soil in Golegã",
+   "source": "metazero",
+   "topic": "land",
+   "published": 1798889896,
+   "key": "8f1d212fb3bb",
+   "visual": false,
+   "listen": 1,
+   "teaser": "16 minutes in Portuguese: an agroforestry walk among hot peppers",
+   "summary": "From 0:50: why the company wants its mustard seed grown nearby and no longer bought from Canada. From 5:40: eucalyptus as a tool, pruned hard to feed the soil and shelter oaks and avocados, then cut. From 10:50: how a video about a Swiss farmer in Brazil who “plants rain” (planta chuva) started it all. Words: solo (soil), pimento picante (hot pepper), poda (pruning), carvalho (oak), matéria-prima (raw material), ervas aromáticas (herbs).",
+   "points": [
+    "From 0:50: why the company wants its mustard seed grown nearby and no longer bought from Canada.",
+    "From 5:40: eucalyptus as a tool, pruned hard to feed the soil and shelter oaks and avocados, then cut.",
+    "From 10:50: how a video about a Swiss farmer in Brazil who “plants rain” (planta chuva) started it all.",
+    "Words: solo (soil), pimento picante (hot pepper), poda (pruning), carvalho (oak), matéria-prima (raw material), ervas aromáticas (herbs)."
+   ],
+   "watch": "how many years it takes before worn-out soil shows clear results (answer at 2:27).",
+   "rank": 3
+  },
+  {
    "url": "https://bamboou.com/bamboo-as-a-building-material/",
    "title": "Bamboo as a Building Material: Strength and Codes",
    "source": "bamboou",
@@ -168,7 +208,7 @@
    "published": 1796375864,
    "key": "015570529dba",
    "visual": false,
-   "rank": 3,
+   "rank": 4,
    "teaser": "Where bamboo is strong, where it splits, and which standards to design by",
    "summary": "A pole is a hollow tube of long fibres: strong along its length, as in a column, and prone to split when loaded across the fibres. Lab tests of Dendrocalamus asper give about 62 MPa in compression and 55 in bending, but only about 10 in shear. So joints decide the design. They must keep the pole from splitting, and calculations need safety factors. Durability comes from treated poles, wide overhangs and a raised, dry base. ISO 22156 and 22157 are the standards to know. A free IStructE manual from 2025 limits permanent buildings to two storeys, mainly for fire.",
    "points": [
@@ -181,22 +221,35 @@
    "watch": null
   },
   {
-   "url": "https://smarthomescene.com/guides/home-assistant-helpers-explained-what-each-does-how-to-use-it/",
-   "title": "Home Assistant Helpers Explained: What Each Does & How to Use It",
-   "source": "smarthomescene",
-   "topic": "tech",
-   "published": 1797842878,
-   "key": "e42850725ad7",
+   "url": "https://www.geopoliticalmonitor.com/the-ukraine-war-is-spreading-faster-than-diplomacy-can-follow/",
+   "title": "The Ukraine War Is Spreading Faster Than Diplomacy Can Follow",
+   "source": "geomonitor",
+   "topic": "world",
+   "published": 1798725943,
+   "key": "6aaf744824d4",
    "visual": false,
-   "rank": 4,
-   "teaser": "A map of all 39 helpers, with the few that do most of the work",
-   "summary": "Helpers either store a value, such as toggles, numbers and timers, or calculate one from other sensors, such as trends and averages. The most useful: the toggle, the dropdown for house modes, the timer and the template helper. History stats only look back as far as the recorder keeps data, which is 10 days by default. A sum turns unknown if one source is unknown, and min/max needs sensors with matching units. A timer that runs out while Home Assistant is off does not fire its finished event at the next start.",
+   "rank": 5,
+   "teaser": "Why a frozen front line does not mean a contained war",
+   "summary": "The analysis argues that the front in Ukraine barely moves while the war spreads outward. It lists two months of incidents: Russian missiles and a drone on Polish soil, a Russian warship sunk by Ukrainian drones in Benghazi, merchant ships struck off Romania, and a Russian cruise missile shot down by Finland. Diplomacy, it says, is not keeping up."
+  },
+  {
+   "url": "https://balkanecologyproject.blogspot.com/2018/08/the-results-trial-looking-at-5-ways-to.html",
+   "title": "A Trial of 5 Ways to Prepare Beds for Trees and Shrubs: Which Is Best?",
+   "source": "balkan",
+   "topic": "land",
+   "published": 1798775467,
+   "key": "02961970d005",
+   "visual": false,
+   "from": "2018",
+   "rank": 6,
+   "teaser": "From 2018: a side-by-side trial in Bulgaria, scored for soil, cost and labour",
+   "summary": "Six beds of 1.5 by 25 m in Shipka were prepared five ways, 6 to 12 months before planting trees and shrubs. Sheet mulch of card, manure and straw gave the best soil structure: 63 points from a starting 45. Inverted sod came second with 58.5. Plain straw mulch was quickest at 30 minutes a bed but scored lowest, 52. Digging over before sheet mulching took 140 minutes. Inverted sod was cheapest where topsoil was on site. Green manure cost most, because of tiller hire, and left the fewest minerals. Caveats: it is a single site, the manure brought in Bermuda grass, and the weeding times were unreliable.",
    "points": [
-    "Helpers either store a value, such as toggles, numbers and timers, or calculate one from other sensors, such as trends and averages.",
-    "The most useful: the toggle, the dropdown for house modes, the timer and the template helper.",
-    "History stats only look back as far as the recorder keeps data, which is 10 days by default.",
-    "A sum turns unknown if one source is unknown, and min/max needs sensors with matching units.",
-    "A timer that runs out while Home Assistant is off does not fire its finished event at the next start."
+    "Six beds of 1.5 by 25 m in Shipka were prepared five ways, 6 to 12 months before planting trees and shrubs.",
+    "Sheet mulch of card, manure and straw gave the best soil structure: 63 points from a starting 45. Inverted sod came second with 58.5.",
+    "Plain straw mulch was quickest at 30 minutes a bed but scored lowest, 52. Digging over before sheet mulching took 140 minutes.",
+    "Inverted sod was cheapest where topsoil was on site. Green manure cost most, because of tiller hire, and left the fewest minerals.",
+    "Caveats: it is a single site, the manure brought in Bermuda grass, and the weeding times were unreliable."
    ],
    "watch": null
   },
@@ -208,7 +261,7 @@
    "published": 1798641119,
    "key": "a8e14d7dbd5d",
    "visual": false,
-   "rank": 5,
+   "rank": 7,
    "teaser": "What decides whether transit countries get rich or just watch trains pass",
    "summary": "Six states including the US, Türkiye and Kazakhstan widened a trade route across the Caucasus and the Caspian on 15 December 2026. The author's point: shippers pay for reliability, so time, cost and customs differences matter more than extra capacity. Proposed: shared performance standards, an office for exporters' complaints, and digital papers that each government controls. Lasting gain comes from industry along the line, such as energy equipment around Azerbaijan's port of Alat.",
    "points": [
@@ -227,7 +280,7 @@
    "published": 1797604647,
    "key": "223864660bd3",
    "visual": false,
-   "rank": 6,
+   "rank": 8,
    "teaser": "Why gravity and magnets, or water and metals, obey look-alike equations",
    "summary": "Gravity and electric force both weaken with the square of distance. One philosopher ties this to space having three dimensions. With four dimensions of space, the same reasoning would give an inverse-cube law. Water at its critical point and neodymium magnets share the exponent 0.326419, set by dimension and symmetry, whatever the material. The equations for superconductors and the Higgs mechanism nearly match, though their scales differ over a trillionfold. Philosophers disagree on the reason: coincidence, abstraction or our way of modelling. Analogies mislead when stretched.",
    "points": [
@@ -240,16 +293,78 @@
    "watch": null
   },
   {
-   "url": "https://www.visualcapitalist.com/mapped-the-best-countries-for-getting-ahead-in-life/",
-   "title": "Mapped: The Best Countries for Getting Ahead in Life",
-   "source": "visualcapitalist",
+   "url": "https://ourworldindata.org/data-insights/economic-growth-in-the-united-states-has-been-surprisingly-steady-for-150-years",
+   "title": "Economic growth in the United States has been surprisingly steady for 150 years",
+   "source": "owid",
    "topic": "world",
-   "published": 1798737365,
-   "key": "eb1977443df3",
+   "published": 1797033600,
+   "key": "b3af8c6a0ceb",
    "visual": true,
-   "rank": 7,
-   "teaser": "132 countries ranked by how well their institutions help people move up",
-   "summary": "Switzerland, Denmark and Norway offer the best conditions for moving up, while the US ranks 4th, Canada 13th and the UK 20th. The index weighs growth, rule of law and education equally. It measures conditions, and leaves out how children actually fare compared with their parents. Neighbours Costa Rica and Nicaragua stand 96 places apart."
+   "full": [
+    1350,
+    1400
+   ],
+   "rank": 9,
+   "teaser": "One nearly straight line through wars, slumps and inventions",
+   "summary": "On a scale where constant growth shows as a straight line, average US income has rarely strayed far from it since 1870. In that time farm work fell from half of all jobs to under 2%, life expectancy doubled to almost 80 and social spending rose from under 1% to about 20% of the economy."
+  },
+  {
+   "url": "https://n-e-r-v-o-u-s.com/blog/?p=10176",
+   "title": "Printed Steel: Kinematics in Metal",
+   "source": "nervous",
+   "topic": "architecture",
+   "published": 1795537175,
+   "key": "852b281d042b",
+   "visual": false,
+   "rank": 10,
+   "teaser": "How a fabric of 124 hinged steel parts is printed in one piece",
+   "summary": "The Kinematics necklace has 124 hinged triangles, printed fully assembled. It weighs 170 g and drapes like cloth. The printer binds steel powder without melting it, so moving parts need no supports. A furnace then fuses the piece into solid metal. Laser melting needed supports and hours of hand finishing, which made such designs far too expensive. The first run is limited to 10 pieces, and no price is given. The source is the design studio itself.",
+   "points": [
+    "The Kinematics necklace has 124 hinged triangles, printed fully assembled. It weighs 170 g and drapes like cloth.",
+    "The printer binds steel powder without melting it, so moving parts need no supports. A furnace then fuses the piece into solid metal.",
+    "Laser melting needed supports and hours of hand finishing, which made such designs far too expensive.",
+    "The first run is limited to 10 pieces, and no price is given. The source is the design studio itself."
+   ],
+   "watch": null
+  },
+  {
+   "url": "https://phenomenalworld.org/analysis/a-south-african-interregnum/",
+   "title": "A South African Interregnum",
+   "source": "phenomenal",
+   "topic": "world",
+   "published": 1796859455,
+   "key": "bab0bea384d3",
+   "visual": false,
+   "rank": 11,
+   "teaser": "What the November 2026 local elections say about the end of ANC dominance",
+   "summary": "The African National Congress, in power since apartheid ended, lost 15.3 points against 2021. Wards where it holds a majority fell from 2,696 to 1,359. In 2024 most of its lost voters went to breakaway parties. This time the combined vote of that whole tradition fell by about 17 points. The centre right gained by campaigning against corruption. The Democratic Alliance rose to 24.7%, and in Johannesburg from 25.5% to 34.6%. The author, Niall Reddy, calls it an interregnum: the old party system is falling apart and no clear successor is in sight.",
+   "points": [
+    "The African National Congress, in power since apartheid ended, lost 15.3 points against 2021. Wards where it holds a majority fell from 2,696 to 1,359.",
+    "In 2024 most of its lost voters went to breakaway parties. This time the combined vote of that whole tradition fell by about 17 points.",
+    "The centre right gained by campaigning against corruption. The Democratic Alliance rose to 24.7%, and in Johannesburg from 25.5% to 34.6%.",
+    "The author, Niall Reddy, calls it an interregnum: the old party system is falling apart and no clear successor is in sight."
+   ],
+   "watch": "Whether the centre-right party ActionSA makes a deal with the ANC in Gauteng, as reports have suggested."
+  },
+  {
+   "url": "https://smarthomescene.com/guides/home-assistant-helpers-explained-what-each-does-how-to-use-it/",
+   "title": "Home Assistant Helpers Explained: What Each Does & How to Use It",
+   "source": "smarthomescene",
+   "topic": "tech",
+   "published": 1797842878,
+   "key": "e42850725ad7",
+   "visual": false,
+   "rank": 12,
+   "teaser": "A map of all 39 helpers, with the few that do most of the work",
+   "summary": "Helpers either store a value, such as toggles, numbers and timers, or calculate one from other sensors, such as trends and averages. The most useful: the toggle, the dropdown for house modes, the timer and the template helper. History stats only look back as far as the recorder keeps data, which is 10 days by default. A sum turns unknown if one source is unknown, and min/max needs sensors with matching units. A timer that runs out while Home Assistant is off does not fire its finished event at the next start.",
+   "points": [
+    "Helpers either store a value, such as toggles, numbers and timers, or calculate one from other sensors, such as trends and averages.",
+    "The most useful: the toggle, the dropdown for house modes, the timer and the template helper.",
+    "History stats only look back as far as the recorder keeps data, which is 10 days by default.",
+    "A sum turns unknown if one source is unknown, and min/max needs sensors with matching units.",
+    "A timer that runs out while Home Assistant is off does not fire its finished event at the next start."
+   ],
+   "watch": null
   },
   {
    "url": "https://www.goodnewsnetwork.org/trees-are-absorbing-25-more-carbon-now-than-a-century-ago-100-year-analysis-shows/",
@@ -259,7 +374,7 @@
    "published": 1798725615,
    "key": "af41357ec6b5",
    "visual": false,
-   "rank": 8,
+   "rank": 13,
    "teaser": "What tree rings from 500 forests reveal, and what they leave open",
    "summary": "Tree rings from 144 species in about 500 forests show that forests take in about 25% more CO2 than at the start of the 20th century. Over 60% of the gain in water-use efficiency comes from more photosynthesis, the rest from losing less water. Northern forests responded most in relative terms, tropical forests gained most in absolute terms. A leading land model shows a slight decline over the same period, which conflicts with the rings. A senior author cautions that more photosynthesis does not always mean faster growth or more stored carbon.",
    "points": [
@@ -272,24 +387,45 @@
    "watch": null
   },
   {
-   "url": "https://solar.lowtechmagazine.com/2015/12/fruit-walls-urban-farming-in-the-1600s/",
-   "title": "Fruit Walls: Urban Farming in the 1600s",
-   "source": "lowtech",
-   "topic": "tech",
-   "published": 1798775467,
-   "key": "07a41a65d759",
+   "url": "https://www.propagateag.com/blog/why-we-dont-plant-american-chestnuts",
+   "title": "Why We Don’t Plant American Chestnuts",
+   "source": "propagate",
+   "topic": "land",
+   "published": 1798822215,
+   "key": "11d04afcc8cb",
    "visual": false,
-   "from": "2015",
-   "rank": 9,
-   "teaser": "From 2015: how thick walls ripened peaches in cold climates without any fuel",
-   "summary": "A thick, south-facing wall stores the sun's heat by day and releases it at night, which lets Mediterranean fruit ripen further north. The peach walls of Montreuil near Paris were reportedly 8 to 12°C warmer than their surroundings. By the 1870s they ran for over 600 km. Costly upkeep and fruit brought by rail from the south ended the practice in the late 1800s. The contrast: heated greenhouse tomatoes and peppers take about 40 MJ per kg, and glass loses heat far faster than a wall.",
+   "from": "2025",
+   "rank": 14,
+   "teaser": "From 2025: why tree-crop planters choose Chinese and hybrid chestnuts",
+   "summary": "Blight wiped out the American chestnut as a crop tree. Propagate, a company that plants tree crops, uses resistant Chinese and hybrid trees in its place. Breeders have been almost there since the 1980s, but hybrids with more American genes may also be more open to the blight. The engineered Darling 58 was withdrawn for patchy resistance, stunted growth and irregular flowering. The firm reports twice the bird and insect diversity of a soy field at a Kentucky planting, and 2 to 3 million calories per acre at maturity. Chestnuts need well-drained, acidic soil, and profit depends on capital and marketing. The author's firm sells such plantings.",
    "points": [
-    "A thick, south-facing wall stores the sun's heat by day and releases it at night, which lets Mediterranean fruit ripen further north.",
-    "The peach walls of Montreuil near Paris were reportedly 8 to 12°C warmer than their surroundings. By the 1870s they ran for over 600 km.",
-    "Costly upkeep and fruit brought by rail from the south ended the practice in the late 1800s.",
-    "The contrast: heated greenhouse tomatoes and peppers take about 40 MJ per kg, and glass loses heat far faster than a wall."
+    "Blight wiped out the American chestnut as a crop tree. Propagate, a company that plants tree crops, uses resistant Chinese and hybrid trees in its place.",
+    "Breeders have been almost there since the 1980s, but hybrids with more American genes may also be more open to the blight.",
+    "The engineered Darling 58 was withdrawn for patchy resistance, stunted growth and irregular flowering.",
+    "The firm reports twice the bird and insect diversity of a soy field at a Kentucky planting, and 2 to 3 million calories per acre at maturity.",
+    "Chestnuts need well-drained, acidic soil, and profit depends on capital and marketing. The author's firm sells such plantings."
    ],
-   "watch": null
+   "watch": "The review of Darling 54, another engineered chestnut, which was still open when the article was written."
+  },
+  {
+   "url": "https://policyoptions.irpp.org/2026/12/europe-trade-diversification/",
+   "title": "Europe is a trade partner for Canada, not a trade saviour",
+   "source": "policyoptions",
+   "topic": "world",
+   "published": 1796815920,
+   "key": "9e3faacfc5cb",
+   "visual": false,
+   "rank": 15,
+   "teaser": "What the EU can and cannot do for a Canada turning away from the US",
+   "summary": "The opinion piece by Kevin G. Lynch calls the EU a credible partner for Canada, but no replacement for the US market. On paper it fits: 454 million people and an economy more than nine times Canada's. Yet growth in the eurozone is forecast at only 1.2%. Nine EU states have still to ratify the trade deal CETA, which has applied provisionally since 2017. Lynch would drop talk of associate membership and build on CETA with deals by sector, help for smaller firms, and work on defence and AI rules. Asian markets such as Japan, India and South Korea matter too. The biggest risk is whether the Canadian state can deliver.",
+   "points": [
+    "The opinion piece by Kevin G. Lynch calls the EU a credible partner for Canada, but no replacement for the US market.",
+    "On paper it fits: 454 million people and an economy more than nine times Canada's. Yet growth in the eurozone is forecast at only 1.2%.",
+    "Nine EU states have still to ratify the trade deal CETA, which has applied provisionally since 2017.",
+    "Lynch would drop talk of associate membership and build on CETA with deals by sector, help for smaller firms, and work on defence and AI rules.",
+    "Asian markets such as Japan, India and South Korea matter too. The biggest risk is whether the Canadian state can deliver."
+   ],
+   "watch": "New leaders may come to power in all four of the largest EU countries by the end of 2027, which could complicate talks."
   },
   {
    "url": "https://www.rusi.org/explore-our-research/publications/commentary/china-wants-run-worlds-seabeds-who-will-stop-them",
@@ -299,7 +435,7 @@
    "published": 1797552000,
    "key": "3f627ee361e3",
    "visual": false,
-   "rank": 10,
+   "rank": 16,
    "teaser": "Cables, sensors and mining rights: how power is being built under the sea",
    "summary": "Two authors argue that China seeks to lead undersea in military, industry, commerce and rule-making alike. It is an opinion piece. A planned observation network would lay about 2,300 km of cable, most of it in the South China Sea. It could also help track submarines. Chinese firms lead a cable supply chain. One bid for a major route was reportedly about a third cheaper than an American rival's. Chinese entities hold more international seabed exploration contracts than those of any other state. The authors want Britain to work more closely with Taiwan, which has faced suspected cable sabotage.",
    "points": [
@@ -320,7 +456,7 @@
    "key": "007637acb738",
    "visual": false,
    "from": "2025",
-   "rank": 11,
+   "rank": 17,
    "teaser": "From 2025: what a lighting designer learned from petals that would not open",
    "summary": "The first bamboo petals were thin with rounded edges. They looked flat and did not open naturally. The advice that fixed it: copy the structure underneath a magnolia petal, and the look follows. She used two light, smooth bamboos that bend well, Gigantochloa pruriens and Gigantochloa atroviolacea, shaped over styrofoam and cardboard. Rushing the bending caused failures. With more time she would add further petals and layers.",
    "points": [
@@ -332,6 +468,38 @@
    "watch": null
   },
   {
+   "url": "https://community.home-assistant.io/t/configured-claude-nothing-installed-on-home-assistant/1041052",
+   "title": "Configured Claude - Nothing Installed on Home Assistant",
+   "source": "hacommunity",
+   "topic": "tech",
+   "published": 1798077386,
+   "key": "4d81cc50dcc1",
+   "visual": false,
+   "rank": 18,
+   "teaser": "A local link between Claude and a smart home that can be cut at once",
+   "summary": "One user runs the community bridge ha-mcp on a Windows PC. Claude Desktop talks to it, and nothing is added to Home Assistant itself. Claude gets a user account of its own, limited to logins from the local network, with a separate long-lived token for each PC. To cut access, delete the token or disable that user. The tokens must stay private. By the user's account ha-mcp makes no backup of what it changes, so take a full one first. A reply suggests human approval for destructive actions and a weekly review in which Claude may only read.",
+   "points": [
+    "One user runs the community bridge ha-mcp on a Windows PC. Claude Desktop talks to it, and nothing is added to Home Assistant itself.",
+    "Claude gets a user account of its own, limited to logins from the local network, with a separate long-lived token for each PC.",
+    "To cut access, delete the token or disable that user. The tokens must stay private.",
+    "By the user's account ha-mcp makes no backup of what it changes, so take a full one first.",
+    "A reply suggests human approval for destructive actions and a weekly review in which Claude may only read."
+   ],
+   "watch": null
+  },
+  {
+   "url": "https://www.portugalferroviario.net/noticias/2026/12/17/lav-porto-vigo-troco-porto-braga-em-consulta-publica",
+   "title": "Alta velocidade Porto–Vigo: troço Porto–Braga entra em consulta pública",
+   "source": "ferroviario",
+   "topic": "world",
+   "published": 1797528102,
+   "key": "958a12e101d4",
+   "visual": false,
+   "rank": 19,
+   "teaser": "The planned route, speed and track of the line north from Porto (in Portuguese)",
+   "summary": "The environmental study for the Porto to Braga section of the high-speed line to Vigo went to public consultation in December 2026. It covers about 45 km of new double track from Campanhã to near Nine, for passenger trains at up to 250 km/h. It compares routes, and the one proposed as least harmful goes on to detailed design. The sleepers allow a later change to the European track width."
+  },
+  {
    "url": "https://bioneers.org/restoring-natures-infrastructure-climate-emergency/",
    "title": "Restoring Nature’s Infrastructure for the Climate Emergency",
    "source": "bioneers",
@@ -339,7 +507,7 @@
    "published": 1795566487,
    "key": "93db492a7626",
    "visual": false,
-   "rank": 12,
+   "rank": 20,
    "teaser": "The case for healing land as climate work, with three places that tried it",
    "summary": "Land expert Brett KenCairn calls degraded land a second driver of climate change, beside fossil fuels. On China's Loess Plateau, people were paid to hold back runoff and replant. Over half the land went back to nature, and incomes reportedly rose. In one Kansas county, about 70% of the farmland reportedly turned to regenerative methods. Boulder plans 12 paid community land stewards, at $25 to $30 an hour for 10 to 15 hours a month. These are the speaker's figures from a podcast. He says the change also needs new economics and politics.",
    "points": [
@@ -352,40 +520,21 @@
    "watch": null
   },
   {
-   "url": "https://www.rusi.org/explore-our-research/publications/commentary/can-mauritania-stay-neutral",
-   "title": "Can Mauritania Stay Neutral?",
-   "source": "rusi",
-   "topic": "world",
-   "published": 1797897600,
-   "key": "b63657559877",
+   "url": "https://aeon.co/essays/to-flourish-you-need-the-right-theory-of-risk",
+   "title": "What is a non-foolish risk?",
+   "source": "aeon",
+   "topic": "hopeful",
+   "published": 1798110000,
+   "key": "0fec22598063",
    "visual": false,
-   "rank": 13,
-   "teaser": "How the last Sahel state on good terms with everyone could stay that way",
-   "summary": "Mauritania still works with all sides in the Sahel, while Mali's war next door brings civilian deaths and Russian forces close. It is exposed: about 290,000 refugees live in its east, and about 70% of its livestock graze in Mali. The author's advice is to turn neutrality into a service, with Nouakchott as a venue for talks that every side needs. Narrow security deals and a charter across parties would make the balance last beyond one president.",
+   "rank": 21,
+   "teaser": "Why probability misleads, and what makes a big life choice a good risk",
+   "summary": "Philosopher Duncan Pritchard argues that risk is about how easily things could go wrong, which he calls fragility. Odds miss this. His example is Alex Honnold climbing El Capitan without a rope. The danger is always close, yet skill makes harm unlikely. So he separates level from depth: preparation cannot remove the level of a risk, but it does reduce its depth. Marriage, emigration or a new career are fragile by nature. Such risks are worth taking with care, for goals you truly value.",
    "points": [
-    "Mauritania still works with all sides in the Sahel, while Mali's war next door brings civilian deaths and Russian forces close.",
-    "It is exposed: about 290,000 refugees live in its east, and about 70% of its livestock graze in Mali.",
-    "The author's advice is to turn neutrality into a service, with Nouakchott as a venue for talks that every side needs.",
-    "Narrow security deals and a charter across parties would make the balance last beyond one president."
-   ],
-   "watch": "The succession in 2029, when President Ghazouani reaches the limit of two terms."
-  },
-  {
-   "url": "https://n-e-r-v-o-u-s.com/blog/?p=10176",
-   "title": "Printed Steel: Kinematics in Metal",
-   "source": "nervous",
-   "topic": "architecture",
-   "published": 1795537175,
-   "key": "852b281d042b",
-   "visual": false,
-   "rank": 14,
-   "teaser": "How a fabric of 124 hinged steel parts is printed in one piece",
-   "summary": "The Kinematics necklace has 124 hinged triangles, printed fully assembled. It weighs 170 g and drapes like cloth. The printer binds steel powder without melting it, so moving parts need no supports. A furnace then fuses the piece into solid metal. Laser melting needed supports and hours of hand finishing, which made such designs far too expensive. The first run is limited to 10 pieces, and no price is given. The source is the design studio itself.",
-   "points": [
-    "The Kinematics necklace has 124 hinged triangles, printed fully assembled. It weighs 170 g and drapes like cloth.",
-    "The printer binds steel powder without melting it, so moving parts need no supports. A furnace then fuses the piece into solid metal.",
-    "Laser melting needed supports and hours of hand finishing, which made such designs far too expensive.",
-    "The first run is limited to 10 pieces, and no price is given. The source is the design studio itself."
+    "Philosopher Duncan Pritchard argues that risk is about how easily things could go wrong, which he calls fragility. Odds miss this.",
+    "The main example is Alex Honnold climbing El Capitan without a rope. The danger is always close, yet skill makes harm unlikely.",
+    "So the essay separates level from depth: preparation cannot remove the level of a risk, but it does reduce its depth.",
+    "Marriage, emigration or a new career are fragile by nature. Such risks are worth taking with care, for goals you truly value."
    ],
    "watch": null
   },
@@ -397,7 +546,7 @@
    "published": 1797598817,
    "key": "b4e666af16f4",
    "visual": false,
-   "rank": 15,
+   "rank": 22,
    "teaser": "How much shade cacao needs, measured on 28 farms in the Peruvian Amazon",
    "summary": "Birds and bats eat cacao pests, and more trees bring more of them. In some cases this doubled the yield. Going from 15% to 80% tree cover quadrupled fruit set, tripled soil potassium and lowered peak heat in soil and air. On the farm itself, yields began to fall above about 30% cover, because the crop lacked light. Best balance: trees of varied height on the farm, within a landscape about 80% wooded, over half of it managed orchards or timber. The study covers Peru only. Its authors expect the pattern to hold for coffee, rubber and vanilla.",
    "points": [
@@ -410,25 +559,6 @@
    "watch": null
   },
   {
-   "url": "https://aeon.co/essays/to-flourish-you-need-the-right-theory-of-risk",
-   "title": "What is a non-foolish risk?",
-   "source": "aeon",
-   "topic": "hopeful",
-   "published": 1798110000,
-   "key": "0fec22598063",
-   "visual": false,
-   "rank": 16,
-   "teaser": "Why probability misleads, and what makes a big life choice a good risk",
-   "summary": "Philosopher Duncan Pritchard argues that risk is about how easily things could go wrong, which he calls fragility. Odds miss this. His example is Alex Honnold climbing El Capitan without a rope. The danger is always close, yet skill makes harm unlikely. So he separates level from depth: preparation cannot remove the level of a risk, but it does reduce its depth. Marriage, emigration or a new career are fragile by nature. Such risks are worth taking with care, for goals you truly value.",
-   "points": [
-    "Philosopher Duncan Pritchard argues that risk is about how easily things could go wrong, which he calls fragility. Odds miss this.",
-    "The main example is Alex Honnold climbing El Capitan without a rope. The danger is always close, yet skill makes harm unlikely.",
-    "So the essay separates level from depth: preparation cannot remove the level of a risk, but it does reduce its depth.",
-    "Marriage, emigration or a new career are fragile by nature. Such risks are worth taking with care, for goals you truly value."
-   ],
-   "watch": null
-  },
-  {
    "url": "https://ecfr.eu/article/staying-on-track-how-the-eu-can-make-the-lobito-corridor-outlast-angolas-succession/",
    "title": "Staying on track: How the EU can make the Lobito Corridor outlast Angola’s succession",
    "source": "ecfr",
@@ -436,7 +566,7 @@
    "published": 1797863008,
    "key": "9bcd94cbb8a2",
    "visual": false,
-   "rank": 17,
+   "rank": 23,
    "teaser": "Why a change of leader in Angola matters for copper, rail and Europe",
    "summary": "Angola's ruling party chose interior minister Manuel Homem as its candidate. President Lourenço must go but keeps the party leadership. Such a split in power last came in 2017, and Lourenço then quickly dismantled his predecessor's influence. At stake is the Lobito Corridor through Angola, DR Congo and Zambia, for which Europe has mobilised over €2 billion. The author urges the EU to build ties beyond the presidency and to prepare for a disputed vote.",
    "points": [
@@ -456,7 +586,7 @@
    "key": "0d8152590ebc",
    "visual": false,
    "from": "2014",
-   "rank": 18,
+   "rank": 24,
    "teaser": "From 2014: what four years of puzzle making taught about cores, glue and flaws",
    "summary": "Check the glue first: phenolic glue needs at least four times the laser power of urea glue. Some glues contain metal flakes that reflect the laser beam. Knots, voids and mixed wood species in the core spoil cuts. Extra plies add more chances of a flaw. About half of one plywood they used was unusable, and every sheet had to be inspected by hand. Their answer was a custom 5 mm sheet from an aircraft plywood maker: three plies, basswood core, birch faces, melamine glue.",
    "points": [
@@ -469,114 +599,36 @@
    "watch": null
   },
   {
-   "url": "https://phenomenalworld.org/interviews/timothy-minchin/",
-   "title": "The Trouble with Transplants",
-   "source": "phenomenal",
-   "topic": "world",
-   "published": 1797696732,
-   "key": "b88a30eaf5cd",
-   "visual": false,
-   "rank": 19,
-   "teaser": "How foreign car makers came to build half of America's cars",
-   "summary": "Foreign-owned plants made 49% of US light vehicles in 2024, ahead of the 45% from Detroit's big three. They came in waves from Japan, Germany and Korea, drawn by import quotas, state incentives and governors' personal deals, mostly to the South. The awkward side: research stayed abroad, older plants lost jobs, and unions lost vote after vote until Chattanooga in 2024. In December 2026 Congress closed the same path to Chinese makers by banning cars from firms China owns or controls.",
-   "points": [
-    "Foreign-owned plants made 49% of US light vehicles in 2024, ahead of the 45% from Detroit's big three.",
-    "They came in waves from Japan, Germany and Korea, drawn by import quotas, state incentives and governors' personal deals, mostly to the South.",
-    "The awkward side: research stayed abroad, jobs were lost elsewhere, and unions lost drives such as Nissan in 1989 before winning at VW in 2024.",
-    "In December 2026 Congress closed the same path to Chinese makers by banning cars from firms China owns or controls."
-   ],
-   "watch": "Whether Chinese firms still find a way to build in the US, where demand for cheap cars is strong."
-  },
-  {
-   "url": "https://regenerationinternational.org/2026/12/30/medieval-monks-were-early-ecologists-and-left-a-wealth-of-knowledge-for-later-generations-of-gardeners/",
-   "title": "Medieval Monks Were Early Ecologists and Left a Wealth of Knowledge for Later Generations of Gardeners",
-   "source": "regenint",
-   "topic": "land",
-   "published": 1798665597,
-   "key": "f6cfd93fdf20",
-   "visual": false,
-   "rank": 20,
-   "teaser": "A ninth-century garden poem that still works as a planting guide",
-   "summary": "The Hortulus, written by the monk Walahfrid Strabo on an island in Lake Constance, describes 29 garden plants and mixes practical advice with poetry. Most are medicinal, from nettle to pennyroyal, with notes on how to prepare them. It is among Europe's most important early garden texts."
-  },
-  {
-   "url": "https://community.home-assistant.io/t/update-management-by-ai-agents-no-more-blind-update-all/1040842",
-   "title": "Update management by AI agents: no more blind \"Update all\"",
-   "source": "hacommunity",
+   "url": "https://solar.lowtechmagazine.com/2015/12/fruit-walls-urban-farming-in-the-1600s/",
+   "title": "Fruit Walls: Urban Farming in the 1600s",
+   "source": "lowtech",
    "topic": "tech",
-   "published": 1797951357,
-   "key": "b6c243d171d9",
+   "published": 1798775467,
+   "key": "07a41a65d759",
    "visual": false,
-   "rank": 21,
-   "teaser": "One user's cautious way to let Claude judge smart home updates",
-   "summary": "Each evening a workflow holds new updates back for about 7 days, or 14 for HACS, and never proposes a first x.y.0 release. Plain code first gathers release notes, breaking changes and GitHub issues. Claude then answers install or wait. Code can only make that verdict stricter, and drops any source it cannot verify. A person always presses the button. It costs about $4 a month, and the six n8n workflows are open source. Known gaps: the model was sometimes wrong, a Core security fix was missed once, and virtual machines are untested.",
-   "points": [
-    "Each evening a workflow holds new updates back for about 7 days, or 14 for HACS, and never proposes a first x.y.0 release.",
-    "Plain code first gathers release notes, breaking changes and GitHub issues. Claude then answers install or wait.",
-    "Code can only make that verdict stricter, and drops any source it cannot verify. A person always presses the button.",
-    "It costs about $4 a month, and the six n8n workflows are open source.",
-    "Known gaps: the model was sometimes wrong, a Core security fix was missed once, and virtual machines are untested."
-   ],
-   "watch": "A semi-automatic install mode is planned, switched off by default."
-  },
-  {
-   "url": "https://architizer.com/blog/practice/details/studio-prototype-zenber-architects-ministry-rijkskantoor-b73/",
-   "title": "How a 1958 Dutch Ministry Became a Living Laboratory for Biobased Construction",
-   "source": "architizer",
-   "topic": "architecture",
-   "published": 1798030883,
-   "key": "29cc4b5a9df7",
-   "visual": false,
-   "rank": 22,
-   "teaser": "Mycelium, reed and brewery waste tried out in a working office",
-   "summary": "In a 1958 ministry building in The Hague, two meeting pods test mycelium panels, reed composites and brewery waste in daily use. Beside them, a greenhouse-like meeting place holds a vertical garden of over 3,500 plants, which also softens sound and helps the indoor climate."
-  },
-  {
-   "url": "https://www.rusi.org/explore-our-research/publications/commentary/turkey-azerbaijan-rift-puts-two-states-one-nation-under-strain",
-   "title": "Turkey-Azerbaijan Rift Puts ‘Two States, One Nation’ Under Strain",
-   "source": "rusi",
-   "topic": "world",
-   "published": 1797811200,
-   "key": "6040b6af459c",
-   "visual": false,
-   "rank": 23,
-   "teaser": "What a school dress rule revealed about a close alliance",
-   "summary": "Azerbaijan's uniform rules in effect ban the hijab in state schools. Criticism from Turkish media and politicians grew into a row of several weeks. Baku declared 31 Turkish citizens unwelcome and sought the arrest of seven people over an alleged coup plot. President Aliyev skipped a summit of Turkic states in Ankara in October. Erdogan's visit in early November calmed things. The author thinks the rift is only papered over, since secular and religious ideas of the state still collide.",
-   "points": [
-    "Azerbaijan's uniform rules in effect ban the hijab in state schools. Criticism from Turkish media and politicians grew into a row of several weeks.",
-    "Baku declared 31 Turkish citizens unwelcome and sought the arrest of seven people over an alleged coup plot.",
-    "President Aliyev skipped a summit of Turkic states in Ankara in October. Erdogan's visit in early November calmed things.",
-    "The two sides have papered over the rift, the author writes, and the fault lines underneath remain."
-   ],
-   "watch": "Whether the same fault lines open again in 2027, as the author expects."
-  },
-  {
-   "url": "https://ourworldindata.org/data-insights/in-ethiopia-most-young-adults-can-read-and-write-while-most-older-adults-cannot",
-   "title": "In Ethiopia, most young adults can read and write, while most older adults cannot",
-   "source": "owid",
-   "topic": "world",
-   "published": 1797465600,
-   "key": "422837c3efb5",
-   "visual": true,
-   "full": [
-    1350,
-    1350
-   ],
-   "rank": 24,
-   "teaser": "Youth literacy rose from 34% to 85% within one generation",
-   "summary": "Between 1994 and 2022, the share of Ethiopians aged 15 to 24 who can read and write simple sentences rose from 34% to 85%. Among people over 65 it went from 11% to only 18%. Many older adults now rely on children or grandchildren to send money by phone or read a medicine label."
-  },
-  {
-   "url": "https://e360.yale.edu/digest/climate-models-heat-waves",
-   "title": "Climate Models Are Underestimating the Risk of Extreme Heat Waves",
-   "source": "e360",
-   "topic": "land",
-   "published": 1798444800,
-   "key": "779170931587",
-   "visual": false,
+   "from": "2015",
    "rank": 25,
-   "teaser": "What one hot March in the US says about the limits of climate models",
-   "summary": "Michael Mann and Xueke Li studied a heat wave that brought summer weather to the southwestern US in March 2026. They conclude that warming shifts regional weather patterns in ways that make extremes longer, earlier and stronger than expected. The paper appeared in the Proceedings of the National Academy of Sciences."
+   "teaser": "From 2015: how thick walls ripened peaches in cold climates without any fuel",
+   "summary": "A thick, south-facing wall stores the sun's heat by day and releases it at night, which lets Mediterranean fruit ripen further north. The peach walls of Montreuil near Paris were reportedly 8 to 12°C warmer than their surroundings. By the 1870s they ran for over 600 km. Costly upkeep and fruit brought by rail from the south ended the practice in the late 1800s. The contrast: heated greenhouse tomatoes and peppers take about 40 MJ per kg, and glass loses heat far faster than a wall.",
+   "points": [
+    "A thick, south-facing wall stores the sun's heat by day and releases it at night, which lets Mediterranean fruit ripen further north.",
+    "The peach walls of Montreuil near Paris were reportedly 8 to 12°C warmer than their surroundings. By the 1870s they ran for over 600 km.",
+    "Costly upkeep and fruit brought by rail from the south ended the practice in the late 1800s.",
+    "The contrast: heated greenhouse tomatoes and peppers take about 40 MJ per kg, and glass loses heat far faster than a wall."
+   ],
+   "watch": null
+  },
+  {
+   "url": "https://www.visualcapitalist.com/mapped-the-best-countries-for-getting-ahead-in-life/",
+   "title": "Mapped: The Best Countries for Getting Ahead in Life",
+   "source": "visualcapitalist",
+   "topic": "world",
+   "published": 1798737365,
+   "key": "eb1977443df3",
+   "visual": true,
+   "rank": 26,
+   "teaser": "132 countries ranked by how well their institutions help people move up",
+   "summary": "Switzerland, Denmark and Norway offer the best conditions for moving up, while the US ranks 4th, Canada 13th and the UK 20th. The index weighs growth, rule of law and education equally. It measures conditions, and leaves out how children actually fare compared with their parents. Neighbours Costa Rica and Nicaragua stand 96 places apart."
   },
   {
    "url": "https://www.goodnewsnetwork.org/private-landowners-in-south-africas-flower-kingdom-volunteer-their-properties-to-conservation/",
@@ -586,9 +638,21 @@
    "published": 1798734619,
    "key": "df34e7341832",
    "visual": false,
-   "rank": 26,
+   "rank": 27,
    "teaser": "Landowners add their own ground to one of the richest plant regions on Earth",
    "summary": "Through a stewardship programme run by CapeNature, private landowners in South Africa's Western Cape committed their properties to new protected areas in 2026. The region has about 9,500 plant species, and 70% of them grow nowhere else."
+  },
+  {
+   "url": "https://architizer.com/blog/practice/details/studio-prototype-zenber-architects-ministry-rijkskantoor-b73/",
+   "title": "How a 1958 Dutch Ministry Became a Living Laboratory for Biobased Construction",
+   "source": "architizer",
+   "topic": "architecture",
+   "published": 1798030883,
+   "key": "29cc4b5a9df7",
+   "visual": false,
+   "rank": 28,
+   "teaser": "Mycelium, reed and brewery waste tried out in a working office",
+   "summary": "In a 1958 ministry building in The Hague, two meeting pods test mycelium panels, reed composites and brewery waste in daily use. Beside them, a greenhouse-like meeting place holds a vertical garden of over 3,500 plants, which also softens sound and helps the indoor climate."
   }
  ]
 }
