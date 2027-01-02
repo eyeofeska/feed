@@ -1,6 +1,6 @@
 # Status
 
-Last run: 2027-01-02 05:05 UTC, 496 headlines.
+Last run: 2027-01-02 09:20 UTC, 498 headlines.
 
 | Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts | Locked |
 |---|---|---|---|---|---|---|---|---|---|
@@ -9,7 +9,7 @@ Last run: 2027-01-02 05:05 UTC, 496 headlines.
 | Natural Building Blog | architecture | ok | 10 | 2026-12-30 | https://naturalbuildingblog.com/feed/ |  | 10 | 10 |  |
 | Bamboo U | architecture | ok | 4 | 2026-12-18 | https://bamboou.com/feed/ |  | 5 | 5 |  |
 | HempBuild Mag | architecture | ok | 3 | 2026-12-17 | https://www.hempbuildmag.com/home?format=rss |  | 3 | 3 |  |
-| Rural Studio | architecture | old headlines | 4 | 2026-12-07 |  | https://ruralstudio.org/feed/ answered 202 | 4 | 4 |  |
+| Rural Studio | architecture | ok | 4 | 2026-12-07 | https://ruralstudio.org/feed/ |  | 4 | 4 |  |
 | Nervous System | architecture | ok | 2 | 2026-11-24 | https://n-e-r-v-o-u-s.com/blog/?feed=rss2 |  | 3 | 3 |  |
 | Colossal | architecture | ok | 3 | 2026-12-15 | https://www.thisiscolossal.com/tags/wood/feed/ https://www.thisiscolossal.com/tags/paper/feed/ | https://www.thisiscolossal.com/tags/light/feed/ has no usable items | 3 | 3 |  |
 | Architizer | architecture | ok | 1 | 2026-12-23 | https://architizer.com/blog/feed/ |  | 1 | 1 |  |
@@ -20,7 +20,7 @@ Last run: 2027-01-02 05:05 UTC, 496 headlines.
 | Yale E360 | land | ok | 10 | 2026-12-30 | https://e360.yale.edu/feed.xml |  | 10 | 10 |  |
 | bioGraphic | land | ok | 8 | 2026-12-22 | https://www.biographic.com/feed/ |  | 8 | 8 |  |
 | Mongabay Agroforestry | land | ok | 7 | 2026-12-29 | https://news.mongabay.com/feed/?post_type=post&topic=agroforestry |  | 7 | 7 |  |
-| Regeneration International | land | old headlines | 8 | 2026-12-31 |  | https://regenerationinternational.org/feed/ has no usable items | 8 | 8 |  |
+| Regeneration International | land | ok | 8 | 2026-12-31 | https://regenerationinternational.org/feed/ |  | 8 | 8 |  |
 | Agenda Gotsch | land | picked by hand | 1 | 2026-11-02 |  | https://agendagotsch.com/en/feed/ has no usable items | 1 | 1 |  |
 | Balkan Ecology Project | land | picked by hand | 0 |  |  | https://balkanecologyproject.blogspot.com/feeds/posts/default?alt=rss has no usable items | 1 | 1 |  |
 | Propagate | land | picked by hand | 0 |  |  | https://www.propagateag.com/blog?format=rss has no usable items | 1 | 1 |  |
@@ -33,17 +33,17 @@ Last run: 2027-01-02 05:05 UTC, 496 headlines.
 | Bioneers | land | ok | 3 | 2026-12-20 | https://bioneers.org/feed/ |  | 3 | 3 |  |
 | Low-tech Magazine | tech | picked by hand | 2 | 2026-09-24 |  | https://solar.lowtechmagazine.com/posts/index.xml has no usable items | 3 | 3 |  |
 | Home Assistant | tech | ok | 9 | 2026-12-23 | https://www.home-assistant.io/atom.xml |  | 9 | 9 |  |
-| Home Assistant community | tech | old headlines | 7 | 2026-12-31 |  | https://community.home-assistant.io/tag/mcp.rss answered 403; https://community.home-assistant.io/tag/llm.rss answered 403 | 7 | 7 |  |
+| Home Assistant community | tech | ok | 7 | 2026-12-31 | https://community.home-assistant.io/tag/mcp.rss https://community.home-assistant.io/tag/llm.rss |  | 7 | 7 |  |
 | Frenck | tech | picked by hand | 0 |  |  | https://frenck.dev/rss/ has no usable items | 0 | 0 |  |
 | SmartHomeScene | tech | ok | 3 | 2026-12-21 | https://smarthomescene.com/feed/ |  | 3 | 3 |  |
 | Simon Willison | tech | ok | 8 | 2027-01-01 | https://simonwillison.net/atom/entries/ |  | 8 | 8 |  |
 | Quanta Magazine | tech | ok | 5 | 2026-12-23 | https://www.quantamagazine.org/feed/ |  | 5 | 5 |  |
-| CLOT Magazine | tech | old headlines | 10 | 2026-12-22 |  | https://clotmag.com/feed: ConnectTimeout | 10 | 10 |  |
+| CLOT Magazine | tech | ok | 10 | 2026-12-22 | https://clotmag.com/feed |  | 10 | 10 |  |
 | Ars Electronica | tech | ok | 5 | 2026-12-23 | https://ars.electronica.art/aeblog/en/feed/ |  | 5 | 5 |  |
 | IEEE Spectrum | tech | ok | 10 | 2027-01-01 | https://spectrum.ieee.org/feeds/feed.rss |  | 10 | 10 |  |
 | Hackaday | tech | ok | 7 | 2027-01-02 | https://hackaday.com/blog/feed/ |  | 7 | 7 |  |
 | Canary Media | tech | ok | 10 | 2026-12-31 | https://www.canarymedia.com/rss.rss |  | 10 | 10 |  |
-| Anthropocene Magazine | tech | old headlines | 10 | 2026-12-24 |  | https://www.anthropocenemagazine.org/feed/ answered 202 | 10 | 10 |  |
+| Anthropocene Magazine | tech | ok | 10 | 2026-12-24 | https://www.anthropocenemagazine.org/feed/ |  | 10 | 10 |  |
 | Reasons to be Cheerful | hopeful | ok | 10 | 2027-01-01 | https://reasonstobecheerful.world/feed/ |  | 10 | 10 |  |
 | Noema | hopeful | ok | 10 | 2026-12-17 | https://www.noemamag.com/feed/ |  | 10 | 10 |  |
 | Aeon | hopeful | ok | 10 | 2026-12-24 | https://aeon.co/feed.rss |  | 10 | 10 |  |
@@ -53,11 +53,11 @@ Last run: 2027-01-02 05:05 UTC, 496 headlines.
 | SOLARPUNKS | hopeful | ok | 2 | 2026-10-19 | https://solarpunks.net/rss |  | 1 | 2 |  |
 | Rest of World | tech | ok | 10 | 2026-12-30 | https://restofworld.org/feed/latest/ |  | 10 | 10 |  |
 | The Conversation | world | ok | 10 | 2026-12-30 | https://theconversation.com/global/articles.atom |  | 10 | 10 |  |
-| Al Jazeera | world | ok | 2 | 2027-01-02 | https://www.aljazeera.com/xml/rss/all.xml |  | 2 | 2 |  |
+| Al Jazeera | world | ok | 1 | 2027-01-02 | https://www.aljazeera.com/xml/rss/all.xml |  | 1 | 1 |  |
 | The Diplomat | world | ok | 10 | 2027-01-01 | https://thediplomat.com/feed/ |  | 10 | 10 |  |
 | Crisis Group | world | ok | 10 | 2026-12-26 | https://www.crisisgroup.org/rss.xml |  | 9 | 10 |  |
-| Global Voices | world | ok | 7 | 2027-01-01 | https://globalvoices.org/feed/ |  | 7 | 7 |  |
-| BBC World | world | ok | 2 | 2027-01-01 | https://feeds.bbci.co.uk/news/world/rss.xml |  | 2 | 2 |  |
+| Global Voices | world | ok | 8 | 2027-01-02 | https://globalvoices.org/feed/ |  | 8 | 8 |  |
+| BBC World | world | ok | 3 | 2027-01-02 | https://feeds.bbci.co.uk/news/world/rss.xml |  | 3 | 3 |  |
 | The Guardian | world | ok | 3 | 2027-01-02 | https://www.theguardian.com/world/rss |  | 3 | 3 |  |
 | Geopolitical Monitor | world | ok | 10 | 2026-12-31 | https://www.geopoliticalmonitor.com/feed/ |  | 8 | 8 | 2 |
 | Engelsberg Ideas | world | ok | 10 | 2026-12-31 | https://engelsbergideas.com/feed/ |  | 10 | 10 |  |
@@ -74,11 +74,11 @@ Last run: 2027-01-02 05:05 UTC, 496 headlines.
 | Policy Options | world | ok | 8 | 2026-12-14 | https://policyoptions.irpp.org/feed/ |  | 8 | 8 |  |
 | The Conversation Canada | world | ok | 10 | 2026-12-23 | https://theconversation.com/ca/politics/articles.atom |  | 9 | 9 |  |
 | Global News | world | ok | 2 | 2027-01-01 | https://globalnews.ca/politics/feed/ |  | 2 | 2 |  |
-| C.D. Howe Institute | world | old headlines | 3 | 2026-12-23 |  | https://cdhowe.org/feed/ has no usable items | 3 | 3 |  |
+| C.D. Howe Institute | world | ok | 3 | 2026-12-23 | https://cdhowe.org/feed/ |  | 3 | 3 |  |
 | Portugal Resident | world | ok | 10 | 2027-01-01 | https://www.portugalresident.com/tag/immigration/feed/ https://www.portugalresident.com/tag/nationality/feed/ https://www.portugalresident.com/category/politics/feed/ https://www.portugalresident.com/tag/housing/feed/ https://www.portugalresident.com/tag/porto/feed/ |  | 10 | 10 |  |
-| ECO News | world | old headlines | 8 | 2026-12-30 |  | https://econews.pt/feed/ has no usable items | 8 | 8 |  |
+| ECO News | world | ok | 8 | 2026-12-30 | https://econews.pt/feed/ |  | 8 | 8 |  |
 | ECO | world | ok | 5 | 2026-12-30 | https://eco.sapo.pt/topico/habitacao/feed/ |  | 4 | 4 | 1 |
-| Portugal Ferroviário | world | old headlines | 9 | 2026-12-24 |  | https://portugalferroviario.net/feed/ has no usable items | 9 | 9 |  |
+| Portugal Ferroviário | world | ok | 9 | 2026-12-24 | https://portugalferroviario.net/feed/ |  | 9 | 9 |  |
 | Shifter | world | ok | 5 | 2026-12-29 | https://shifter.pt/feed/ |  | 5 | 5 |  |
 | Our World in Data | world | ok | 10 | 2026-12-19 | https://ourworldindata.org/atom-data-insights.xml |  | 10 | 10 |  |
 | FlowingData | world | ok | 9 | 2026-12-31 | https://flowingdata.com/feed |  | 9 | 9 |  |
@@ -88,6 +88,6 @@ Last run: 2027-01-02 05:05 UTC, 496 headlines.
 | Make: | architecture | picked by hand | 0 |  |  |  | 0 | 0 |  |
 | Canadian Woodworking | architecture | picked by hand | 0 |  |  |  | 0 | 0 |  |
 | Anthropic | tech | picked by hand | 0 |  |  |  | 1 | 1 |  |
-| Meta Zero | land | picked by hand | 0 |  |  |  | 0 | 0 |  |
+| Meta Zero | land | picked by hand | 0 |  |  |  | 1 | 1 |  |
 | 45 Graus | land | picked by hand | 0 |  |  |  | 0 | 0 |  |
 | Agricultar | land | picked by hand | 0 |  |  |  | 0 | 0 |  |
