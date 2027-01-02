@@ -13,7 +13,9 @@ import android.content.pm.ServiceInfo
 import android.graphics.drawable.Icon
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
+import android.media.AudioFormat
 import android.media.AudioManager
+import android.media.AudioTrack
 import android.media.MediaMetadata
 import android.media.session.MediaSession
 import android.media.session.PlaybackState
@@ -44,6 +46,7 @@ class Listen : Service() {
         override fun onReceive(ctx: Context, intent: Intent) = pause()
     }
     private var voice: TextToSpeech? = null
+    private var silence: AudioTrack? = null
     private var ready = false
     private var session: MediaSession? = null
     private var track = Track(emptyList(), 15.0)
@@ -151,11 +154,22 @@ class Listen : Service() {
         if (getSystemService(AudioManager::class.java).requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return tell()
         playing = true
         yielded = false
+        claim()
         main.removeCallbacks(close)
         speak()
         tell()
         main.removeCallbacks(tick)
         main.postDelayed(tick, TICK)
+    }
+
+    /** The voice sounds from an app of its own. Android sends the keys of a headset to the app that sounded last, so this one plays a moment of silence. */
+    private fun claim() {
+        runCatching {
+            silence?.release()
+            val quiet = ShortArray(4000)   // half a second
+            silence = AudioTrack.Builder().setAudioAttributes(sound).setTransferMode(AudioTrack.MODE_STATIC).setBufferSizeInBytes(quiet.size * 2)
+                .setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(8000).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build()).build().apply { write(quiet, 0, quiet.size); play() }
+        }.onFailure { Log.w("Feed", "silence", it) }
     }
 
     private fun pause() {
@@ -281,6 +295,7 @@ class Listen : Service() {
         now = null
         voice?.run { stop(); shutdown() }
         voice = null
+        silence?.release()
         getSystemService(AudioManager::class.java).abandonAudioFocusRequest(focus)
         if (session != null) unregisterReceiver(unplugged)
         session?.release()
