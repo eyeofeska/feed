@@ -107,15 +107,23 @@ class RefreshJob : JobService() {
             }
             Render.all(ctx, top = Store.look(ctx) { it.plan != before })   // a new day starts at its top
 
-            val shown = Store.look(ctx) { s -> (s.day + s.saved + Render.TOPICS.flatMap { Logic.tab(it.id, s.day, feed, s.votes, s.undo, now) }).filter { it.pic }.distinctBy { it.key } }
-            val pool = Executors.newFixedThreadPool(6)
-            shown.forEach { x -> pool.execute { Net.loadThumb(ctx, x) } }
-            pool.shutdown()
-            pool.awaitTermination(90, TimeUnit.SECONDS)
+            val shown = pictures(ctx)
             val used = shown.map { Net.thumb(ctx, it).name }.toSet()
             Net.keep(ctx, Store.look(ctx) { it.saved })
             val old = System.currentTimeMillis() - 4 * 86400_000L
             ctx.cacheDir.listFiles()?.filter { it.isFile && it.name !in used && it.lastModified() < old }?.forEach { it.delete() }
+        }
+
+        /** Loads the small pictures of all that the tabs show. */
+        fun pictures(ctx: Context): List<Story> {
+            val now = System.currentTimeMillis() / 1000
+            val feed = Store.feed(ctx)
+            val shown = Store.look(ctx) { s -> (s.day + s.saved + Render.TOPICS.flatMap { Logic.tab(it.id, s.day, feed, s.votes, s.undo, now, if (it.id == s.tab) s.more else 0) }).filter { it.pic }.distinctBy { it.key } }
+            val pool = Executors.newFixedThreadPool(6)
+            shown.forEach { x -> pool.execute { Net.loadThumb(ctx, x) } }
+            pool.shutdown()
+            pool.awaitTermination(90, TimeUnit.SECONDS)
+            return shown
         }
 
         /** A new list makes a new 12, in which the best of the old may stay while they are on the list. The same list fills the places of what was voted down. */
@@ -128,6 +136,7 @@ class RefreshJob : JobService() {
                 s.past = (s.day.map { it.url } + s.past).distinct().take(120)
                 s.plan = plan
                 if (s.tab != SAVED) s.open = null
+                s.briefs = null
             }
             s.undo = null
             s.picksAt = picks?.at ?: 0

@@ -2,8 +2,29 @@
     <string name="app">Feed</string>
     <string name="about">Stories worth your time, in place of Discover</string>
     <string name="tab_today">Today</string>
-    <string name="briefing">The world today</string>
+    <string name="briefing">Today\'s briefing</string>
     <string name="no_briefing">No briefing yet today. It comes with the morning list.</string>
+    <plurals name="length"><item quantity="one">%1$d story, %2$d min</item><item quantity="other">%1$d stories, %2$d min</item></plurals>
+    <plurals name="stories"><item quantity="one">%1$d story</item><item quantity="other">%1$d stories</item></plurals>
+    <string name="list_of">Claude\'s list: %1$s</string>
+    <string name="checked">Checked %1$s</string>
+    <string name="listen">Read the briefing aloud</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="back">15 seconds back</string>
+    <string name="ahead">15 seconds ahead</string>
+    <string name="previous">Previous story</string>
+    <string name="close">Close the player</string>
+    <string name="part">Go to story %1$d</string>
+    <string name="playing">%1$d of %2$d: %3$s</string>
+    <string name="next">Next story</string>
+    <string name="no_voice">No voice found. Check Text-to-speech in the phone\'s settings.</string>
+    <string name="new_mark">New</string>
+    <string name="more">Show 10 more</string>
+    <string name="share_story">Share this story</string>
+    <string name="why_one">Just this one</string>
+    <string name="why_source">Less from %1$s</string>
+    <string name="why_topic">Less on this topic</string>
     <string name="watch">Watch:</string>
     <string name="short_only">Short summary only</string>
     <string name="you">For you</string>
@@ -51,6 +72,12 @@
     <string name="share">Share my votes</string>
     <string name="share_help">Votes stay on this phone. Share them with Claude now and then to retune the daily list.</string>
     <string name="votes_head">My Feed votes, newest first (+ up, - down)</string>
+    <string name="backup">Back up votes and saved stories</string>
+    <string name="restore">Restore from a backup</string>
+    <string name="backup_help">Both live only on this phone. A backup is one file, and restoring adds what is missing here.</string>
+    <string name="backed_up">Backup saved</string>
+    <string name="restored">Restored: %1$d votes, %2$d saved stories</string>
+    <string name="no_backup">That file could not be used</string>
     <string name="never">Not updated yet</string>
     <string name="updated">Updated: %1$s</string>
     <string name="by_claude">Claude\'s list: %1$s</string>
