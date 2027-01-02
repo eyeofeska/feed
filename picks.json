@@ -3,54 +3,36 @@
  "at": 1798827270,
  "today": [
   {
-   "title": "Ukraine war spills outward while the front line barely moves",
+   "title": "AI breaks a rule that computer science had built on",
    "points": [
-    "Since November, Russian missiles and a drone have come down in Poland, and drones have struck three merchant ships off Romania.",
-    "Ukraine reaches far too: its sea drones sank a Russian warship in Benghazi in November, about 2,400 km from the front, says ECFR.",
-    "Finland shot down a Russian cruise missile on 23 December. Putin blamed a technical malfunction.",
-    "Bigger picture: Geopolitical Monitor argues the stalemate is real but unstable, since the war widens faster than diplomacy responds."
+    "A hypothesis from the late 1990s said that one famous logic puzzle, 3SAT, can't be solved much faster than by trying every option.",
+    "In October 2026 OpenAI and Anthropic each presented faster methods. OpenAI's turns the puzzle into a calculation with matrices.",
+    "Hundreds of results lean on that hypothesis, so many proofs that a problem must stay hard are now in doubt.",
+    "Two limits: the famous P versus NP question stays open, and no immediate security risk has been seen.",
+    "Bigger picture: one researcher says the AI's way of combining known techniques is the part that feels inhuman."
    ],
-   "watch": "Whether NATO allies take up Poland's request to consider shooting down Russian missiles over Ukraine itself.",
+   "watch": "Whether orthogonal vectors, the last of four pillars of this kind, also falls. One expert would wait a year or two before building anew.",
    "sources": [
     {
-     "name": "Geopolitical Monitor",
-     "url": "https://www.geopoliticalmonitor.com/the-ukraine-war-is-spreading-faster-than-diplomacy-can-follow/"
-    },
-    {
-     "name": "ECFR",
-     "url": "https://ecfr.eu/article/systems-over-strongmen-why-europe-must-fill-libyas-diplomatic-vacuum/"
-    },
-    {
-     "name": "BBC World",
-     "url": "https://www.bbc.co.uk/news/videos/cwj0092nq370o?at_medium=RSS&at_campaign=rss"
+     "name": "Quanta Magazine",
+     "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/"
     }
    ]
   },
   {
-   "title": "US strikes on Cuba meet wide opposition at home",
+   "title": "Europe and India open their markets, but factories are the real test",
    "points": [
-    "A Washington Post poll found 58% of Americans against the 28 December strikes and 27% for them, a worse start than the Iran war had.",
-    "Washington cites a drone threat. Havana denies having offensive weapons, and analysts say little public evidence has been shown.",
-    "Cuba's economy was already in decline under US sanctions, while support from Russia and Venezuela shrank.",
-    "Bigger picture: an Atlantic Council author points to Haiti, where a leader's forced exit in 2004 opened two decades of turmoil."
+    "The trade deal signed on 16 December 2026 cuts tariffs on both sides.",
+    "ECFR argues that much of India's market is only within reach for firms that produce there, and Europeans hesitate to do so.",
+    "Investment protection is thin: older cover ends for up to five EU states in March 2027, and the deal offers no replacement.",
+    "In a survey, firms ranked rules and customs above tariffs. Volkswagen is still fighting a $1.2 billion customs bill.",
+    "Claude's reading: when tariffs fall, courts, customs and paperwork become the barriers that decide where factories go."
    ],
-   "watch": "Whether the US build-up around Cuba leads to raids, as it did in Venezuela before Maduro's capture in January 2026.",
+   "watch": "The deal is expected to take effect by mid-2027. A separate investment pact needs every EU member to ratify it.",
    "sources": [
     {
-     "name": "Responsible Statecraft",
-     "url": "https://responsiblestatecraft.org/cuba-attacks-polling/"
-    },
-    {
-     "name": "Engelsberg Ideas",
-     "url": "https://engelsbergideas.com/notebook/how-far-will-trump-go-in-cuba/"
-    },
-    {
-     "name": "The Conversation",
-     "url": "https://theconversation.com/why-has-the-us-attacked-cuba-and-what-could-happen-next-299638"
-    },
-    {
-     "name": "Atlantic Council",
-     "url": "https://www.atlanticcouncil.org/dispatches/the-real-national-security-threat-from-cuba-isnt-drones-its-societal-collapse/"
+     "name": "ECFR",
+     "url": "https://ecfr.eu/article/factory-setting-how-the-eu-can-make-its-india-deal-work/"
     }
    ]
   },
@@ -71,78 +53,67 @@
    ]
   },
   {
-   "title": "US lifts tariffs on Canadian cars to 35%",
+   "title": "Solar cells on a car begin to add real distance",
    "points": [
-    "The rate on Canadian cars and core parts rises from 25%. The White House had threatened to double it.",
-    "Goods that qualify under the North American trade pact pay only on the share of their value made outside the US.",
-    "Canada's prime minister Mark Carney says the move directly violates that pact. Washington cites the security of its car industry.",
-    "Claude's reading: a rule that taxes only non-US content rewards moving parts production into the US, even within a free trade area."
+    "Chinese researchers stacked perovskite cells on silicon, so that each layer catches a different part of the sunlight.",
+    "An additive reduced defects in the perovskite, whose weak point has been stability. The work appeared in Nature.",
+    "On a car in Inner Mongolia, a small module kept up to 90.2% of its efficiency after 202 days of snow, rain, dust and shaking.",
+    "Panels on roof, bonnet and doors could add about 15 km a day for a car and 20 km for an SUV. That is a simulation, and no cost is given."
    ],
-   "watch": "Canada's answer: Carney promises \"appropriate actions\" once the new tariffs are in force.",
+   "watch": null,
    "sources": [
     {
-     "name": "The Guardian",
-     "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts"
+     "name": "Anthropocene Magazine",
+     "url": "https://www.anthropocenemagazine.org/2026/12/the-solar-car-was-an-appealing-idea-now-its-a-plausible-one/?utm_source=rss&utm_medium=rss&utm_campaign=solar-panels-on-ev-range"
     }
    ]
   },
   {
-   "title": "Taiwan enters 2027 with its will to fight under debate",
+   "title": "Georgia protects the Black Sea sturgeon's last natural nursery",
    "points": [
-    "A US admiral told Congress in 2021 that China might move on Taiwan within six years, which makes 2027 a much-watched year.",
-    "Taiwan's opposition majority has cut, frozen or stalled defence budgets since 2024, feeding doubts in Washington.",
-    "An analysis of surveys from 2024 to 2026 disagrees: it finds resolve strongest among those who see Taiwan simply as a country.",
-    "Bigger picture: an Atlantic Council author says softer US words on Taiwan may sway Beijing more than the strikes on Cuba."
+    "A 554-hectare reserve on the Rioni river took effect on 1 January 2027, after parliament approved it in May 2026.",
+    "Officials call it the last known river of the Black Sea basin where critically endangered sturgeon still spawn naturally.",
+    "The law now bans taking resources from the area. Gravel dug from the riverbed and poaching are the main threats.",
+    "Researchers caught 117 young sturgeon in October 2026. That shows breeding, and is no proof of recovery."
    ],
-   "watch": "Whether Taiwan's divided legislature passes the defence money that the government calls essential.",
+   "watch": "The management plan for the reserve, which the Agency of Protected Areas has yet to present.",
    "sources": [
     {
-     "name": "Atlantic Council",
-     "url": "https://www.atlanticcouncil.org/dispatches/the-cuba-strikes-wont-change-chinas-approach-to-taiwan-but-trumps-words-might/"
-    },
-    {
-     "name": "The Diplomat",
-     "url": "https://thediplomat.com/2027/01/dont-be-fooled-by-political-gridlock-taiwanese-will-fight-for-taiwan/"
+     "name": "Mongabay",
+     "url": "https://news.mongabay.com/short-article/2027/01/black-sea-sturgeon-win-protection-for-spawning-grounds-in-georgia-river/"
     }
    ]
   },
   {
-   "title": "Lebanon's old order loosens as UN peacekeepers prepare to go",
+   "title": "Who holds an AI's memory of you becomes a question of power",
    "points": [
-    "The UN Security Council has voted to end its peacekeeping mission in Lebanon, as Israel wished.",
-    "Israel has resumed strikes around Beirut after six months, aiming at Hezbollah's military leadership.",
-    "Nabih Berri, parliament speaker and Hezbollah's partner for decades, now sides with a government that wants the group disarmed.",
-    "Claude's reading: Hezbollah is losing political cover at home just as the outside force between it and Israel departs."
+    "Assistants now join what banks, doctors and employers each knew separately, and can act on it. That makes them hard to leave.",
+    "In a study of 80 ChatGPT users, the system itself had created 96% of 2,050 stored memories. Half held psychological insights.",
+    "Countries depend too: in June 2026 a US order led Anthropic to cut users off from one of its models for over two weeks.",
+    "The author wants memories that can move between providers, and a real right to leave. The studies do not prove manipulation.",
+    "Bigger picture: the essay sees control over memory as a new layer of the AI race, beside chips and energy."
    ],
-   "watch": "Whether Lebanon's government can go on disarming Hezbollah while Israel keeps striking and the UN force leaves.",
+   "watch": null,
    "sources": [
     {
-     "name": "Responsible Statecraft",
-     "url": "https://responsiblestatecraft.org/us-israel-lebanon-agreement/"
-    },
-    {
-     "name": "New Lines",
-     "url": "https://newlinesmag.com/argument/nabih-berris-break-with-hezbollah/"
+     "name": "Geopolitical Monitor",
+     "url": "https://www.geopoliticalmonitor.com/the-geopolitics-of-artificial-intelligence-memory-power-and-sovereignty/"
     }
    ]
   },
   {
-   "title": "A new Congress and a 2028 race reshape US foreign policy",
+   "title": "Small loans help businesses in Congo's forest region to grow",
    "points": [
-    "Democrats won November's midterms, so the White House faces a changed Congress in 2027.",
-    "The president's war powers are set to be a central fight, along with AI, living costs and corruption.",
-    "Inside the administration, Vice President Vance stands for restraint. Secretary of State Rubio has long sought regime change in Cuba.",
-    "Bigger picture: Responsible Statecraft reads the Cuba strikes as part of a contest between the two over the 2028 nomination."
+    "Around Yangambi, 93 entrepreneurs get financial training first and then a link to a lender, with a partner sometimes as guarantor.",
+    "A group of 150 acacia growers borrowed $2,600 for a chainsaw, a boat and shared costs. They sell charcoal from planted trees.",
+    "Another group borrowed $3,500 for a motor tricycle and repaid it in 8 months instead of 12.",
+    "The limits: some loans were repaid late, no single model suits everyone, and the businesses still need partners to get credit."
    ],
-   "watch": "Whether the new Congress moves to limit the president's power to wage war after the strikes on Cuba.",
+   "watch": "Whether these groups can borrow without a guarantor, which is the stated goal and has not been reached.",
    "sources": [
     {
-     "name": "Al Jazeera",
-     "url": "https://www.aljazeera.com/news/2027/1/1/lame-duck-trump-and-a-democrat-congress-what-to-watch-in-2027-us-politics?traffic_source=rss"
-    },
-    {
-     "name": "Responsible Statecraft",
-     "url": "https://responsiblestatecraft.org/rubio-vance-2028-war/"
+     "name": "Forests News",
+     "url": "https://www.forestsnews.org/165890/microcredit-rural-businesses-yangambi-drc"
     }
    ]
   }
