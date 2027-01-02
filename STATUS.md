@@ -1,6 +1,6 @@
 # Status
 
-Last run: 2027-01-01 21:50 UTC, 432 headlines.
+Last run: 2027-01-02 01:18 UTC, 495 headlines.
 
 | Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts | Locked |
 |---|---|---|---|---|---|---|---|---|---|
@@ -32,16 +32,16 @@ Last run: 2027-01-01 21:50 UTC, 432 headlines.
 | Shades of Green Permaculture | land | only lessons | 2 | 2026-11-09 |  | https://shadesofgreenpermaculture.com/feed/ has no usable items | 2 | 2 |  |
 | Bioneers | land | ok | 3 | 2026-12-20 | https://bioneers.org/feed/ |  | 3 | 3 |  |
 | Low-tech Magazine | tech | only lessons | 2 | 2026-09-24 |  | https://solar.lowtechmagazine.com/posts/index.xml has no usable items | 3 | 3 |  |
-| Home Assistant | tech | ok | 10 | 2026-12-23 | https://www.home-assistant.io/atom.xml |  | 10 | 10 |  |
+| Home Assistant | tech | ok | 9 | 2026-12-23 | https://www.home-assistant.io/atom.xml |  | 9 | 9 |  |
 | Home Assistant community | tech | ok | 7 | 2026-12-31 | https://community.home-assistant.io/tag/mcp.rss https://community.home-assistant.io/tag/llm.rss |  | 7 | 7 |  |
 | Frenck | tech | only lessons | 0 |  |  | https://frenck.dev/rss/ has no usable items | 0 | 0 |  |
 | SmartHomeScene | tech | ok | 3 | 2026-12-21 | https://smarthomescene.com/feed/ |  | 3 | 3 |  |
-| Simon Willison | tech | ok | 7 | 2026-12-29 | https://simonwillison.net/atom/entries/ |  | 7 | 7 |  |
+| Simon Willison | tech | ok | 8 | 2027-01-01 | https://simonwillison.net/atom/entries/ |  | 8 | 8 |  |
 | Quanta Magazine | tech | ok | 5 | 2026-12-23 | https://www.quantamagazine.org/feed/ |  | 5 | 5 |  |
 | CLOT Magazine | tech | ok | 10 | 2026-12-22 | https://clotmag.com/feed |  | 10 | 10 |  |
 | Ars Electronica | tech | ok | 5 | 2026-12-23 | https://ars.electronica.art/aeblog/en/feed/ |  | 5 | 5 |  |
 | IEEE Spectrum | tech | ok | 10 | 2026-12-31 | https://spectrum.ieee.org/feeds/feed.rss |  | 10 | 10 |  |
-| Hackaday | tech | ok | 7 | 2027-01-01 | https://hackaday.com/blog/feed/ |  | 7 | 7 |  |
+| Hackaday | tech | ok | 7 | 2027-01-02 | https://hackaday.com/blog/feed/ |  | 7 | 7 |  |
 | Canary Media | tech | ok | 10 | 2026-12-31 | https://www.canarymedia.com/rss.rss |  | 10 | 10 |  |
 | Anthropocene Magazine | tech | ok | 10 | 2026-12-24 | https://www.anthropocenemagazine.org/feed/ |  | 10 | 10 |  |
 | Reasons to be Cheerful | hopeful | ok | 10 | 2027-01-01 | https://reasonstobecheerful.world/feed/ |  | 10 | 10 |  |
@@ -53,7 +53,7 @@ Last run: 2027-01-01 21:50 UTC, 432 headlines.
 | SOLARPUNKS | hopeful | ok | 2 | 2026-10-19 | https://solarpunks.net/rss |  | 1 | 2 |  |
 | Rest of World | tech | ok | 10 | 2026-12-30 | https://restofworld.org/feed/latest/ |  | 10 | 10 |  |
 | The Conversation | world | ok | 10 | 2026-12-30 | https://theconversation.com/global/articles.atom |  | 10 | 10 |  |
-| Al Jazeera | world | ok | 1 | 2027-01-01 | https://www.aljazeera.com/xml/rss/all.xml |  | 1 | 1 |  |
+| Al Jazeera | world | ok | 2 | 2027-01-02 | https://www.aljazeera.com/xml/rss/all.xml |  | 2 | 2 |  |
 | The Diplomat | world | ok | 10 | 2027-01-01 | https://thediplomat.com/feed/ |  | 10 | 10 |  |
 | Crisis Group | world | ok | 10 | 2026-12-26 | https://www.crisisgroup.org/rss.xml |  | 9 | 10 |  |
 | Global Voices | world | ok | 7 | 2027-01-01 | https://globalvoices.org/feed/ |  | 7 | 7 |  |
@@ -66,10 +66,20 @@ Last run: 2027-01-01 21:50 UTC, 432 headlines.
 | War on the Rocks | world | ok | 10 | 2027-01-01 | https://warontherocks.com/feed/ |  | 9 | 9 | 1 |
 | New Lines | world | ok | 8 | 2026-12-29 | https://newlinesmag.com/feed/ |  | 8 | 8 |  |
 | Phenomenal World | world | ok | 10 | 2026-12-23 | https://www.phenomenalworld.org/feed/ |  | 10 | 10 |  |
-| Responsible Statecraft | world | ok | 10 | 2027-01-01 | https://responsiblestatecraft.org/feeds/feed.rss |  | 10 | 10 |  |
-| Atlantic Council | world | ok | 10 | 2026-12-31 | https://www.atlanticcouncil.org/feed/ |  | 10 | 10 |  |
+| Responsible Statecraft | world | ok | 10 | 2027-01-02 | https://responsiblestatecraft.org/feeds/feed.rss |  | 10 | 10 |  |
+| Atlantic Council | world | ok | 10 | 2027-01-02 | https://www.atlanticcouncil.org/feed/ |  | 10 | 10 |  |
 | Lowy Interpreter | world | ok | 10 | 2026-12-18 | https://www.lowyinstitute.org/the-interpreter/rss.xml |  | 10 | 10 |  |
 | African Arguments | world | ok | 10 | 2027-01-01 | https://africanarguments.org/feed/ |  | 10 | 10 |  |
+| Policy Magazine | world | ok | 4 | 2026-12-31 | https://www.policymagazine.ca/feed/ |  | 4 | 4 |  |
+| Policy Options | world | ok | 8 | 2026-12-14 | https://policyoptions.irpp.org/feed/ |  | 8 | 8 |  |
+| The Conversation Canada | world | ok | 10 | 2026-12-23 | https://theconversation.com/ca/politics/articles.atom |  | 9 | 9 |  |
+| Global News | world | ok | 2 | 2027-01-01 | https://globalnews.ca/politics/feed/ |  | 2 | 2 |  |
+| C.D. Howe Institute | world | ok | 3 | 2026-12-23 | https://cdhowe.org/feed/ |  | 3 | 3 |  |
+| Portugal Resident | world | ok | 10 | 2027-01-01 | https://www.portugalresident.com/tag/immigration/feed/ https://www.portugalresident.com/tag/nationality/feed/ https://www.portugalresident.com/category/politics/feed/ https://www.portugalresident.com/tag/housing/feed/ https://www.portugalresident.com/tag/porto/feed/ |  | 10 | 10 |  |
+| ECO News | world | ok | 8 | 2026-12-30 | https://econews.pt/feed/ |  | 8 | 8 |  |
+| ECO | world | ok | 5 | 2026-12-30 | https://eco.sapo.pt/topico/habitacao/feed/ |  | 4 | 4 | 1 |
+| Portugal Ferroviário | world | ok | 9 | 2026-12-24 | https://portugalferroviario.net/feed/ |  | 9 | 9 |  |
+| Shifter | world | ok | 5 | 2026-12-29 | https://shifter.pt/feed/ |  | 5 | 5 |  |
 | Our World in Data | world | ok | 10 | 2026-12-19 | https://ourworldindata.org/atom-data-insights.xml |  | 10 | 10 |  |
 | FlowingData | world | ok | 9 | 2026-12-31 | https://flowingdata.com/feed |  | 9 | 9 |  |
 | The Pudding | world | ok | 2 | 2026-12-07 | https://pudding.cool/feed/index.xml |  | 2 | 2 |  |
