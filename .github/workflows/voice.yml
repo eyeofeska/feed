@@ -1,0 +1,72 @@
+# Records the daily briefing. A copy of this file on branch picks starts it with each new list; the schedule here catches a list that was missed.
+name: Record the briefing
+
+on:
+  push:
+    branches: [main, picks]
+    paths: [picks.json, voice.py, .github/workflows/voice.yml]
+  schedule:
+    - cron: "37 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voice
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name == 'picks' && 'main' || github.ref }}   # the list's branch has no voice.py
+      - name: Get the list and the last recording
+        id: last
+        run: |
+          git fetch -q --depth 1 origin picks && git show FETCH_HEAD:picks.json > picks.json
+          mkdir -p out
+          if git fetch -q --depth 1 origin voice; then git archive FETCH_HEAD | tar -x -C out; fi
+          cp out/voice.json last.json 2>/dev/null || true
+          same=$(python3 -c "
+          import json, os
+          at = json.load(open('picks.json'))['at']
+          print(os.path.exists('last.json') and json.load(open('last.json')).get('of') == [at, os.popen('git hash-object picks.json voice.py').read()])")
+          echo "same=$same" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.last.outputs.same != 'True'
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        if: steps.last.outputs.same != 'True'
+        with:
+          path: model
+          key: kokoro-v1.0-int8
+      - name: Record
+        if: steps.last.outputs.same != 'True'
+        run: |
+          pip install -q kokoro-onnx==0.7.0 soundfile==0.14.0
+          mkdir -p model
+          url=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f model/m.onnx ] || curl -sSfL --retry 3 -o model/m.onnx $url/kokoro-v1.0.int8.onnx
+          [ -f model/v.bin ] || curl -sSfL --retry 3 -o model/v.bin $url/voices-v1.0.bin
+          printf '%s\n' "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb  model/m.onnx" "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  model/v.bin" | sha256sum -c
+          python voice.py picks.json model/m.onnx model/v.bin out last.json
+          python3 -c "
+          import json, os
+          d = json.load(open('out/voice.json'))
+          d['of'] = [d['at'], os.popen('git hash-object picks.json voice.py').read()]
+          json.dump(d, open('out/voice.json', 'w'), ensure_ascii=False)"
+      - name: Publish on branch voice, as one commit, so that old sound leaves the repository
+        if: steps.last.outputs.same != 'True'
+        run: |
+          cd out
+          rm -rf .git
+          git init -q -b voice
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Record the briefing"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voice
