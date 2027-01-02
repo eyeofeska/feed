@@ -23,15 +23,11 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
-import android.os.SystemClock
-import android.speech.tts.TextToSpeech
-import android.speech.tts.UtteranceProgressListener
 import android.util.Log
 import android.widget.Toast
-import java.util.Locale
 import kotlin.concurrent.thread
 
-/** Reads the briefing aloud with the phone's own voice, and is its player: on the widget, in the notifications, on the lock screen and for the keys of a headset. */
+/** The player of the briefing: on the widget, in the notifications, on the lock screen and for the keys of a headset. */
 class Listen : Service() {
     /** What the widget shows. */
     class Now(val track: Track, val story: Int, val title: String, val ms: Long, val playing: Boolean)
@@ -45,22 +41,17 @@ class Listen : Service() {
     private val unplugged = object : BroadcastReceiver() {
         override fun onReceive(ctx: Context, intent: Intent) = pause()
     }
-    private var voice: TextToSpeech? = null
+    private val answers = Answers({ tell() }, { finish() }, { why -> Log.w("Feed", "voice: $why"); if (voice is Recording) spare() else mute() })
+    private val awake by lazy { getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "feed:listen").apply { setReferenceCounted(false) } }
+    private var voice: Voice? = null
     private var silence: AudioTrack? = null
-    private var ready = false
     private var session: MediaSession? = null
-    private var track = Track(emptyList(), 15.0)
+    private var pieces: List<Pair<Int, String>> = emptyList()
     private var titles: List<String> = emptyList()
     private var playing = false
     private var yielded = false
-    private var go = 0            // counts the starts, so that the end of a piece that was cut off says nothing
-    private var piece = 0         // the place: this piece
-    private var letter = 0        // from this letter on
-    private var since = 0L        // when that letter was spoken, 0 while the voice has not begun
-    private var exact = false     // whether the voice tells each word. Else the place is reckoned from the time
-    private var pace = 15.0
-    private var read = 0          // letters and time of whole pieces, which give the pace of this voice
-    private var took = 0L
+    private var at = 0L           // the place while nothing is read, in ms
+    private val track get() = voice?.track
 
     override fun onBind(intent: Intent?) = null
 
@@ -69,9 +60,9 @@ class Listen : Service() {
         val fresh = session == null
         if (fresh && what != CLOSE) begin()
         show()   // due after every start, even one that ends it
-        if (what == CLOSE || track.pieces.isEmpty()) stopSelf()
+        if (what == CLOSE || voice == null) stopSelf()
         else when {
-            what.startsWith(STORY) -> { what.removePrefix(STORY).toInt().let { if (it < track.stories) seek(track.first(it) to 0) }; if (!playing) play() }
+            what.startsWith(STORY) -> { what.removePrefix(STORY).toInt().let { n -> track?.let { if (n < it.stories) seek(it.start(n)) } }; if (!playing) play() }
             fresh -> play()
             what == TOGGLE -> if (playing) pause() else play()
             what == NEXT -> next()
@@ -90,7 +81,7 @@ class Listen : Service() {
                 override fun onStop() = stopSelf()
                 override fun onSkipToNext() = next()
                 override fun onSkipToPrevious() = previous()
-                override fun onSeekTo(ms: Long) = seek(track.spot(ms))
+                override fun onSeekTo(ms: Long) = seek(ms)
                 override fun onFastForward() = skip(SKIP)
                 override fun onRewind() = skip(-SKIP)
                 override fun onCustomAction(what: String, extras: Bundle?) = skip(if (what == BACK) -SKIP else SKIP)
@@ -98,71 +89,51 @@ class Listen : Service() {
             isActive = true
         }
         registerReceiver(unplugged, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY))
-        val stories = Store.look(this) { s ->
-            pace = s.pace
-            Store.briefing(this).filter { x -> s.votes.none { it.url == x.url && it.v < 0 } }
-        }
+        val stories = Store.look(this) { s -> Store.briefing(this).filter { x -> s.votes.none { it.url == x.url && it.v < 0 } } }
+        if (stories.isEmpty()) return
         titles = stories.map { it.title }
-        track = Track(Logic.spoken(stories, getString(R.string.watch)), pace)
-        if (track.pieces.isEmpty()) return
-        Store.look(this) { s ->
-            piece = track.pieces.indexOfFirst { it.second == s.place }.coerceAtLeast(0)
-            if (track.pieces[piece].second == s.place) letter = track.word(piece, s.letter)
-        }
-        voice = TextToSpeech(this) { ok -> main.post { if (ok == TextToSpeech.SUCCESS) prepare() else mute("no engine: $ok") } }
+        pieces = Logic.spoken(stories, getString(R.string.watch))
+        val known = Store.records(this)
+        val records = titles.map { known[it] }
+        voice = Track.recorded(pieces, records)?.let { Recording(applicationContext, it, records.mapNotNull { r -> r?.file }, sound, main, answers) } ?: phone()
+        Log.i("Feed", "read by " + if (voice is Recording) "the recording" else "the phone")
+        Store.look(this) { s -> place(s.place, s.letter) }
     }
 
-    private fun prepare() {
-        val voice = voice ?: return
-        val own = Locale.getDefault()
-        val can = listOfNotNull(own.takeIf { it.language == "en" }, Locale.US, Locale.UK).any { voice.setLanguage(it) >= TextToSpeech.LANG_AVAILABLE }   // the briefing is in English
-        if (!can) return mute("no English")
-        voice.setAudioAttributes(sound)
-        voice.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-            override fun onStart(id: String) = heard(id) { n, from -> moved(n, from) }
-            override fun onRangeStart(id: String, start: Int, end: Int, frame: Int) = heard(id) { n, from -> exact = true; piece = n; letter = from + start }
-            override fun onDone(id: String) = heard(id) { n, from ->
-                if (from == 0) { read += track.pieces[n].second.length; took += SystemClock.elapsedRealtime() - since }
-                if (n == track.pieces.size - 1) finish()
-            }
-            @Deprecated("") override fun onError(id: String) = onError(id, 0)
-            override fun onError(id: String, code: Int) = heard(id) { _, _ -> mute("error $code") }
-        })
-        ready = true
-        if (playing) speak()
+    private fun phone() = PhoneVoice(applicationContext, pieces, Store.look(this) { it.pace }, sound, main, answers)
+
+    private fun place(text: String, letter: Int) {
+        val n = pieces.indexOfFirst { it.second == text }
+        at = if (n < 0) 0 else track!!.ms(n, letter.coerceIn(0, text.length))
     }
 
-    /** What the voice reports of the run that is on, on the main thread. */
-    private fun heard(id: String, then: (Int, Int) -> Unit) {
-        main.post { val (run, n, from) = id.split(":").map { it.toInt() }; if (run == go && n >= 0 && voice != null) then(n, from) }
-    }
-
-    private fun moved(n: Int, from: Int) {
-        piece = n
-        letter = from
-        since = SystemClock.elapsedRealtime()
-        exact = false
+    /** The recording does not come, so the phone's voice goes on from the same words. */
+    private fun spare() {
+        val (n, letter) = track!!.spot(ms())
+        voice?.close()
+        voice = phone()
+        at = track!!.ms(n, letter)
+        if (playing) voice?.read(at)
         tell()
     }
 
-    /** The place by now. */
-    private fun spot(): Pair<Int, Int> = if (!playing || exact || since == 0L) piece to letter
-        else piece to track.word(piece, letter + ((SystemClock.elapsedRealtime() - since) * pace / 1000).toInt())
+    private fun ms() = if (playing) voice?.ms() ?: at else at
 
     private fun play() {
-        if (track.pieces.isEmpty() || playing) return
+        if (voice == null || playing) return
         if (getSystemService(AudioManager::class.java).requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return tell()
         playing = true
         yielded = false
         claim()
+        awake.acquire(2 * 3600_000L)
         main.removeCallbacks(close)
-        speak()
+        voice?.read(at)
         tell()
         main.removeCallbacks(tick)
         main.postDelayed(tick, TICK)
     }
 
-    /** The voice sounds from an app of its own. Android sends the keys of a headset to the app that sounded last, so this one plays a moment of silence. */
+    /** The phone's voice sounds from an app of its own. Android sends the keys of a headset to the app that sounded last, so this one plays a moment of silence. */
     private fun claim() {
         runCatching {
             silence?.release()
@@ -181,10 +152,10 @@ class Listen : Service() {
     private fun halt() {
         yielded = false
         if (!playing) return
-        spot().let { piece = it.first; letter = track.word(it.first, it.second) }
+        at = ms()
         playing = false
-        go++
         voice?.stop()
+        awake.release()
         keep()
         main.postDelayed(close, 10 * 60_000L)
         tell()
@@ -193,55 +164,31 @@ class Listen : Service() {
     private val close = Runnable { stopSelf() }
 
     private fun finish() {
-        piece = 0
-        letter = 0
+        playing = false
+        at = 0
         stopSelf()
     }
 
-    private fun speak() {
-        go++
-        since = 0
-        exact = false
-        val voice = voice?.takeIf { ready } ?: return
-        voice.stop()
-        for (n in piece until track.pieces.size) {
-            val from = if (n == piece) letter else 0
-            if (n > piece) voice.playSilentUtterance(track.pause(n), TextToSpeech.QUEUE_ADD, "$go:-1:0")
-            voice.speak(track.pieces[n].second.substring(from), TextToSpeech.QUEUE_ADD, null, "$go:$n:$from")
-        }
-    }
-
-    private fun seek(to: Pair<Int, Int>) {
-        piece = to.first
-        letter = to.second
-        if (playing) speak() else keep()
+    private fun seek(to: Long) {
+        at = to.coerceIn(0, track?.length ?: 0)
+        if (playing) voice?.read(at) else keep()
         tell()
     }
 
-    private fun ms() = spot().let { track.ms(it.first, it.second) }
+    private fun skip(by: Long) = (ms() + by).let { if (it >= (track?.length ?: 0)) finish() else seek(it) }
 
-    private fun skip(by: Long) = (ms() + by).let { if (it >= track.length) finish() else seek(track.spot(it)) }
-
-    private fun next() = (track.pieces[piece].first + 1).let { if (it == track.stories) finish() else seek(track.first(it) to 0) }
+    private fun next() { track?.let { t -> (t.story(ms()) + 1).let { if (it == t.stories) finish() else seek(t.start(it)) } } }
 
     /** To the start of this story, or of the one before if this one has just begun. */
-    private fun previous() {
-        val story = track.pieces[piece].first
-        seek(track.first(if (ms() - track.ms(track.first(story), 0) > 3000) story else (story - 1).coerceAtLeast(0)) to 0)
-    }
+    private fun previous() { track?.let { t -> t.story(ms()).let { seek(t.start(if (ms() - t.start(it) > 3000) it else (it - 1).coerceAtLeast(0))) } } }
 
-    private fun mute(why: String) {
-        Log.w("Feed", "voice: $why")
+    private fun mute() {
         Toast.makeText(this, R.string.no_voice, Toast.LENGTH_LONG).show()
         stopSelf()
     }
 
-    private fun keep() = Store.edit(this) { s ->
-        val start = piece == 0 && letter == 0
-        s.place = if (start) "" else track.pieces[piece].second
-        s.letter = letter
-        if (read > 600 && took > 0) s.pace = (read * 1000.0 / took).coerceIn(8.0, 30.0)
-    }
+    /** Remembers the place by its words, which hold for any voice. */
+    private fun keep() = track?.spot(at)?.let { (n, letter) -> Store.edit(this) { it.place = if (at == 0L) "" else pieces[n].second; it.letter = letter } }
 
     private val tick = object : Runnable {
         override fun run() {
@@ -252,16 +199,19 @@ class Listen : Service() {
     }
 
     private fun draw() {
-        val story = track.pieces[piece].first
+        val track = track ?: return
+        val ms = ms()
+        val story = track.story(ms)
         val first = now == null
-        now = Now(track, story, titles[story], ms(), playing)
+        now = Now(track, story, titles[story], ms, playing)
         applicationContext.let { thread { if (first) Render.all(it) else Render.tick(it) } }
     }
 
     /** Says on the widget and in the phone's player where it is. */
     private fun tell() {
+        val track = track ?: return
         val ms = ms()
-        session?.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, titles[track.pieces[piece].first]).putString(MediaMetadata.METADATA_KEY_ARTIST, getString(R.string.briefing))
+        session?.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, titles[track.story(ms)]).putString(MediaMetadata.METADATA_KEY_ARTIST, getString(R.string.briefing))
             .putLong(MediaMetadata.METADATA_KEY_DURATION, track.length).build())
         session?.setPlaybackState(PlaybackState.Builder().setState(if (playing) PlaybackState.STATE_PLAYING else PlaybackState.STATE_PAUSED, ms, if (playing) 1f else 0f)
             .setActions(PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or PlaybackState.ACTION_STOP or PlaybackState.ACTION_SEEK_TO or
@@ -276,7 +226,7 @@ class Listen : Service() {
     private fun note(): Notification {
         getSystemService(NotificationManager::class.java).createNotificationChannel(NotificationChannel("listen", getString(R.string.listen), NotificationManager.IMPORTANCE_LOW))
         fun key(icon: Int, name: Int, what: String) = Notification.Action.Builder(Icon.createWithResource(this, icon), getString(name), tap(this, what)).build()
-        return Notification.Builder(this, "listen").setSmallIcon(R.drawable.listen).setContentTitle(track.pieces.getOrNull(piece)?.let { titles[it.first] } ?: getString(R.string.briefing))
+        return Notification.Builder(this, "listen").setSmallIcon(R.drawable.listen).setContentTitle(track?.let { titles[it.story(ms())] } ?: getString(R.string.briefing))
             .setContentText(getString(R.string.briefing)).setVisibility(Notification.VISIBILITY_PUBLIC).setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
             .addAction(key(R.drawable.previous, R.string.previous, PREVIOUS)).addAction(key(R.drawable.back, R.string.back, BACK))
             .addAction(if (playing) key(R.drawable.pause, R.string.pause, TOGGLE) else key(R.drawable.play, R.string.play, TOGGLE))
@@ -285,16 +235,14 @@ class Listen : Service() {
     }
 
     override fun onDestroy() {
-        if (track.pieces.isNotEmpty()) {
-            spot().let { piece = it.first; letter = it.second }
-            keep()
-        }
+        at = ms()
         playing = false
-        go++
+        keep()
         main.removeCallbacksAndMessages(null)
         now = null
-        voice?.run { stop(); shutdown() }
+        voice?.close()
         voice = null
+        awake.release()
         silence?.release()
         getSystemService(AudioManager::class.java).abandonAudioFocusRequest(focus)
         if (session != null) unregisterReceiver(unplugged)

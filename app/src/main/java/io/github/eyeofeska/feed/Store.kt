@@ -82,6 +82,9 @@ object Store {
         return picks?.takeIf { it.at >= now - Logic.OLD }
     }
 
+    /** The recordings of today's briefing, by title. */
+    fun records(ctx: Context): Map<String, Record> = picks(ctx)?.let { p -> runCatching { Record.read(Net.file(ctx, "voice.json").readText(), p.at) }.getOrNull() }.orEmpty()
+
     /** The stories of today's briefing. */
     @Synchronized
     fun briefing(ctx: Context): List<Story> = picks(ctx)?.let { p -> feed(ctx).associateBy { it.url }.let { known -> p.today.map { it.story(p.at, known) } } }.orEmpty()

@@ -9,6 +9,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.util.Log
 import java.util.concurrent.Executors
+import java.io.File
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 
@@ -95,6 +96,7 @@ class RefreshJob : JobService() {
             val trouble = load(ctx)
             val online = trouble == null
             runCatching { if (Net.sync(ctx, Net.PICKS, "picks.json")) Store.forget() }.onFailure { Log.w("Feed", "picks.json", it) }   // without it, votes and dates decide
+            recordings(ctx)
             val feed = Store.feed(ctx)
             val picks = Store.picks(ctx)
             val before = Store.look(ctx) { it.plan }
@@ -112,6 +114,14 @@ class RefreshJob : JobService() {
             Net.keep(ctx, Store.look(ctx) { it.saved })
             val old = System.currentTimeMillis() - 4 * 86400_000L
             ctx.cacheDir.listFiles()?.filter { it.isFile && it.name !in used && it.lastModified() < old }?.forEach { it.delete() }
+        }
+
+        /** Asks for the recordings of the briefing. Their sound is fetched ahead on Wi-Fi alone, else when it is played. */
+        fun recordings(ctx: Context) {
+            runCatching { Net.sync(ctx, Net.VOICE, "voice.json") }.onFailure { Log.w("Feed", "voice.json", it) }
+            val names = Store.records(ctx).values.map { it.file }
+            File(ctx.filesDir, "voice").listFiles()?.filter { old -> names.none { it.endsWith(old.name) } && !old.name.startsWith("part") }?.forEach { it.delete() }
+            if (!ctx.getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered) thread { names.forEach { Net.loadVoice(ctx, it) } }
         }
 
         /** Loads the small pictures of all that the tabs show. */

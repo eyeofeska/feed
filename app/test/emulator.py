@@ -219,6 +219,7 @@ def track():
 
 
 print("aloud:", player(), shell("logcat -d -s Feed:*")[-300:], track())
+check("it is the recording", "read by the recording" in shell("logcat -d -s Feed:*"))
 if player()[2]:
     was = player()
     time.sleep(4)
@@ -438,6 +439,11 @@ state = f"/data/data/{APP}/files/state.json"
 shell(f"sed -i 's/\"viaActivity\":false/\"viaActivity\":true/; s/\"past\":\\[\\]/\"past\":[\"x\"]/' {state}; kill $(pidof {APP})")
 time.sleep(2)
 print("by activity:", "viaActivity\":true" in shell(f"cat {state}"))
+shell(f"rm /data/data/{APP}/files/voice.json*; logcat -c")
+tap(id="tab_today")
+tap(says="read the briefing aloud", pause=8)
+check("without a recording, the phone's voice reads", "read by the phone" in shell("logcat -d -s Feed:*") and player()[2])
+tap(says="close the player")
 tap(id="tab_you")
 check("new stories say so", find(id="meta", text="^New", wait=5) is not None)
 shot("new")

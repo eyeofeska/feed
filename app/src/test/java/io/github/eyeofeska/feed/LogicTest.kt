@@ -236,7 +236,8 @@ class LogicTest {
     }
 
     @Test fun `the briefing as a track`() {
-        val t = Track(listOf(0 to "One two three.", 0 to "Four five.", 1 to "Six seven eight nine ten."), 10.0)
+        val pieces = listOf(0 to "One two three.", 0 to "Four five.", 1 to "Six seven eight nine ten.")
+        val t = Track.reckoned(pieces, 10.0)
         assertEquals(2, t.stories)
         assertEquals(1400L + 250 + 1000 + 900 + 2500, t.length)
         assertEquals(0 to 0, t.spot(0))
@@ -245,7 +246,18 @@ class LogicTest {
         assertEquals(2 to 21, t.spot(t.length))
         assertEquals(0 to 0, t.spot(-500))
         for (ms in 0..t.length step 100) assertTrue(t.spot(ms).let { t.ms(it.first, it.second) } <= ms)
-        assertEquals(2, t.first(1))
+        assertEquals(1, t.story(t.length))
+        val text = """{"at":7,"stories":[{"title":"A","file":"v/0a.ogg","ms":5000,"starts":[0,2000]},{"title":"B","file":"v/1b.ogg","ms":4000,"starts":[0]},{"title":"C","file":"../x","ms":1,"starts":[0]}]}"""
+        val r = Record.read(text, 7)
+        assertEquals(setOf("A", "B"), r.keys)
+        assertEquals(emptyMap<String, Record>(), Record.read(text, 8))
+        val sound = Track.recorded(pieces, listOf(r["A"], r["B"]))!!
+        assertEquals(9000L, sound.length)
+        assertEquals(5000L, sound.start(1))
+        assertEquals(1, sound.story(5000))
+        assertEquals(1 to 5, sound.spot(4000))
+        assertEquals(null, Track.recorded(pieces, listOf(r["A"], null)))
+        assertEquals(null, Track.recorded(pieces, listOf(r["B"], r["A"])))
         assertEquals(100, t.done(0, t.length))
         assertEquals(0, t.done(1, 100))
         val s = State(place = "Four five.", letter = 5, pace = 17.5)
