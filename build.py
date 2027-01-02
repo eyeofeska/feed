@@ -3,7 +3,6 @@
 data/feed.json    headlines, links, dates, blurbs
 data/img/KEY.jpg  a small square of the article's lead picture
 data/full/KEY.jpg the whole picture, only for a source with "full": true, whose licence allows copies
-data/sheet/TOPIC-HASH.jpg  the pictures of a topic's likeliest articles in one file, so that the phone loads 1 and not 30
 data/text/KEY.txt the opening of the article, from which the widget's summary is written
 data/locked.json  articles behind a paywall, which stay off the list
 data/lessons.json which hand-picked lessons had their day, and when ("lessons" in sources.json)
@@ -18,6 +17,7 @@ import html
 import io
 import json
 import re
+import shutil
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -32,6 +32,7 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
+FOLDERS = ("img", "text", "full")
 AGENT = "eyeofeska-feed/1.0 (+https://github.com/eyeofeska/feed)"
 PER_SOURCE = 10          # headlines kept from each publication
 MAX_AGE_DAYS = 45        # older ones go, but a slow publication keeps its newest 2
@@ -47,11 +48,7 @@ LESSONS = 1              # hand-picked lessons brought out each day per topic ("
 LESSON_DAYS = 4          # days that one stays
 EPISODE_DAYS = 4         # most days that a podcast episode stays ("episodes" in sources.json)
 VERSION = 7              # raise it to have every article read anew
-SHEET = (6, 4)           # columns and rows of a topic's sheet of pictures. feed.json tells the widget the rows; the columns stand in its code
-CELL = 168               # side of a picture on it, in pixels
-VISUALS = 5              # places on a sheet kept for infographics and rare publications ("visual" or "place": true in sources.json), which others would push out
 FULL = (1350, 2700)      # most width and height of a whole infographic, in pixels: a phone shows it about 1000 wide, and larger when zoomed
-SHEET_QUALITY = 55       # a phone loads 5 sheets at once, so each kilobyte counts
 # Podcasts, roundups, events and calls for money: never a pick of the day. They still show under their topic.
 FILLER_TITLE = re.compile(
     r"\b(podcast|episode \d+|year in (review|pictures|photos)|annual report|membership|open calls?|call for (papers|entries)|register now|book now|for free|calendar)\b"
@@ -363,41 +360,10 @@ def enrich_source(items, known, full, metered):
             item.update({name: old[name] for name in names if name in old})
 
 
-def draw_sheets(items, topic_of, visual):
-    """One sheet for each topic. Gives its articles "cell", and returns {topic: file name}."""
-    sheets, columns = {}, SHEET[0]
-    for topic in sorted(set(topic_of.values())):
-        place, ranked = Counter(), []
-        for item in items:  # newest first. Each further article of one publication stands lower
-            if topic_of[item["source"]] == topic and item["pic"]:
-                place[item["source"]] += 1
-                days = (NOW - item["at"]) / 86400
-                ranked.append((min(4, days * (0.8 if topic == "world" and item["source"] not in visual else 0.15)) + place[item["source"]] * 0.9 + (5 if item["filler"] else 0), item["key"], item))
-        ranked = [item for _, _, item in sorted(ranked, key=lambda row: row[:2])]
-        turn, waiting = Counter(), []
-        for item in ranked:  # each source's best comes before any source's second
-            if item["source"] in visual:
-                waiting.append((turn[item["source"]], item))
-                turn[item["source"]] += 1
-        first = [item for _, item in sorted(waiting, key=lambda pair: pair[0])[:VISUALS]]
-        chosen = sorted((first + [item for item in ranked if item not in first])[:SHEET[0] * SHEET[1]], key=lambda item: item["key"])
-        if not chosen:
-            continue
-        sheet = Image.new("RGB", (columns * CELL, SHEET[1] * CELL), "#33475A")
-        for n, item in enumerate(chosen):
-            with Image.open(DATA / "img" / f"{item['key']}.jpg") as picture:
-                sheet.paste(picture.convert("RGB").resize((CELL, CELL), Image.LANCZOS), (n % columns * CELL, n // columns * CELL))
-            item["cell"] = n
-        name = f"{topic}-{hashlib.sha1(' '.join([f'{SHEET}{CELL}{SHEET_QUALITY}'] + [item['key'] for item in chosen]).encode()).hexdigest()[:8]}"
-        sheet.save(DATA / "sheet" / f"{name}.jpg", "JPEG", quality=SHEET_QUALITY, optimize=True, progressive=True)
-        sheets[topic] = name
-    return sheets
-
-
 def main():
     config = json.loads((ROOT / "sources.json").read_text())
     sources = config["sources"]
-    for name in ("img", "text", "sheet", "full"):
+    for name in FOLDERS:
         (DATA / name).mkdir(parents=True, exist_ok=True)
     path = DATA / "feed.json"
     last = json.loads(path.read_text()) if path.exists() else {"items": []}
@@ -445,19 +411,21 @@ def main():
     unique = [{name: value for name, value in item.items() if not name.startswith("_")} for item in unique]
     for item in unique:
         item["filler"] = int(bool(FILLER_TITLE.search(item["title"])) and "listen" not in item)
-    sheets = draw_sheets(unique, {source["id"]: source["topic"] for source in sources}, {source["id"] for source in sources if source.get("visual") or source.get("place")})
     log = DATA / "seen.json"
     seen_at = json.loads(log.read_text()) if log.exists() else {}
-    seen_at.update({name: NOW for name in [item["key"] for item in unique] + list(sheets.values())})
+    seen_at.update({item["key"]: NOW for item in unique})
     seen_at = {key: at for key, at in seen_at.items() if at > NOW - KEEP_DAYS * 86400}
     log.write_text(json.dumps(seen_at, separators=(",", ":")))
-    for folder in ("img", "text", "sheet", "full"):
+    for folder in DATA.iterdir():  # one that is no longer made goes
+        if folder.is_dir() and folder.name not in FOLDERS:
+            shutil.rmtree(folder)
+    for folder in FOLDERS:
         for file in (DATA / folder).iterdir():
             if file.stem not in seen_at:
                 file.unlink()
 
     lookup = {source["id"]: {"name": source["name"], "topic": source["topic"], **{flag: 1 for flag in ("visual", "place") if source.get(flag)}} for source in sources}
-    path.write_text(json.dumps({"version": VERSION, "at": NOW, "topics": config["topics"], "sources": lookup, "sheets": sheets, "rows": SHEET[1], "items": unique}, ensure_ascii=False, separators=(",", ":")))
+    path.write_text(json.dumps({"version": VERSION, "at": NOW, "topics": config["topics"], "sources": lookup, "items": unique}, ensure_ascii=False, separators=(",", ":")))
     for n, source in enumerate(sources):
         mine = [item for item in unique if item["source"] == source["id"]]
         rows[n] += f" {sum(item['pic'] for item in mine)} | {sum(item['text'] for item in mine)} | {locked[source['id']] or ''} |"
