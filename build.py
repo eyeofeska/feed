@@ -45,6 +45,7 @@ RETRY_DAYS = 2           # an article with no picture or text is tried again for
 BUDGET = 420             # seconds for all articles together. The rest wait for the next run
 LESSONS = 1              # hand-picked lessons brought out each day per topic ("lessons" in sources.json)
 LESSON_DAYS = 4          # days that one stays
+EPISODE_DAYS = 4         # most days that a podcast episode stays ("episodes" in sources.json)
 VERSION = 7              # raise it to have every article read anew
 SHEET = (6, 4)           # columns and rows of a topic's sheet of pictures. feed.json tells the widget the rows; the columns stand in its code
 CELL = 168               # side of a picture on it, in pixels
@@ -226,6 +227,20 @@ def lessons(sources):
             for url, (source, lesson) in picked.items() if url in had and had[url][1] > TODAY - LESSON_DAYS]
 
 
+def episodes(sources):
+    """The podcast episode of the day, with its notes. It stays until the next one starts.
+
+    It comes out at 18:00 in Japan on the evening before its day ("on" in sources.json), so that the daily picks of 3:12 have it even if the run at night is late."""
+    today = (NOW + 15 * 3600) // 86400
+    planned = sorted((calendar.timegm(time.strptime(one["on"], "%Y-%m-%d")) // 86400, source["id"], one) for source in sources for one in source.get("episodes", []))
+    started = [entry for entry in planned if entry[0] <= today]
+    if not started or started[-1][0] <= today - EPISODE_DAYS:
+        return []
+    day, source, one = started[-1]
+    return [{"source": source, "title": one["title"], "url": one["url"], "at": min(NOW, day * 86400 - 9 * 3600), "teaser": one["teaser"], "points": one["points"], "watch": one["watch"],
+             "listen": 1, "_blurb": " ".join([one["teaser"] + ".", *one["points"]]), "_text": "", "_pictures": [], "_stock": set()}]
+
+
 robots, session = {}, requests.Session()
 session.headers["User-Agent"] = AGENT
 
@@ -392,15 +407,15 @@ def main():
 
     out, rows = [], []
     for source, (items, feed, problems) in zip(sources, results):
-        kept = [{"source": source["id"], **item} for item in items] or [item for item in old if item["source"] == source["id"] and item["url"] not in {lesson["url"] for lesson in source.get("lessons", [])}]
+        kept = [{"source": source["id"], **item} for item in items] or [item for item in old if item["source"] == source["id"] and item["url"] not in {lesson["url"] for lesson in source.get("lessons", []) + source.get("episodes", [])}]
         out += kept
         newest = time.strftime("%Y-%m-%d", time.gmtime(kept[0]["at"])) if kept else ""
-        rests = source.get("lessons") and all(problem.endswith("no usable items") for problem in problems)  # nothing new, which is fine for a publication with lessons
-        state = "ok" if feed else "only lessons" if rests else ("old headlines" if kept else "FAILED")
+        rests = (source.get("lessons") or source.get("episodes")) and all(problem.endswith("no usable items") for problem in problems)  # nothing new, which is fine for a publication with lessons
+        state = "ok" if feed else "picked by hand" if rests else ("old headlines" if kept else "FAILED")
         rows.append(f"| {source['name']} | {source['topic']} | {state} | {len(kept)} | {newest} | {feed or ''} | {'; '.join(problems)} |")
         print(state, source["name"], len(kept), newest, feed or "", problems)
 
-    out = lessons(sources) + out
+    out = lessons(sources) + episodes(sources) + out
     seen, unique = set(), []
     for item in sorted(out, key=lambda item: -item["at"]):
         if item["url"] not in seen:
@@ -429,7 +444,7 @@ def main():
     unique = [item for item in unique if not item.get("locked") and (item["text"] or not item.get("_lesson"))]  # a lesson whose page did not answer waits for the next run
     unique = [{name: value for name, value in item.items() if not name.startswith("_")} for item in unique]
     for item in unique:
-        item["filler"] = int(bool(FILLER_TITLE.search(item["title"])))
+        item["filler"] = int(bool(FILLER_TITLE.search(item["title"])) and "listen" not in item)
     sheets = draw_sheets(unique, {source["id"]: source["topic"] for source in sources}, {source["id"] for source in sources if source.get("visual") or source.get("place")})
     log = DATA / "seen.json"
     seen_at = json.loads(log.read_text()) if log.exists() else {}
