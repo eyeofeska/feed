@@ -75,44 +75,62 @@ fun links(o: JSONObject): List<Pair<String, String>> = o.optJSONArray("sources")
 fun JSONArray?.texts(): List<String> = if (this == null) emptyList() else (0 until length()).mapNotNull { opt(it) as? String }
 fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJSONObject(it) }
 
-/** The briefing as one track. A voice does not say how long it will take, so the times follow from its [pace], in letters a second. */
-class Track(val pieces: List<Pair<Int, String>>, private val pace: Double) {
-    private val starts = LongArray(pieces.size)
-    val length: Long
+/** The sound file of one story of the briefing, with the time at which each of its pieces starts. */
+class Record(val title: String, val file: String, val ms: Long, val starts: List<Long>) {
+    companion object {
+        /** The recordings that belong to the list of that time, by title. */
+        fun read(text: String, at: Long): Map<String, Record> = JSONObject(text).takeIf { it.optLong("at") == at }?.optJSONArray("stories")?.objects().orEmpty().mapNotNull { o ->
+            val starts = o.optJSONArray("starts") ?: return@mapNotNull null
+            Record(o.optString("title"), o.optString("file"), o.optLong("ms"), (0 until starts.length()).map { starts.optLong(it) })
+        }.filter { it.file.matches(Regex("v/[0-9a-f]+\\.ogg")) && it.ms > 0 }.associateBy { it.title }
+    }
+}
+
+/** The briefing as one track: its pieces, when each starts and how long it takes, in ms. */
+class Track private constructor(val pieces: List<Pair<Int, String>>, private val starts: List<Long>, private val spans: List<Long>, val length: Long) {
     val stories = (pieces.lastOrNull()?.first ?: -1) + 1
 
-    init {
-        var ms = 0L
-        for (n in pieces.indices) {
-            ms += pause(n)
-            starts[n] = ms
-            ms += letters(pieces[n].second.length)
-        }
-        length = ms
-    }
+    fun ms(piece: Int, letter: Int) = starts[piece] + spans[piece] * letter / pieces[piece].second.length
 
-    private fun letters(n: Int) = (n * 1000 / pace).toLong()
-
-    /** The silence before a piece. */
-    fun pause(n: Int) = if (n == 0) 0L else if (pieces[n].first != pieces[n - 1].first) 900L else 250L
-
-    fun ms(piece: Int, letter: Int) = starts[piece] + letters(letter)
+    private fun piece(ms: Long) = starts.indexOfLast { it <= ms }.coerceAtLeast(0)
+    fun story(ms: Long) = pieces[piece(ms)].first
 
     /** The piece and the start of its word at a time. */
     fun spot(ms: Long): Pair<Int, Int> {
-        val n = starts.indexOfLast { it <= ms }.coerceAtLeast(0)
-        return n to word(n, ((ms - starts[n]).coerceAtLeast(0) * pace / 1000).toInt())
+        val n = piece(ms)
+        return n to word(n, ((ms - starts[n]).coerceAtLeast(0) * pieces[n].second.length / spans[n].coerceAtLeast(1)).toInt())
     }
 
-    fun word(piece: Int, letter: Int) = pieces[piece].second.let { it.lastIndexOf(' ', letter.coerceIn(0, it.length - 1) - 1) + 1 }
+    private fun word(piece: Int, letter: Int) = pieces[piece].second.let { it.lastIndexOf(' ', letter.coerceIn(0, it.length - 1) - 1) + 1 }
 
-    fun first(story: Int) = pieces.indexOfFirst { it.first == story }
+    fun start(story: Int) = starts[pieces.indexOfFirst { it.first == story }]
 
     /** How much of a story lies behind, in percent. */
     fun done(story: Int, ms: Long): Int {
-        val from = starts[first(story)]
-        val to = if (story + 1 < stories) starts[first(story + 1)] else length
-        return ((ms - from) * 100 / (to - from).coerceAtLeast(1)).coerceIn(0, 100).toInt()
+        val to = if (story + 1 < stories) start(story + 1) else length
+        return ((ms - start(story)) * 100 / (to - start(story)).coerceAtLeast(1)).coerceIn(0, 100).toInt()
+    }
+
+    companion object {
+        /** The silence before a piece when the phone's voice reads. */
+        fun pause(pieces: List<Pair<Int, String>>, n: Int) = if (n == 0) 0L else if (pieces[n].first != pieces[n - 1].first) 900L else 250L
+
+        /** For the phone's voice, which does not say how long it will take: the times follow from its [pace], in letters a second. */
+        fun reckoned(pieces: List<Pair<Int, String>>, pace: Double): Track {
+            var ms = 0L
+            val spans = pieces.map { (it.second.length * 1000 / pace).toLong() }
+            val starts = pieces.indices.map { n -> ms += pause(pieces, n); ms.also { ms += spans[n] } }
+            return Track(pieces, starts, spans, ms)
+        }
+
+        /** For recordings, with their true times. Null unless there is a fitting one for every story. */
+        fun recorded(pieces: List<Pair<Int, String>>, records: List<Record?>): Track? {
+            val own = pieces.groupBy { it.first }
+            if (records.size != own.size || records.withIndex().any { (n, r) -> r == null || r.starts.size != own[n]?.size || r.starts.zipWithNext().any { (a, b) -> b <= a } || r.starts.last() >= r.ms }) return null
+            val before = records.filterNotNull().runningFold(0L) { sum, r -> sum + r.ms }
+            val starts = records.filterNotNull().flatMapIndexed { n, r -> r.starts.map { before[n] + it } }
+            return Track(pieces, starts, starts.mapIndexed { n, from -> (starts.getOrNull(n + 1) ?: before.last()) - from }, before.last())
+        }
     }
 }
 

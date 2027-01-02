@@ -18,7 +18,7 @@
     <string name="part">Go to story %1$d</string>
     <string name="playing">%1$d of %2$d: %3$s</string>
     <string name="next">Next story</string>
-    <string name="no_voice">No voice found. Check Text-to-speech in the phone\'s settings.</string>
+    <string name="no_voice">No sound. Check the network, or Text-to-speech in the phone\'s settings.</string>
     <string name="new_mark">New</string>
     <string name="more">Show 10 more</string>
     <string name="share_story">Share this story</string>

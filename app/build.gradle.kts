@@ -15,8 +15,8 @@ android {
         applicationId = "io.github.eyeofeska.feed"
         minSdk = 31
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.6"
+        versionCode = 8
+        versionName = "1.7"
     }
     signingConfigs {
         if (keyFolder != null) create("feed") {

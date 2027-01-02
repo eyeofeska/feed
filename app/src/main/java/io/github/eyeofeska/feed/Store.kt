@@ -22,7 +22,7 @@ class State(
     var version: Int = 0,                   // of the app that last refreshed
     var saved: List<Story> = emptyList(),   // newest first, whole, since the lists forget them
     var opened: List<String> = emptyList(), // urls, newest first
-    var briefs: List<String>? = null,       // what is unfolded in the briefing. null: the first story
+    var folded: List<String> = emptyList(), // in the briefing, which is open otherwise
     var place: String = "",                 // the piece of the briefing at which reading aloud was paused,
     var letter: Int = 0,                    // and how far into it
     var pace: Double = 15.0,                // letters a second, as this phone's voice reads
@@ -41,13 +41,13 @@ class State(
 
     fun json(): JSONObject = JSONObject().put("plan", plan).put("day", JSONArray(day.map { it.json() })).put("past", JSONArray(past)).put("votes", JSONArray(votes.map { it.json() }))
         .put("undo", undo).put("tab", tab).put("open", open).put("updated", updated).put("picksAt", picksAt).put("trouble", trouble).put("ground", ground).put("viaActivity", viaActivity).put("version", version)
-        .put("saved", JSONArray(saved.map { it.json() })).put("leaving", leaving).put("place", place).put("letter", letter).put("pace", pace).put("opened", JSONArray(opened)).put("briefs", briefs?.let { JSONArray(it) })
+        .put("saved", JSONArray(saved.map { it.json() })).put("leaving", leaving).put("place", place).put("letter", letter).put("pace", pace).put("opened", JSONArray(opened)).put("folded", JSONArray(folded))
 
     companion object {
         fun of(o: JSONObject) = State(o.optString("plan"), o.getJSONArray("day").objects().map(Story::of), o.getJSONArray("past").let { a -> (0 until a.length()).map(a::getString) },
             o.getJSONArray("votes").objects().map(Vote::of), o.optString("undo").ifEmpty { null }, o.optString("tab"), o.optString("open").ifEmpty { null },
             o.optLong("updated"), o.optLong("picksAt"), o.optString("trouble"), o.optInt("ground", 35), o.optBoolean("viaActivity"), o.optInt("version"),
-            o.optJSONArray("saved")?.objects().orEmpty().map(Story::of), o.optJSONArray("opened").texts(), o.optJSONArray("briefs")?.texts(), o.optString("place"), o.optInt("letter"), o.optDouble("pace", 15.0), o.optString("leaving").ifEmpty { null })
+            o.optJSONArray("saved")?.objects().orEmpty().map(Story::of), o.optJSONArray("opened").texts(), o.optJSONArray("folded").texts(), o.optString("place"), o.optInt("letter"), o.optDouble("pace", 15.0), o.optString("leaving").ifEmpty { null })
     }
 }
 
@@ -81,6 +81,9 @@ object Store {
         if (picks == null && file.exists()) picks = runCatching { Logic.picks(file.readText(), feed(ctx), now) }.getOrNull()
         return picks?.takeIf { it.at >= now - Logic.OLD }
     }
+
+    /** The recordings of today's briefing, by title. */
+    fun records(ctx: Context): Map<String, Record> = picks(ctx)?.let { p -> runCatching { Record.read(Net.file(ctx, "voice.json").readText(), p.at) }.getOrNull() }.orEmpty()
 
     /** The stories of today's briefing. */
     @Synchronized

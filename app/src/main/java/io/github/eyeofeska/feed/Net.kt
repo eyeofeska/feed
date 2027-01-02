@@ -14,6 +14,7 @@ object Net {
     private const val BASE = "https://raw.githubusercontent.com/eyeofeska/feed/"
     const val FEED = BASE + "data/feed.json"
     const val PICKS = BASE + "picks/picks.json"
+    const val VOICE = BASE + "voice/voice.json"
     private const val MOST = 8_000_000
 
     fun file(ctx: Context, name: String) = File(ctx.filesDir, name)
@@ -53,6 +54,10 @@ object Net {
             c.disconnect()
         }
     }
+
+    /** The recording of a story of the briefing. */
+    fun voice(ctx: Context, name: String) = File(File(ctx.filesDir, "voice").apply { mkdirs() }, name.substringAfterLast('/'))
+    fun loadVoice(ctx: Context, name: String) = load("${BASE}voice/$name", voice(ctx, name))
 
     fun loadThumb(ctx: Context, x: Story) = load("${BASE}data/img/${x.key}.jpg", thumb(ctx, x))
     fun loadChart(ctx: Context, key: String) = load("${BASE}data/full/$key.jpg", chart(ctx, key))
