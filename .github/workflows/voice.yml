@@ -3,7 +3,7 @@ name: Record the briefing
 
 on:
   push:
-    branches: [main, picks, claude/project-thread-z4ea8i]
+    branches: [main, picks]
     paths: [picks.json, voice.py, .github/workflows/voice.yml]
   schedule:
     - cron: "37 */3 * * *"
