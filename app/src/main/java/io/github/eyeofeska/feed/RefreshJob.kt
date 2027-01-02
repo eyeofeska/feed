@@ -136,7 +136,7 @@ class RefreshJob : JobService() {
                 s.past = (s.day.map { it.url } + s.past).distinct().take(120)
                 s.plan = plan
                 if (s.tab != SAVED) s.open = null
-                s.briefs = null
+                s.folded = emptyList()
             }
             s.undo = null
             s.picksAt = picks?.at ?: 0

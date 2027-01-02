@@ -24,7 +24,7 @@ object Taps {
         val show = if (what == "down" || what == "save") which else if (what == "undo") Store.look(ctx) { if (it.tab == SAVED) it.leaving else it.undo } else null
         when (what) {
             "tab" -> Store.edit(ctx) { it.tab = which; it.open = null; it.undo = null; it.more = 0; it.settle() }
-            "open" -> Store.edit(ctx) { s -> open(s, which, if (s.tab == TODAY) Store.briefing(ctx) else null) }
+            "open" -> Store.edit(ctx) { s -> open(s, which, s.tab == TODAY) }
             "more" -> Store.look(ctx) { it.more++ }
             "why" -> Store.edit(ctx) { s -> s.votes = s.votes.map { if (it.url == s.undo) it.copy(why = which) else it } }
             "up", "down" -> Store.edit(ctx) { s -> find(ctx, s, which)?.let { vote(s, it, if (what == "up") 1 else -1) } }
@@ -40,11 +40,11 @@ object Taps {
         Render.all(ctx, show = show)
     }
 
-    /** In the briefing each story unfolds for itself, so that nothing above it moves away. */
-    fun open(s: State, url: String, briefing: List<Story>?) {
+    /** In the briefing all stories are open, to be read by scrolling alone, and a tap folds one. */
+    fun open(s: State, url: String, briefing: Boolean) {
         s.mark(url)
-        if (briefing == null) s.open = if (s.open == url) null else url
-        else (s.briefs ?: listOfNotNull(briefing.firstOrNull()?.url)).let { s.briefs = if (url in it) it - url else it + url }
+        if (briefing) s.folded = if (url in s.folded) s.folded - url else s.folded + url
+        else s.open = if (s.open == url) null else url
     }
 
     fun find(ctx: Context, s: State, url: String) = if (url.startsWith(Story.BRIEF)) s.saved.find { it.url == url } ?: Store.briefing(ctx).find { it.url == url } else (if (s.tab == SAVED) s.saved.find { it.url == url } else null) ?: s.day.find { it.url == url } ?: Store.feed(ctx).find { it.url == url }
@@ -68,7 +68,7 @@ object Taps {
         if (v < 0) {
             s.undo = x.url
             if (s.open == x.url) s.open = null
-            if (x.brief) s.briefs = s.briefs.orEmpty() - x.url   // Undo brings it back as a headline, which fits where its line was
+            if (x.brief) s.folded = s.folded - x.url + x.url   // Undo brings it back as a headline, which fits where its line was
         }
     }
 

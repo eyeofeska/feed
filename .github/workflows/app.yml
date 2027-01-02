@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          ref: 6a66fdad2d85acd473176361e83609649e4bf29a   # version 1.5, to test the update from it
+          ref: dd5a0c867f8fa553b80b039acdd1c1c2d3a85c50   # version 1.6, to test the update from it
           path: last
       - uses: actions/setup-java@v4
         with:

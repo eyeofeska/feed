@@ -160,7 +160,7 @@ object Render {
             val row = when {
                 kept && s.leaving == x.url -> hidden(ctx, x, null)
                 !kept && s.votes.any { it.url == x.url && it.v < 0 } -> hidden(ctx, x, s.votes.first { it.url == x.url }.why)
-                tab.id == TODAY -> if (x.url in (s.briefs ?: listOfNotNull(Store.briefing(ctx).firstOrNull()?.url))) brief(ctx, x, s) else line(ctx, x, s)
+                tab.id == TODAY -> if (x.url in s.folded) line(ctx, x, s) else brief(ctx, x, s)
                 s.open == x.url -> if (x.brief) brief(ctx, x, s) else unfolded(ctx, x, s) { room -= it; room > 0 }
                 else -> RemoteViews(ctx.packageName, if (picked) R.layout.row else R.layout.row_small)
             }
