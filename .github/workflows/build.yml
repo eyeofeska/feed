@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: collect
@@ -58,3 +59,18 @@ jobs:
           git commit -m "Update status"
           git pull --rebase
           git push
+      - name: Warn when Claude's daily list stops arriving (GitHub mails the owner about the issue)
+        if: always()
+        run: |
+          git fetch -q --depth 1 origin picks
+          age=$(( ($(date +%s) - $(git show FETCH_HEAD:picks.json | jq .at)) / 3600 ))
+          issue=$(gh issue list --state open --limit 100 --json number,title --jq 'map(select(.title | startswith("Daily list"))) | .[0].number // empty')
+          echo "The list is $age hours old, open warning: ${issue:-none}"
+          if [ "$age" -ge "$LIMIT" ] && [ -z "$issue" ]; then
+            gh issue create --title "Daily list: nothing new for $age hours" --assignee "$GITHUB_REPOSITORY_OWNER" --body "@$GITHUB_REPOSITORY_OWNER The last list is from $(TZ=Asia/Tokyo date -d "$age hours ago" '+%-d %B, %H:00') in Japan. Once it is 36 hours old, the app chooses by votes and dates, without a briefing. Look at the last run of the daily picks in Claude. This closes by itself when a new list arrives."
+          elif [ "$age" -lt "$LIMIT" ] && [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "A new list has arrived."
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIMIT: 30
