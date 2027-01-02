@@ -1,6 +1,6 @@
 # Status
 
-Last run: 2027-01-02 01:22 UTC, 495 headlines.
+Last run: 2027-01-02 03:17 UTC, 496 headlines.
 
 | Publication | Topic | State | Headlines | Newest | Feed | Problems | Pictures | Texts | Locked |
 |---|---|---|---|---|---|---|---|---|---|
@@ -13,7 +13,7 @@ Last run: 2027-01-02 01:22 UTC, 495 headlines.
 | Nervous System | architecture | ok | 2 | 2026-11-24 | https://n-e-r-v-o-u-s.com/blog/?feed=rss2 |  | 3 | 3 |  |
 | Colossal | architecture | ok | 3 | 2026-12-15 | https://www.thisiscolossal.com/tags/wood/feed/ https://www.thisiscolossal.com/tags/paper/feed/ | https://www.thisiscolossal.com/tags/light/feed/ has no usable items | 3 | 3 |  |
 | Architizer | architecture | ok | 1 | 2026-12-23 | https://architizer.com/blog/feed/ |  | 1 | 1 |  |
-| Life of an Architect | architecture | only lessons | 0 |  |  |  | 0 | 0 |  |
+| Life of an Architect | architecture | picked by hand | 0 |  |  |  | 0 | 0 |  |
 | Forests News | land | ok | 10 | 2026-12-23 | https://forestsnews.cifor.org/feed |  | 10 | 10 |  |
 | Resilience | land | ok | 1 | 2026-12-22 | https://www.resilience.org/feed/ |  | 1 | 1 |  |
 | Mongabay | land | ok | 3 | 2027-01-01 | https://news.mongabay.com/feed/ |  | 3 | 3 |  |
@@ -21,20 +21,20 @@ Last run: 2027-01-02 01:22 UTC, 495 headlines.
 | bioGraphic | land | ok | 8 | 2026-12-22 | https://www.biographic.com/feed/ |  | 8 | 8 |  |
 | Mongabay Agroforestry | land | ok | 7 | 2026-12-29 | https://news.mongabay.com/feed/?post_type=post&topic=agroforestry |  | 7 | 7 |  |
 | Regeneration International | land | ok | 8 | 2026-12-31 | https://regenerationinternational.org/feed/ |  | 8 | 8 |  |
-| Agenda Gotsch | land | only lessons | 1 | 2026-11-02 |  | https://agendagotsch.com/en/feed/ has no usable items | 1 | 1 |  |
-| Balkan Ecology Project | land | only lessons | 0 |  |  | https://balkanecologyproject.blogspot.com/feeds/posts/default?alt=rss has no usable items | 1 | 1 |  |
-| Propagate | land | only lessons | 0 |  |  | https://www.propagateag.com/blog?format=rss has no usable items | 1 | 1 |  |
-| Perennial Solutions | land | only lessons | 0 |  |  | https://www.perennialsolutions.org/feed/ has no usable items | 0 | 0 |  |
+| Agenda Gotsch | land | picked by hand | 1 | 2026-11-02 |  | https://agendagotsch.com/en/feed/ has no usable items | 1 | 1 |  |
+| Balkan Ecology Project | land | picked by hand | 0 |  |  | https://balkanecologyproject.blogspot.com/feeds/posts/default?alt=rss has no usable items | 1 | 1 |  |
+| Propagate | land | picked by hand | 0 |  |  | https://www.propagateag.com/blog?format=rss has no usable items | 1 | 1 |  |
+| Perennial Solutions | land | picked by hand | 0 |  |  | https://www.perennialsolutions.org/feed/ has no usable items | 0 | 0 |  |
 | Agricology | land | ok | 6 | 2026-12-27 | https://agricology.co.uk/feed/ |  | 6 | 6 |  |
 | Cornell Small Farms | land | ok | 2 | 2026-12-15 | https://smallfarms.cornell.edu/feed/ |  | 2 | 2 |  |
 | Savanna Institute | land | ok | 1 | 2026-12-01 | https://www.savannainstitute.org/feed/ |  | 1 | 1 |  |
 | Appalachian Forest Farmers | land | ok | 2 | 2026-12-24 | https://www.appalachianforestfarmers.org/blog-feed.xml |  | 2 | 2 |  |
-| Shades of Green Permaculture | land | only lessons | 2 | 2026-11-09 |  | https://shadesofgreenpermaculture.com/feed/ has no usable items | 2 | 2 |  |
+| Shades of Green Permaculture | land | picked by hand | 2 | 2026-11-09 |  | https://shadesofgreenpermaculture.com/feed/ has no usable items | 2 | 2 |  |
 | Bioneers | land | ok | 3 | 2026-12-20 | https://bioneers.org/feed/ |  | 3 | 3 |  |
-| Low-tech Magazine | tech | only lessons | 2 | 2026-09-24 |  | https://solar.lowtechmagazine.com/posts/index.xml has no usable items | 3 | 3 |  |
+| Low-tech Magazine | tech | picked by hand | 2 | 2026-09-24 |  | https://solar.lowtechmagazine.com/posts/index.xml has no usable items | 3 | 3 |  |
 | Home Assistant | tech | ok | 9 | 2026-12-23 | https://www.home-assistant.io/atom.xml |  | 9 | 9 |  |
 | Home Assistant community | tech | ok | 7 | 2026-12-31 | https://community.home-assistant.io/tag/mcp.rss https://community.home-assistant.io/tag/llm.rss |  | 7 | 7 |  |
-| Frenck | tech | only lessons | 0 |  |  | https://frenck.dev/rss/ has no usable items | 0 | 0 |  |
+| Frenck | tech | picked by hand | 0 |  |  | https://frenck.dev/rss/ has no usable items | 0 | 0 |  |
 | SmartHomeScene | tech | ok | 3 | 2026-12-21 | https://smarthomescene.com/feed/ |  | 3 | 3 |  |
 | Simon Willison | tech | ok | 8 | 2027-01-01 | https://simonwillison.net/atom/entries/ |  | 8 | 8 |  |
 | Quanta Magazine | tech | ok | 5 | 2026-12-23 | https://www.quantamagazine.org/feed/ |  | 5 | 5 |  |
@@ -58,11 +58,11 @@ Last run: 2027-01-02 01:22 UTC, 495 headlines.
 | Crisis Group | world | ok | 10 | 2026-12-26 | https://www.crisisgroup.org/rss.xml |  | 9 | 10 |  |
 | Global Voices | world | ok | 7 | 2027-01-01 | https://globalvoices.org/feed/ |  | 7 | 7 |  |
 | BBC World | world | ok | 2 | 2027-01-01 | https://feeds.bbci.co.uk/news/world/rss.xml |  | 2 | 2 |  |
-| The Guardian | world | ok | 2 | 2027-01-01 | https://www.theguardian.com/world/rss |  | 2 | 2 |  |
+| The Guardian | world | ok | 3 | 2027-01-02 | https://www.theguardian.com/world/rss |  | 3 | 3 |  |
 | Geopolitical Monitor | world | ok | 10 | 2026-12-31 | https://www.geopoliticalmonitor.com/feed/ |  | 8 | 8 | 2 |
 | Engelsberg Ideas | world | ok | 10 | 2026-12-31 | https://engelsbergideas.com/feed/ |  | 10 | 10 |  |
 | RUSI | world | ok | 10 | 2026-12-23 | https://rusi.org/rss/latest-commentary.xml |  | 10 | 10 |  |
-| ECFR | world | ok | 10 | 2026-12-25 | https://ecfr.eu/feed/ |  | 10 | 10 |  |
+| ECFR | world | old headlines | 10 | 2026-12-25 |  | https://ecfr.eu/feed/ has no usable items | 10 | 10 |  |
 | War on the Rocks | world | ok | 10 | 2027-01-01 | https://warontherocks.com/feed/ |  | 9 | 9 | 1 |
 | New Lines | world | ok | 8 | 2026-12-29 | https://newlinesmag.com/feed/ |  | 8 | 8 |  |
 | Phenomenal World | world | ok | 10 | 2026-12-23 | https://www.phenomenalworld.org/feed/ |  | 10 | 10 |  |
@@ -84,7 +84,10 @@ Last run: 2027-01-02 01:22 UTC, 495 headlines.
 | FlowingData | world | ok | 9 | 2026-12-31 | https://flowingdata.com/feed |  | 9 | 9 |  |
 | The Pudding | world | ok | 2 | 2026-12-07 | https://pudding.cool/feed/index.xml |  | 2 | 2 |  |
 | Visual Capitalist | world | ok | 3 | 2027-01-01 | https://www.visualcapitalist.com/feed/ |  | 3 | 3 |  |
-| Woodsmith | architecture | only lessons | 0 |  |  |  | 0 | 0 |  |
-| Make: | architecture | only lessons | 0 |  |  |  | 0 | 0 |  |
-| Canadian Woodworking | architecture | only lessons | 0 |  |  |  | 0 | 0 |  |
-| Anthropic | tech | only lessons | 0 |  |  |  | 1 | 1 |  |
+| Woodsmith | architecture | picked by hand | 0 |  |  |  | 0 | 0 |  |
+| Make: | architecture | picked by hand | 0 |  |  |  | 0 | 0 |  |
+| Canadian Woodworking | architecture | picked by hand | 0 |  |  |  | 0 | 0 |  |
+| Anthropic | tech | picked by hand | 0 |  |  |  | 1 | 1 |  |
+| Meta Zero | land | picked by hand | 0 |  |  |  | 0 | 0 |  |
+| 45 Graus | land | picked by hand | 0 |  |  |  | 0 | 0 |  |
+| Agricultar | land | picked by hand | 0 |  |  |  | 0 | 0 |  |
