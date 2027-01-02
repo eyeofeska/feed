@@ -3,7 +3,7 @@ name: Collect headlines
 on:
   schedule:
     - cron: "23 */4 * * *" # every 4 hours
-    - cron: "47 15 * * *" # 00:47 in Japan: fresh headlines for the daily picks at 03:12, with room for GitHub starting up to 2 hours late
+    - cron: "7,27,47 15-17 * * *" # 00:07 to 02:47 in Japan, for the daily picks at 03:12: GitHub drops or delays many starts, so there are several
   push:
     branches: [main]
     paths: [sources.json, build.py, .github/workflows/build.yml]
@@ -25,11 +25,21 @@ jobs:
       - name: Get the last data
         run: |
           if git fetch --depth 1 origin data; then git worktree add --detach data FETCH_HEAD && rm data/.git && git worktree prune; fi
+      - name: Skip a timed start when the last collection is under 40 minutes old
+        id: last
+        if: github.event_name == 'schedule'
+        run: |
+          age=$(( ($(date +%s) - $(jq '.at // 0' data/feed.json 2>/dev/null || echo 0)) / 60 ))
+          echo "The last collection is $age minutes old"
+          if [ "$age" -lt 40 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
+        if: steps.last.outputs.skip != 'true'
         with:
           python-version: "3.12"
-      - run: pip install feedparser==6.0.11 requests==2.32.3 trafilatura==2.0.0 pillow==11.0.0
+      - if: steps.last.outputs.skip != 'true'
+        run: pip install feedparser==6.0.11 requests==2.32.3 trafilatura==2.0.0 pillow==11.0.0
       - name: Collect (up to 3 tries, each from the last good data, because a library sometimes crashes)
+        if: steps.last.outputs.skip != 'true'
         run: |
           mkdir -p data
           cp -r data "$RUNNER_TEMP/before"
@@ -42,6 +52,7 @@ jobs:
           done
           exit 1
       - name: Save the data (one commit on its own branch, so that old pictures do not pile up)
+        if: steps.last.outputs.skip != 'true'
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -54,6 +65,7 @@ jobs:
         env:
           TOKEN: ${{ github.token }}
       - name: Save the status
+        if: steps.last.outputs.skip != 'true'
         run: |
           git add STATUS.md
           git commit -m "Update status"
