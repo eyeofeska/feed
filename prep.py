@@ -16,6 +16,11 @@ MOST = {"world": 60, "land": 32, "tech": 32, "architecture": 26, "hopeful": 20} 
 PER_SOURCE = 4
 MAX_AGE = {"world": 16, "tech": 30, "hopeful": 30, "architecture": 45, "land": 60}  # days; analysis and how-to keep
 WIRES = {"bbc", "guardian", "aljazeera", "globalvoices"}  # plain news, shown for 3 days
+COUNTRIES = {  # shown in a block of their own, newest first, so that the other world sources do not crowd them out
+    "Canada": {"policymag", "policyoptions", "conversationca", "globalnews", "cdhowe"},
+    "Portugal": {"ptresident", "econews", "ecohabitacao", "ferroviario", "shifter"},
+}
+PER_COUNTRY_SOURCE = 6
 
 
 def git(*args, binary=False):
@@ -67,20 +72,25 @@ def main():
         full = "" if item.get("points") else " | summary only"
         print(f"{hashlib.sha1(item['url'].encode()).hexdigest()[:12]} | {days:.0f}d | {kind} | {feed['sources'].get(item['source'], {}).get('name', item['source'])} | {item['title']} | {item['teaser']}{full}")
     print("\nCANDIDATES (none is in the current list; one with a dN has been in an earlier list)")
-    for topic in feed["topics"]:
-        print(f"\n== {topic}")
+    blocks = [(topic, None) for topic in feed["topics"]]
+    at = [topic for topic, _ in blocks].index("world") + 1
+    blocks[at:at] = [("world", country) for country in COUNTRIES]
+    for topic, country in blocks:
+        print(f"\n== {topic}{', ' + country if country else ''}")
         count, news, charts = {}, [], []
         for item in sorted(feed["items"], key=lambda i: -i["at"]):
             source = feed["sources"][item["source"]]
             age = (now - item["at"]) / 86400
             visual = bool(source.get("visual"))
+            if country != next((c for c, ids in COUNTRIES.items() if item["source"] in ids), None):
+                continue
             if source["topic"] != topic or item["filler"] or item["url"] in have:
                 continue
             most = 30 if visual else 3 if item["source"] in WIRES else MAX_AGE[topic]
             if age > most and not source.get("place"):
                 continue
             nth = count[item["source"]] = count.get(item["source"], 0) + 1
-            if nth <= (3 if visual else PER_SOURCE):
+            if nth <= (3 if visual else PER_COUNTRY_SOURCE if country else PER_SOURCE):
                 (charts if visual else news).append((item["url"] not in lessons, nth, age, item))
         # every publication's newest first, then the second ones, so that slow ones are not crowded out
         shown = sorted(news, key=lambda n: n[:3])[:MOST[topic]] + sorted(charts, key=lambda n: n[:3])[:10]
